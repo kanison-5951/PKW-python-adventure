@@ -142,6 +142,74 @@
           background:radial-gradient(closest-side,#4ade80 0 58%,#fde68a 60% 82%,rgba(255,255,255,.55) 84% 90%,transparent 92%)}
         .mi-fallback span{font-size:clamp(26px,4vw,54px)}
         .adv-map6.no-img .mi-fallback{display:grid}
+        /* ===================== แผงควบคุมครู v2 ===================== */
+        .tp-hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1.6fr);gap:1rem;align-items:center}
+        .tp-title{position:relative;display:flex;align-items:center;min-height:150px}
+        .tp-char{position:relative;z-index:2;flex:0 0 auto;width:160px;height:186px;margin-right:-30px;align-self:flex-end;filter:drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff) drop-shadow(0 8px 10px rgba(15,40,90,.35))}
+        .tp-char img{width:100%;height:100%;object-fit:contain;object-position:center bottom}
+        .tp-ribbon{flex:1;min-width:0;background:linear-gradient(180deg,#3b82f6,#1d4ed8);color:#fff;border:4px solid #fff;border-radius:0 999px 999px 0;padding:.9rem 1.6rem .9rem 2.6rem;box-shadow:0 6px 0 #1e3a8a,0 0 24px rgba(59,130,246,.55),0 14px 24px rgba(15,40,90,.3)}
+        .tp-ribbon h2{font:700 clamp(20px,2.1vw,32px) 'Mitr',sans-serif;line-height:1.1;white-space:nowrap;text-shadow:0 3px 0 rgba(0,0,0,.25)}
+        .tp-ribbon p{font:400 clamp(12px,1.1vw,15px) 'Mitr',sans-serif;opacity:.95;margin-top:.15rem}
+        .tp-tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.7rem}
+        .tp-tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.25rem;min-height:116px;padding:.6rem .3rem;border-radius:22px;border:4px solid #fff;color:#fff;
+            font:600 clamp(12px,1.15vw,16px) 'Mitr',sans-serif;line-height:1.2;text-align:center;background:linear-gradient(180deg,var(--c1),var(--c2));box-shadow:0 6px 0 var(--sh),0 12px 20px rgba(15,40,90,.25);transition:transform .15s,box-shadow .15s;text-shadow:0 2px 0 rgba(0,0,0,.2)}
+        .tp-tile span{font-size:clamp(30px,3vw,42px);line-height:1;filter:drop-shadow(0 3px 0 rgba(0,0,0,.18))}
+        .tp-tile:hover{transform:translateY(-3px)}
+        .tp-tile.active{transform:translateY(-4px);box-shadow:0 0 0 4px #fde047,0 0 26px 4px rgba(253,224,71,.75),0 8px 0 var(--sh)}
+        .tp-tile.active::after{content:'';display:block;width:34%;height:4px;border-radius:9px;background:#fff;margin-top:.2rem}
+        .tp-bar{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1rem;background:rgba(255,255,255,.95);border:3px solid #fff;border-radius:26px;padding:.75rem 1rem .75rem 1.3rem;box-shadow:0 0 0 3px rgba(59,130,246,.25),0 10px 22px rgba(15,40,90,.18);position:relative;z-index:5}
+        .tp-bar-l{display:flex;align-items:center;gap:.5rem;font:600 17px 'Mitr',sans-serif;color:#1e3a8a;white-space:nowrap}
+        .tp-select{flex:1 1 300px;max-width:560px;min-width:0;background:#fff;border:2px solid #cbd5e1;border-radius:14px;padding:.5rem .8rem;font:500 15px 'Mitr',sans-serif;color:#1e293b}
+        .tp-stats{display:flex;flex-wrap:wrap;gap:.35rem;font:500 12px 'Mitr',sans-serif}
+        .tp-stats span{background:#eff6ff;color:#1e40af;border:1px solid #bfdbfe;border-radius:999px;padding:.15rem .6rem;white-space:nowrap}
+        .tp-bar-btns{margin-left:auto;display:flex;flex-wrap:wrap;gap:.5rem}
+        .tp-btn{display:inline-flex;align-items:center;gap:.3rem;background:linear-gradient(180deg,#6366f1,#4338ca);color:#fff;font:600 15px 'Mitr',sans-serif;border-radius:999px;padding:.5rem 1.3rem;border:3px solid #fff;box-shadow:0 4px 0 #312e81,0 0 14px rgba(99,102,241,.45);white-space:nowrap}
+        .tp-btn.ghost{background:#fff;color:#4338ca;border-color:#c7d2fe;box-shadow:0 4px 0 #c7d2fe}
+        .tp-card{background:rgba(255,255,255,.95);border:3px solid #fff;border-radius:28px;padding:1.1rem 1.2rem;box-shadow:0 8px 0 rgba(30,64,175,.1),0 16px 30px rgba(15,40,90,.16)}
+        .tp-card-h{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin-bottom:.8rem}
+        .tp-card-h h3{font:600 22px 'Mitr',sans-serif;color:#1e3a8a}
+        .tp-pill{background:#eff6ff;color:#1d4ed8;border-radius:999px;padding:.1rem .7rem;font:500 13px 'Mitr',sans-serif}
+        .tp-unit{display:grid;grid-template-columns:minmax(0,1.25fr) auto auto;align-items:center;gap:1rem;padding:.8rem 1rem;border-radius:22px;background:#f8fafc;border:2px solid #e2e8f0;transition:box-shadow .2s}
+        .tp-unit.on{background:linear-gradient(90deg,#eff6ff,#f8fafc);border-color:#bfdbfe}
+        .tp-unit:hover{box-shadow:0 6px 16px rgba(15,40,90,.12)}
+        .tp-unit-info{display:flex;align-items:center;gap:.8rem;min-width:0}
+        .tp-num{flex:0 0 38px;height:38px;border-radius:999px;display:grid;place-items:center;background:linear-gradient(180deg,#38bdf8,#0284c7);color:#fff;font:700 18px 'Mitr',sans-serif;border:3px solid #fff;box-shadow:0 3px 0 #075985}
+        .tp-ic{flex:0 0 58px;height:58px;border-radius:16px;display:grid;place-items:center;font-size:30px;background:#fff;border:2px solid #e2e8f0;box-shadow:0 3px 0 #e2e8f0}
+        .tp-unit h4{font:600 16px 'Mitr',sans-serif;color:#0f172a;line-height:1.25}
+        .tp-unit p{font-size:12px;color:#64748b;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+        .tp-meta{display:flex;flex-wrap:wrap;gap:.25rem .7rem;margin-top:.25rem;font-size:11px;color:#64748b}
+        .tp-steps{display:flex;align-items:center;gap:.25rem}
+        .tp-step{display:flex;flex-direction:column;align-items:center;gap:.25rem;min-width:118px;padding:.45rem .6rem;border-radius:16px;background:#f1f5f9;border:2px solid #e2e8f0;font-family:'Mitr',sans-serif;text-align:center}
+        .tp-step.on{background:#ecfdf5;border-color:#a7f3d0}
+        .tp-step b{font-size:13px;font-weight:600;color:#1e293b;white-space:nowrap}
+        .tp-step small{font-size:10px;color:#64748b;white-space:nowrap}
+        .tp-step.link{background:#fffbeb;border-color:#fde68a;cursor:pointer}
+        .tp-step.link:hover{background:#fef3c7}
+        .tp-go{font-size:12px;font-weight:600;color:#b45309;background:#fff;border-radius:999px;padding:0 .6rem;border:1px solid #fcd34d}
+        .tp-arrow{color:#2563eb;font-weight:900;font-size:20px}
+        .tp-sw{position:relative;display:inline-block;width:46px;height:24px;cursor:pointer}
+        .tp-sw input{opacity:0;width:0;height:0;position:absolute}
+        .tp-sw i{position:absolute;inset:0;border-radius:999px;background:#cbd5e1;transition:.2s;box-shadow:inset 0 2px 3px rgba(0,0,0,.15)}
+        .tp-sw i::after{content:'';position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:999px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:.2s}
+        .tp-sw input:checked+i{background:#22c55e}
+        .tp-sw input:checked+i::after{left:25px}
+        .tp-sw input:focus-visible+i{outline:3px solid #93c5fd}
+        .tp-manage{position:relative}
+        .tp-btn-m{background:#fff;border:2px solid #93c5fd;color:#1d4ed8;font:600 14px 'Mitr',sans-serif;border-radius:999px;padding:.45rem 1rem;white-space:nowrap;box-shadow:0 3px 0 #bfdbfe}
+        .tp-menu{position:absolute;right:0;top:calc(100% + 6px);z-index:40;min-width:240px;background:#fff;border:2px solid #e2e8f0;border-radius:16px;padding:.35rem;box-shadow:0 14px 30px rgba(15,40,90,.25);font-size:13px}
+        .tp-menu button,.tp-menu label{display:flex;align-items:center;gap:.45rem;width:100%;text-align:left;padding:.5rem .65rem;border-radius:10px;color:#1e293b;cursor:pointer}
+        .tp-menu button:hover,.tp-menu label:hover{background:#eff6ff}
+        .tp-menu .danger{color:#e11d48}.tp-menu .danger:hover{background:#fff1f2}
+        .tp-menu hr{margin:.25rem 0;border-color:#e2e8f0}
+        .tp-v2 > div[id^="teacher-tab-"] > .bg-white{border-radius:28px;border:3px solid #fff;box-shadow:0 8px 0 rgba(30,64,175,.1),0 16px 30px rgba(15,40,90,.16)}
+        @media (max-width:1279px){.tp-unit{grid-template-columns:minmax(0,1fr) auto}.tp-steps{grid-column:1/-1;order:3;justify-content:flex-start;overflow-x:auto}}
+        @media (max-width:1023px){.tp-hero{grid-template-columns:minmax(0,1fr)}.tp-tiles{grid-template-columns:repeat(5,minmax(96px,1fr));overflow-x:auto;padding:6px 4px 10px}}
+        @media (max-width:640px){
+            .tp-char{width:100px;height:120px;margin-right:-26px}.tp-ribbon{padding:.7rem 1rem .7rem 2.2rem}
+            .tp-tile{min-height:92px;border-radius:18px}
+            .tp-bar{position:static;border-radius:20px}.tp-select{flex-basis:100%;max-width:none}.tp-bar-btns{margin-left:0;width:100%}.tp-bar-btns .tp-btn{flex:1;justify-content:center}
+            .tp-unit{grid-template-columns:minmax(0,1fr)}.tp-manage{justify-self:end}.tp-step{min-width:104px}
+        }
         /* ===================== หน้าฝึกเขียนโค้ด v2 ===================== */
         .am-head{display:flex;align-items:center;gap:.2rem}
         .am-compass{position:relative;z-index:2;display:grid;place-items:center;width:clamp(56px,6vw,78px);height:clamp(56px,6vw,78px);border-radius:999px;font-size:clamp(30px,3.4vw,44px);
@@ -841,53 +909,43 @@
         </section>
 
         <!-- VIEW 5: TEACHER ADMIN PANEL -->
-        <section id="view-teacher" class="hidden space-y-6">
-            <div class="bg-slate-900 text-white p-6 rounded-2xl shadow-xl flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-                <div>
-                    <span class="px-3 py-1 bg-purple-500/20 text-purple-300 rounded-full text-xs border border-purple-400/30">
-                        <i class="fa-solid fa-user-shield mr-1"></i> สำหรับผู้ดูแลระบบ / ครูผู้สอน
-                    </span>
-                    <h2 class="text-2xl font-bold mt-2">แผงควบคุมระบบคลังข้อสอบ ครูคณิศร เสมพืช</h2>
-                    <p class="text-xs text-slate-400">จัดการรายวิชา หน่วยการเรียนรู้ เปิด-ปิดข้อสอบ และส่งออกผลสอบ Excel</p>
+        <section id="view-teacher" class="hidden space-y-5 tp-v2">
+            <!-- ===== แผงควบคุมครู v2 ===== -->
+            <div class="tp-hero">
+                <div class="tp-title">
+                    <div class="tp-char" id="tp-char"><img src="krubell.webp" alt="ครูเบล" onerror="this.onerror=null;this.src='explorer.png'"></div>
+                    <div class="tp-ribbon">
+                        <h2>⚙️ แผงควบคุมครู</h2>
+                        <p>จัดการรายวิชา ข้อสอบ ด่านฝึกเขียนโค้ด และติดตามการเรียนรู้ ในหน้าเดียว</p>
+                    </div>
                 </div>
-                <div class="flex flex-wrap items-center gap-2">
-                    <button onclick="openManageCoursesModal()" class="bg-purple-600 hover:bg-purple-500 text-white font-medium px-4 py-2 rounded-xl text-sm transition flex items-center shadow-md">
-                        <i class="fa-solid fa-book-bookmark mr-1.5"></i> จัดการรายวิชา
-                    </button>
-                    <button onclick="openAddUnitModal()" class="bg-indigo-600 hover:bg-indigo-500 text-white font-medium px-4 py-2 rounded-xl text-sm transition flex items-center shadow-md">
-                        <i class="fa-solid fa-plus mr-1.5"></i> เพิ่มหน่วยการเรียนรู้
-                    </button>
+                <div class="tp-tiles" role="tablist">
+                    <button onclick="switchTeacherTab('units')" id="teacher-tab-btn-units" class="tp-tile" style="--c1:#2563eb;--c2:#1d4ed8;--sh:#1e3a8a"><span>📚</span>หน่วย &amp; ข้อสอบ</button>
+                    <button onclick="switchTeacherTab('adventure')" id="teacher-tab-btn-adventure" class="tp-tile" style="--c1:#f59e0b;--c2:#d97706;--sh:#92400e"><span>🗺️</span>ด่านฝึกเขียนโค้ด</button>
+                    <button onclick="switchTeacherTab('students')" id="teacher-tab-btn-students" class="tp-tile" style="--c1:#8b5cf6;--c2:#6d28d9;--sh:#4c1d95"><span>👥</span>นักเรียน</button>
+                    <button onclick="switchTeacherTab('analytics')" id="teacher-tab-btn-analytics" class="tp-tile" style="--c1:#22c55e;--c2:#15803d;--sh:#14532d"><span>📊</span>รายงานผล</button>
+                    <button onclick="switchTeacherTab('export')" id="teacher-tab-btn-export" class="tp-tile" style="--c1:#fb923c;--c2:#ea580c;--sh:#9a3412"><span>📗</span>ส่งออก Excel</button>
                 </div>
             </div>
 
-            <!-- Tab Switcher for Admin Panel -->
-            <div class="flex border-b border-slate-200 space-x-4">
-                <button onclick="switchTeacherTab('units')" id="teacher-tab-btn-units" class="px-4 py-2 font-semibold text-sm border-b-2 border-indigo-600 text-indigo-600">
-                    <i class="fa-solid fa-toggle-on mr-1"></i> จัดการเปิด-ปิดข้อสอบ & คลังข้อสอบ
-                </button>
-                <button onclick="switchTeacherTab('students')" id="teacher-tab-btn-students" class="px-4 py-2 font-semibold text-sm text-slate-500 hover:text-slate-800 border-b-2 border-transparent">
-                    <i class="fa-solid fa-users mr-1"></i> รายชื่อนักเรียน & สรุปคะแนน
-                </button>
-                <button onclick="switchTeacherTab('analytics')" id="teacher-tab-btn-analytics" class="px-4 py-2 font-semibold text-sm text-slate-500 hover:text-slate-800 border-b-2 border-transparent">
-                    <i class="fa-solid fa-chart-line mr-1 text-rose-500"></i> วิเคราะห์การเรียนรู้
-                </button>
-                <button onclick="switchTeacherTab('adventure')" id="teacher-tab-btn-adventure" class="px-4 py-2 font-semibold text-sm text-slate-500 hover:text-slate-800 border-b-2 border-transparent">
-                    <i class="fa-solid fa-map-location-dot mr-1 text-amber-500"></i> โจทย์แผนที่ผจญภัย
-                </button>
-                <button onclick="switchTeacherTab('export')" id="teacher-tab-btn-export" class="px-4 py-2 font-semibold text-sm text-slate-500 hover:text-slate-800 border-b-2 border-transparent">
-                    <i class="fa-solid fa-file-excel mr-1 text-emerald-600"></i> ส่งออกรายงาน Excel
-                </button>
+            <!-- แถบรายวิชา (ใช้ร่วมทุกหมวด) -->
+            <div class="tp-bar">
+                <label class="tp-bar-l"><span class="text-2xl">📖</span>เลือกรายวิชา :</label>
+                <select id="teacher-course-select" onchange="tpCourseChanged()" class="tp-select"></select>
+                <div id="tp-stats" class="tp-stats"></div>
+                <div class="tp-bar-btns">
+                    <button onclick="openManageCoursesModal()" class="tp-btn ghost">📚 จัดการรายวิชา</button>
+                    <button onclick="openAddUnitModal()" class="tp-btn">＋ เพิ่มหน่วยการเรียนรู้</button>
+                </div>
             </div>
 
             <!-- TAB 1: UNIT TOGGLES & COURSES -->
             <div id="teacher-tab-units" class="space-y-4">
-                <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-200 flex items-center space-x-3">
-                    <label class="text-xs font-bold text-slate-700 whitespace-nowrap">เลือกรายวิชาเพื่อจัดการ:</label>
-                    <select id="teacher-course-select" onchange="renderTeacherUnitsList()" class="bg-slate-50 border border-slate-300 text-slate-800 text-sm rounded-lg p-2 focus:ring-indigo-500 focus:border-indigo-500 w-full sm:w-80">
-                    </select>
+                <div class="tp-card">
+                    <div class="tp-card-h"><span class="text-3xl">📘</span><h3>หน่วยการเรียนรู้</h3><span id="tp-unit-count" class="tp-pill"></span>
+                        <span class="ml-auto text-[11px] text-slate-500 hidden md:inline">เปิด/ปิดแต่ละขั้นได้ทันที · ตั้งค่าอื่นอยู่ในปุ่ม “จัดการ”</span></div>
+                <div id="teacher-units-list" class="space-y-3">
                 </div>
-
-                <div id="teacher-units-list" class="space-y-4">
                 </div>
             </div>
 
@@ -1662,8 +1720,8 @@
             populateCourseDropdowns(); populateExportRoomDropdown();
             const restore = () => Object.entries(keep).forEach(([id, val]) => { const el = document.getElementById(id); if (el && [...el.options].some(o => o.value === val)) el.value = val; });
             restore();
-            document.body.classList.toggle('home-scene', v === 'home'); if (v === 'home') hvSyncHdr();
-            if (v === 'home') { renderMyCourses(); renderLearnPath(); homeLbRender(); renderHomeUnits(); renderLeaderboard(); } else if (v === 'leaderboard') lbRender(); else if (v === 'units') renderUnitsExamList(); else if (v === 'analytics') renderAnalyticsView(); else if (v === 'teacher') { renderTeacherUnitsList(); renderStudentTable(); renderAdvTeacher(); } else if (v === 'adventure') advLoad().then(advRenderAll);
+            document.body.classList.toggle('home-scene', v === 'home' || v === 'teacher'); if (v === 'home' || v === 'teacher') hvSyncHdr();
+            if (v === 'home') { renderMyCourses(); renderLearnPath(); homeLbRender(); renderHomeUnits(); renderLeaderboard(); } else if (v === 'leaderboard') lbRender(); else if (v === 'units') renderUnitsExamList(); else if (v === 'analytics') renderAnalyticsView(); else if (v === 'teacher') { renderTeacherUnitsList(); renderStudentTable(); renderAdvTeacher(); if (!document.querySelector('.tp-tile.active')) { let t = 'units'; try { t = localStorage.getItem('pkw_tp_tab') || 'units'; } catch (_) { } switchTeacherTab(t); } else tpSyncCourse(); } else if (v === 'adventure') advLoad().then(advRenderAll);
             restore();
         }
 
@@ -2219,7 +2277,7 @@
             if (targetView) targetView.classList.remove('hidden');
             const bn = document.getElementById('app-banner');
             if (bn) bn.classList.toggle('hidden', viewId === 'exam' || viewId === 'adventure' || viewId === 'leaderboard' || viewId === 'home');
-            document.body.classList.toggle('home-scene', viewId === 'home'); if (viewId === 'home') hvSyncHdr();
+            document.body.classList.toggle('home-scene', viewId === 'home' || viewId === 'teacher'); if (viewId === 'home' || viewId === 'teacher') hvSyncHdr();
 
             window.scrollTo({ top: 0, behavior: 'smooth' });
 
@@ -2922,7 +2980,7 @@
                 showToast(`${unit.title}: ${isChecked ? 'เปิด' : 'ปิด'} ข้อสอบหลังเรียนแล้ว`, isChecked ? 'success' : 'warning');
             }
             patchUnit(unit.id, { [examType === 'pre' ? 'isPreOpen' : 'isPostOpen']: isChecked });
-            renderHomeUnits();
+            renderHomeUnits(); try { renderTeacherUnitsList(); } catch (_) { }
         }
 
         // Home View Rendering
@@ -3230,41 +3288,48 @@
 
         // Teacher Admin Section & Excel Export
         function switchTeacherTab(tab) {
-            const btnUnits = document.getElementById('teacher-tab-btn-units');
-            const btnStudents = document.getElementById('teacher-tab-btn-students');
-            const btnExport = document.getElementById('teacher-tab-btn-export');
-            const btnAdv = document.getElementById('teacher-tab-btn-adventure');
-            const tabAdv = document.getElementById('teacher-tab-adventure');
-            const btnTa = document.getElementById('teacher-tab-btn-analytics');
-            const tabTa = document.getElementById('teacher-tab-analytics');
-            
-            const tabUnits = document.getElementById('teacher-tab-units');
-            const tabStudents = document.getElementById('teacher-tab-students');
-            const tabExport = document.getElementById('teacher-tab-export');
-
-            [btnUnits, btnStudents, btnExport, btnAdv, btnTa].forEach(b => {
-                if (b) b.className = 'px-4 py-2 font-semibold text-sm text-slate-500 hover:text-slate-800 border-b-2 border-transparent';
+            const T = ['units', 'students', 'export', 'adventure', 'analytics'];
+            if (!T.includes(tab)) tab = 'units';
+            T.forEach(k => {
+                const btn = document.getElementById('teacher-tab-btn-' + k), pane = document.getElementById('teacher-tab-' + k);
+                if (btn) { btn.classList.toggle('active', k === tab); btn.setAttribute('aria-selected', k === tab); }
+                if (pane) pane.classList.toggle('hidden', k !== tab);
             });
-            [tabUnits, tabStudents, tabExport, tabAdv, tabTa].forEach(t => { if (t) t.classList.add('hidden'); });
-
-            if (tab === 'units') {
-                if (btnUnits) btnUnits.className = 'px-4 py-2 font-semibold text-sm border-b-2 border-indigo-600 text-indigo-600';
-                if (tabUnits) tabUnits.classList.remove('hidden');
-            } else if (tab === 'students') {
-                if (btnStudents) btnStudents.className = 'px-4 py-2 font-semibold text-sm border-b-2 border-indigo-600 text-indigo-600';
-                if (tabStudents) tabStudents.classList.remove('hidden');
-            } else if (tab === 'export') {
-                if (btnExport) btnExport.className = 'px-4 py-2 font-semibold text-sm border-b-2 border-emerald-600 text-emerald-600';
-                if (tabExport) tabExport.classList.remove('hidden');
-            } else if (tab === 'adventure') {
-                if (btnAdv) btnAdv.className = 'px-4 py-2 font-semibold text-sm border-b-2 border-amber-500 text-amber-600';
-                if (tabAdv) tabAdv.classList.remove('hidden');
-                renderAdvTeacher();
-            } else if (tab === 'analytics') {
-                if (btnTa) btnTa.className = 'px-4 py-2 font-semibold text-sm border-b-2 border-rose-500 text-rose-600';
-                if (tabTa) tabTa.classList.remove('hidden');
-                renderTeacherAnalytics();
-            }
+            try { localStorage.setItem('pkw_tp_tab', tab); } catch (_) { }
+            tpSyncCourse();
+            if (tab === 'adventure') renderAdvTeacher();
+            else if (tab === 'analytics') renderTeacherAnalytics();
+            else if (tab === 'students') { try { filterStudentList(); } catch (_) { } }
+        }
+        // รายวิชาที่เลือกในแถบด้านบน ใช้ร่วมกันทุกหมวด (ไม่ต้องเลือกซ้ำในแต่ละแท็บ)
+        function tpToggleMenu(btn) {
+            const m = btn.nextElementSibling, open = m.classList.contains('hidden');
+            document.querySelectorAll('.tp-menu').forEach(x => x.classList.add('hidden'));
+            if (open) m.classList.remove('hidden');
+        }
+        document.addEventListener('click', e => { if (!e.target.closest('.tp-manage')) document.querySelectorAll('.tp-menu').forEach(x => x.classList.add('hidden')); });
+        function tpSyncCourse() {
+            const cid = document.getElementById('teacher-course-select')?.value; if (!cid) return;
+            ['ta-course', 'export-course-select', 'student-course-filter'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el && el.value !== cid && [...el.options].some(o => o.value === cid)) el.value = cid;
+            });
+            tpRenderStats();
+        }
+        function tpCourseChanged() {
+            renderTeacherUnitsList(); tpSyncCourse();
+            const vis = k => !document.getElementById('teacher-tab-' + k)?.classList.contains('hidden');
+            if (vis('analytics')) renderTeacherAnalytics();
+            if (vis('students')) { try { filterStudentList(); } catch (_) { } }
+        }
+        function tpRenderStats() {
+            const el = document.getElementById('tp-stats'); if (!el) return;
+            const cid = document.getElementById('teacher-course-select')?.value;
+            const units = unitsData.filter(u => u.courseId === cid);
+            const studs = (typeof courseConfigured === 'function' && courseConfigured(cid)) ? courseStudents(cid) : studentsData;
+            const preOpen = units.filter(u => u.isPreOpen).length, postOpen = units.filter(u => u.isPostOpen).length;
+            el.innerHTML = `<span title="นักเรียนในรายวิชา">👥 ${studs.length} คน</span><span title="หน่วยการเรียนรู้">📘 ${units.length} หน่วย</span><span title="เปิดสอบก่อน/หลังเรียน">🟢 ก่อน ${preOpen} · หลัง ${postOpen}</span><span title="ด่านฝึกเขียนโค้ด">🗺️ ${typeof ADV_STAGES !== 'undefined' ? ADV_STAGES.length : 0} ด่าน</span>`;
+            if (!document.querySelector('.tp-tile.active')) { let t = 'units'; try { t = localStorage.getItem('pkw_tp_tab') || 'units'; } catch (_) { } setTimeout(() => { if (!document.querySelector('.tp-tile.active')) switchTeacherTab(t); }, 0); }
         }
 
         function toggleShuffle(unitId, key, isChecked) {
@@ -3284,49 +3349,49 @@
             const filteredUnits = unitsData.filter(u => u.courseId === selectedCourseId);
 
             if (filteredUnits.length === 0) {
+                const uc0 = document.getElementById('tp-unit-count'); if (uc0) uc0.textContent = 'ทั้งหมด 0 หน่วย'; tpRenderStats();
                 container.innerHTML = `<div class="text-center py-8 text-slate-400 text-xs">ยังไม่มีหน่วยการเรียนรู้ในรายวิชานี้ กดปุ่ม "เพิ่มหน่วยการเรียนรู้" ด้านบน</div>`;
                 return;
             }
 
-            container.innerHTML = filteredUnits.map(u => `
-                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-                    <div>
-                        <h4 class="font-bold text-slate-900 text-base">${u.title}</h4>
-                        <p class="text-xs text-slate-500 mt-1">${u.description || ''}</p>
-                        <div class="flex items-center space-x-3 text-[11px] text-slate-400 mt-2">
-                            <span><i class="fa-solid fa-list-check mr-1"></i> ${(u.questions && u.questions.length) || u.questionCount || 0} ข้อ</span>
-                            <span><i class="fa-regular fa-clock mr-1"></i> เวลาสอบ: ${u.timeLimitMinutes || 20} นาที</span>
+            const UIC = ['🐍', '📦', '🧮', '🔀', '🔁', '🧩', '📚', '🗂️', '🧠', '🚀'];
+            const nStage = typeof ADV_STAGES !== 'undefined' ? ADV_STAGES.length : 0;
+            const sw = (on, fn, label) => `<label class="tp-sw" title="${label}"><input type="checkbox" ${on ? 'checked' : ''} onchange="${fn}"><i></i></label>`;
+            container.innerHTML = filteredUnits.map((u, i) => {
+                const nq = (u.questions && u.questions.length) || u.questionCount || 0;
+                const preN = new Set(examResultsData.filter(r => r.unitId === u.id && r.examType === 'pre').map(r => r.uid)).size;
+                const postN = new Set(examResultsData.filter(r => r.unitId === u.id && r.examType === 'post').map(r => r.uid)).size;
+                return `<div class="tp-unit ${u.isPreOpen || u.isPostOpen ? 'on' : ''}">
+                    <div class="tp-unit-info">
+                        <span class="tp-num">${i + 1}</span><span class="tp-ic">${UIC[i % UIC.length]}</span>
+                        <div class="min-w-0">
+                            <h4>${u.title}</h4>
+                            <p>${u.description || ''}</p>
+                            <div class="tp-meta"><span>📝 ${nq} ข้อ</span><span>⏱️ ${u.timeLimitMinutes || 20} นาที</span>${u.shuffleQuestions !== false ? '<span>🔀 สุ่มโจทย์</span>' : ''}${u.shuffleOptions !== false ? '<span>🔀 สุ่มตัวเลือก</span>' : ''}</div>
                         </div>
                     </div>
-                    <div class="flex flex-wrap items-center gap-2">
-                        <label class="flex items-center space-x-2 text-xs bg-slate-100 px-3 py-1.5 rounded-lg border cursor-pointer">
-                            <input type="checkbox" ${u.isPreOpen ? 'checked' : ''} onchange="toggleExamStatus('${u.id}', 'pre', this.checked)" class="rounded text-amber-600 focus:ring-amber-500">
-                            <span>ก่อนเรียน</span>
-                        </label>
-                        <label class="flex items-center space-x-2 text-xs bg-slate-100 px-3 py-1.5 rounded-lg border cursor-pointer">
-                            <input type="checkbox" ${u.isPostOpen ? 'checked' : ''} onchange="toggleExamStatus('${u.id}', 'post', this.checked)" class="rounded text-indigo-600 focus:ring-indigo-500">
-                            <span>หลังเรียน</span>
-                        </label>
-                        <label class="flex items-center space-x-2 text-xs bg-emerald-50 px-3 py-1.5 rounded-lg border border-emerald-200 cursor-pointer" title="สุ่มลำดับโจทย์ทุกครั้งที่นักเรียนเริ่มสอบ">
-                            <input type="checkbox" ${u.shuffleQuestions !== false ? 'checked' : ''} onchange="toggleShuffle('${u.id}', 'shuffleQuestions', this.checked)" class="rounded text-emerald-600 focus:ring-emerald-500">
-                            <span><i class="fa-solid fa-shuffle mr-1"></i>สุ่มโจทย์</span>
-                        </label>
-                        <label class="flex items-center space-x-2 text-xs bg-emerald-50 px-3 py-1.5 rounded-lg border border-emerald-200 cursor-pointer" title="สุ่มลำดับตัวเลือกในข้อปรนัย">
-                            <input type="checkbox" ${u.shuffleOptions !== false ? 'checked' : ''} onchange="toggleShuffle('${u.id}', 'shuffleOptions', this.checked)" class="rounded text-emerald-600 focus:ring-emerald-500">
-                            <span><i class="fa-solid fa-shuffle mr-1"></i>สุ่มตัวเลือก</span>
-                        </label>
-                        <button onclick="openManageQuestionsModal('${u.id}')" class="px-3 py-1.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-bold rounded-lg border border-indigo-200">
-                            <i class="fa-solid fa-gear mr-1"></i> ข้อสอบ
-                        </button>
-                        <button onclick="openEditUnitModal('${u.id}')" class="px-3 py-1.5 bg-amber-50 hover:bg-amber-100 text-amber-700 text-xs font-bold rounded-lg border border-amber-200" title="แก้ไขหน่วยเรียนรู้">
-                            <i class="fa-solid fa-pen-to-square mr-1"></i> แก้ไข
-                        </button>
-                        <button onclick="handleDeleteUnit('${u.id}')" class="px-3 py-1.5 bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold rounded-lg border border-rose-200" title="ลบหน่วยเรียนรู้">
-                            <i class="fa-solid fa-trash mr-1"></i> ลบ
-                        </button>
+                    <div class="tp-steps">
+                        <div class="tp-step ${u.isPreOpen ? 'on' : ''}"><b>📝 ก่อนเรียน</b>${sw(u.isPreOpen, `toggleExamStatus('${u.id}','pre',this.checked)`, 'เปิด/ปิดสอบก่อนเรียน')}<small>สอบแล้ว ${preN} คน</small></div>
+                        <span class="tp-arrow">›</span>
+                        <button type="button" class="tp-step on link" onclick="switchTeacherTab('adventure')" title="จัดการด่านฝึกเขียนโค้ด"><b>💻 ฝึกเขียนโค้ด</b><span class="tp-go">${nStage} ด่าน ›</span><small>แก้ไขโจทย์ด่าน</small></button>
+                        <span class="tp-arrow">›</span>
+                        <div class="tp-step ${u.isPostOpen ? 'on' : ''}"><b>✅ หลังเรียน</b>${sw(u.isPostOpen, `toggleExamStatus('${u.id}','post',this.checked)`, 'เปิด/ปิดสอบหลังเรียน')}<small>สอบแล้ว ${postN} คน</small></div>
                     </div>
-                </div>
-            `).join('');
+                    <div class="tp-manage">
+                        <button type="button" class="tp-btn-m" onclick="tpToggleMenu(this)">⚙️ จัดการ ▾</button>
+                        <div class="tp-menu hidden">
+                            <button onclick="openManageQuestionsModal('${u.id}')">📝 จัดการข้อสอบ (${nq} ข้อ)</button>
+                            <button onclick="openEditUnitModal('${u.id}')">✏️ แก้ไขหน่วย / เวลาสอบ</button>
+                            <label><input type="checkbox" ${u.shuffleQuestions !== false ? 'checked' : ''} onchange="toggleShuffle('${u.id}','shuffleQuestions',this.checked);renderTeacherUnitsList()"> 🔀 สุ่มลำดับโจทย์</label>
+                            <label><input type="checkbox" ${u.shuffleOptions !== false ? 'checked' : ''} onchange="toggleShuffle('${u.id}','shuffleOptions',this.checked);renderTeacherUnitsList()"> 🔀 สุ่มลำดับตัวเลือก</label>
+                            <button onclick="switchTeacherTab('analytics')">📊 ดูรายงานผลรายวิชา</button>
+                            <hr><button class="danger" onclick="handleDeleteUnit('${u.id}')">🗑️ ลบหน่วยนี้</button>
+                        </div>
+                    </div>
+                </div>`;
+            }).join('');
+            const uc = document.getElementById('tp-unit-count'); if (uc) uc.textContent = `ทั้งหมด ${filteredUnits.length} หน่วย`;
+            tpRenderStats();
         }
 
         function handleSaveUnit(e) {
