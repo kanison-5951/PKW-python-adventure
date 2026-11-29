@@ -304,6 +304,61 @@
         .sx-clip{position:absolute;left:-26px;top:-24px;font-size:clamp(40px,4vw,56px);transform:rotate(-14deg);filter:drop-shadow(0 4px 3px rgba(60,30,10,.4));z-index:2}
         .sx-py{position:absolute;right:-24px;top:-22px;width:clamp(50px,4.6vw,64px);height:clamp(50px,4.6vw,64px);padding:8px;border-radius:999px;background:#fff;border:3px solid #7c4a1e;box-shadow:0 4px 0 #5b3311,0 8px 12px rgba(60,30,10,.3);z-index:2}
         @media (max-width:640px){.sx-hero{min-height:0}.sx-char{width:104px;margin-right:-1.4rem}.sx-wood{padding:.7rem 1.2rem .9rem;margin:1.2rem 0 1.8rem}.sx-wood h2{font-size:24px;-webkit-text-stroke:5px #6b3a12}.sx-wood p{font-size:10px;padding:.25rem .7rem;margin:.4rem -.6rem -2.2rem;white-space:normal}.sx-clip{display:none}.sx-py{width:40px;height:40px;padding:5px;right:-12px;top:-16px}.sx-wood::before,.sx-wood::after{display:none}}
+        /* ---------- ครูเบลล์ AI Coding Coach (แผงช่วยเหลือข้าง Editor) ---------- */
+        .cb-panel{background:#fff;border:4px solid #fff;border-radius:26px;box-shadow:0 0 0 2px rgba(167,139,250,.35),0 16px 34px rgba(30,27,75,.18);overflow:hidden}
+        .cb-head{display:flex;align-items:center;gap:.7rem;padding:.55rem .9rem .55rem .6rem;color:#fff;background:linear-gradient(110deg,#7c3aed,#6366f1 55%,#0ea5e9)}
+        .cb-avatar{width:58px;height:58px;flex:0 0 auto;border-radius:18px;object-fit:cover;object-position:50% 12%;background:#ede9fe;border:3px solid #fff;box-shadow:0 4px 10px rgba(30,27,75,.3)}
+        .cb-name{font:600 18px/1.15 'Mitr',sans-serif}
+        .cb-name span{font:500 11px/1 'Mitr',sans-serif;background:rgba(255,255,255,.22);border-radius:999px;padding:.2rem .5rem;margin-left:.2rem;vertical-align:middle}
+        .cb-sub{font-size:11.5px;opacity:.92;line-height:1.35;margin-top:.15rem}
+        .cb-mode{margin-left:auto;flex:0 0 auto;font:500 11.5px/1 'Mitr',sans-serif;background:#fff;color:#5b21b6;border-radius:999px;padding:.4rem .6rem;box-shadow:0 2px 0 rgba(30,27,75,.25);white-space:nowrap;cursor:help}
+        .cb-mini-av{width:34px;height:34px;flex:0 0 auto;border-radius:12px;object-fit:cover;object-position:50% 12%;background:#ede9fe;border:2px solid #fff;box-shadow:0 2px 5px rgba(30,27,75,.2);margin-top:2px}
+        .cb-feed{padding:.8rem;display:flex;flex-direction:column;gap:.55rem;max-height:26rem;overflow-y:auto;font-size:14px;background:linear-gradient(180deg,#faf5ff,#fff 40%)}
+        .cb-feed pre{white-space:pre-wrap;overflow-wrap:anywhere}
+        .cb-levels{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.4rem;padding:.6rem;border-top:2px dashed #ede9fe;background:#fbfaff}
+        .cb-levels.busy{opacity:.6;pointer-events:none}
+        .cb-lv{position:relative;display:flex;flex-direction:column;align-items:center;gap:.15rem;padding:.5rem .25rem .45rem;border-radius:16px;border:2px solid #ddd6fe;background:#fff;box-shadow:0 3px 0 #ddd6fe;text-align:center;transition:transform .1s,background .15s;min-width:0}
+        .cb-lv:hover:not(:disabled){background:#f5f3ff}
+        .cb-lv:active:not(:disabled){transform:translateY(2px)}
+        .cb-lv-n{position:absolute;top:-7px;left:-5px;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font:600 11px/1 'Mitr',sans-serif;color:#fff;background:#7c3aed;border:2px solid #fff}
+        .cb-lv-ic{font-size:22px;line-height:1}
+        .cb-lv-t{display:flex;flex-direction:column;min-width:0}
+        .cb-lv-t b{font:600 12.5px/1.2 'Mitr',sans-serif;color:#3b0764}
+        .cb-lv-t small{font-size:10px;line-height:1.25;color:#6b7280;margin-top:.15rem}
+        .cb-lv.used{background:#f5f3ff;border-color:#c4b5fd}
+        .cb-lv.used .cb-lv-n{background:#22c55e}
+        .cb-lv.lock{background:#f8fafc;border-color:#e2e8f0;box-shadow:0 3px 0 #e2e8f0;cursor:not-allowed}
+        .cb-lv.lock .cb-lv-ic{filter:grayscale(1);opacity:.45}.cb-lv.lock .cb-lv-n{background:#94a3b8}.cb-lv.lock b{color:#64748b}
+        .cb-cat{display:inline-flex;align-items:center;gap:.25rem;font:600 11px/1 'Mitr',sans-serif;border-radius:999px;padding:.3rem .55rem;border:1.5px solid}
+        .cb-c-syn{background:#fef3c7;color:#92400e;border-color:#fcd34d}.cb-c-run{background:#ffe4e6;color:#9f1239;border-color:#fda4af}
+        .cb-c-log{background:#e0f2fe;color:#075985;border-color:#7dd3fc}.cb-c-inc{background:#ede9fe;color:#5b21b6;border-color:#c4b5fd}
+        .cb-praise{margin:.2rem 0 .35rem;padding:.35rem .6rem;border-radius:12px;background:#ecfdf5;color:#065f46;font-weight:600}
+        .cb-q{margin-top:.45rem;padding:.45rem .6rem;border-radius:12px;background:#fff;border:2px dashed #a78bfa;color:#4c1d95}
+        .cb-ul{margin-top:.25rem;padding-left:1.1rem;list-style:disc;font-size:13px}
+        .cb-code{font-family:'Fira Code',ui-monospace,Consolas,monospace;font-size:12px;line-height:1.55;background:#1e2433;color:#e2e8f0;border-radius:10px;padding:.5rem .65rem;margin:.35rem 0;overflow-x:auto;white-space:pre}
+        .cb-feed .cb-code{white-space:pre}
+        .cb-lines span{display:block}.cb-lines i{display:inline-block;width:2em;color:#64748b;font-style:normal;user-select:none}
+        .cb-lines .cb-bad{background:rgba(244,63,94,.28);border-radius:4px;box-shadow:inset 3px 0 0 #f43f5e}
+        .cb-pre{background:rgba(255,255,255,.8);border-radius:10px;padding:.5rem .6rem;margin:.35rem 0;font-size:13px}
+        .cb-concept{margin-top:.45rem;padding:.5rem .6rem;border-radius:12px;background:#fff;border:1px solid #bae6fd}
+        .cb-io{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.35rem;margin:.4rem 0}
+        .cb-io small{display:block;font-size:11px;color:#64748b}
+        .cb-io pre{font-family:ui-monospace,Consolas,monospace;font-size:12px;background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:.3rem .4rem;min-height:1.8rem}
+        .cb-io pre.ok{color:#15803d}.cb-io pre.bad{color:#be123c}
+        .cb-steps{counter-reset:st;margin-top:.4rem;display:flex;flex-direction:column;gap:.35rem}
+        .cb-steps li{counter-increment:st;position:relative;padding-left:1.7rem}
+        .cb-steps li::before{content:counter(st);position:absolute;left:0;top:.45rem;width:1.25rem;height:1.25rem;border-radius:50%;background:#7c3aed;color:#fff;font:600 11px/1.25rem 'Mitr',sans-serif;text-align:center}
+        .cb-steps .cb-code{margin:.2rem 0}
+        .cb-mini{margin-top:.2rem;font:500 12.5px/1 'Mitr',sans-serif;background:#fff;border:2px solid #93c5fd;color:#1d4ed8;border-radius:999px;padding:.45rem .8rem}
+        .cb-mini:hover{background:#eff6ff}
+        @media (max-width:640px){
+            .cb-levels{grid-template-columns:repeat(2,minmax(0,1fr))}
+            .cb-levels .cb-lv:last-child{grid-column:1/-1}
+            .cb-lv{flex-direction:row;justify-content:flex-start;text-align:left;gap:.45rem;padding:.5rem .6rem}
+            .cb-lv-t small{font-size:10.5px}
+            .cb-head{flex-wrap:wrap}.cb-mode{margin-left:0}
+            .cb-io{grid-template-columns:1fr}
+        }
         /* ---------- หน้าทำข้อสอบ (ex-v2) ---------- */
         .ex-v2 .hidden{display:none!important}
         .ex-hero{min-height:170px;padding-top:0}
@@ -1309,6 +1364,26 @@
                             </div>
                         </div>
                     </div>
+                    <!-- วิเคราะห์การช่วยเหลือนักเรียน (ครูเบลล์ AI Coding Coach) -->
+                    <div class="bg-white p-5 rounded-2xl shadow-sm border-2 border-violet-200 space-y-4">
+                        <div class="flex items-center gap-3 flex-wrap">
+                            <img src="krubell.webp" alt="" class="w-11 h-11 rounded-xl object-cover object-top bg-violet-100 border-2 border-white shadow" onerror="this.remove()">
+                            <div><h4 class="font-bold text-violet-800 text-sm">🤖 วิเคราะห์การช่วยเหลือนักเรียน (ครูเบลล์ AI Coding Coach)</h4>
+                            <div class="text-[11px] text-slate-500">ดูว่านักเรียนติดตรงไหน ขอความช่วยเหลือระดับใด และแก้ได้เองหรือไม่ — ไม่ใช่ดูแค่คะแนน</div></div>
+                        </div>
+                        <div id="ta-help-kpis" class="grid grid-cols-2 md:grid-cols-4 gap-3"></div>
+                        <div class="grid lg:grid-cols-3 gap-4">
+                            <div><h5 class="text-xs font-bold text-slate-700 mb-2">🪜 ระดับความช่วยเหลือที่ใช้</h5><div id="ta-help-levels" class="space-y-1.5"></div></div>
+                            <div><h5 class="text-xs font-bold text-slate-700 mb-2">🐞 ประเภทข้อผิดพลาด (4 กลุ่ม)</h5><div id="ta-help-cats" class="space-y-1.5"></div></div>
+                            <div><h5 class="text-xs font-bold text-slate-700 mb-2">🧗 ด่านที่ขอความช่วยเหลือมากที่สุด</h5><div id="ta-help-stages" class="space-y-1.5"></div></div>
+                        </div>
+                        <div class="grid lg:grid-cols-2 gap-4">
+                            <div><h5 class="text-xs font-bold text-rose-700 mb-1">🙋 นักเรียนที่ควรได้รับการช่วยเหลือจากครูเพิ่มเติม <span id="ta-help-need-count" class="font-normal text-slate-500"></span></h5>
+                                <div class="text-[11px] text-slate-500 mb-2">เกณฑ์: ตรวจผิดในด่านที่ยังไม่ผ่านรวม 5 ครั้งขึ้นไป · ดูเฉลย 2 ด่านขึ้นไป · ใช้ตัวอย่างโค้ด (ระดับ 4) แล้วยังไม่ผ่าน</div>
+                                <div id="ta-help-need" class="space-y-2"></div></div>
+                            <div><h5 class="text-xs font-bold text-slate-700 mb-2">🔁 นักเรียนที่ตรวจโค้ดไม่ผ่านหลายครั้ง</h5><div id="ta-help-fails" class="space-y-2"></div></div>
+                        </div>
+                    </div>
                     <div id="ta-risk-card" class="grid lg:grid-cols-2 gap-4">
                         <div class="bg-white p-5 rounded-2xl shadow-sm border-2 border-rose-200">
                             <h4 class="font-bold text-rose-700 text-sm mb-3 flex items-center">⚠️ นักเรียนที่มีความเสี่ยง <span id="ta-risk-count" class="ml-auto text-xs font-normal text-slate-500"></span></h4>
@@ -1543,13 +1618,14 @@
                         <div id="adv-prob-tests" class="text-xs text-slate-500"></div>
                     </div>
                     <!-- Python Helper -->
-                    <div id="adv-helper" class="bg-white rounded-3xl border-4 border-white shadow-xl overflow-hidden">
-                        <div class="bg-gradient-to-r from-emerald-500 to-teal-500 text-white px-4 py-1.5 font-game flex items-center gap-2"><img src="explorer.png" alt="" class="w-9 h-9 object-contain -my-1 drop-shadow" onerror="this.outerHTML='🧭'"> น้องไพ ผู้ช่วย <span class="text-[11px] opacity-90 ml-auto font-sans">คำใบ้ทีละขั้น ไม่เฉลยทันที</span></div>
-                        <div id="adv-helper-feed" class="p-3 space-y-2 max-h-96 overflow-y-auto text-sm"></div>
-                        <div class="p-3 pt-0 grid grid-cols-2 gap-2">
-                            <button id="adv-hint" class="adv-btn bg-yellow-100 text-yellow-800 font-game py-2 rounded-xl shadow-[0_4px_0_#fde68a] text-sm">💡 ขอคำใบ้</button>
-                            <button id="adv-approach" class="adv-btn bg-sky-100 text-sky-800 font-game py-2 rounded-xl shadow-[0_4px_0_#bae6fd] text-sm">🧭 แนวทางการคิด</button>
+                    <div id="adv-helper" class="cb-panel">
+                        <div class="cb-head">
+                            <img src="krubell.webp" alt="ครูเบลล์" class="cb-avatar" onerror="this.onerror=null;this.src='explorer.png'">
+                            <div class="min-w-0"><div class="cb-name">ครูเบลล์ <span>AI Coding Coach</span></div><div class="cb-sub">ช่วยทีละขั้น ไม่เฉลยทันที · ผิดได้ แต่เราจะหาทางแก้ด้วยกัน</div></div>
+                            <span id="cb-mode" class="cb-mode" title="ระดับการช่วยเหลือปรับตามการทำด่านที่ผ่านมา"></span>
                         </div>
+                        <div id="adv-helper-feed" class="cb-feed"></div>
+                        <div id="cb-levels" class="cb-levels" role="group" aria-label="ระดับความช่วยเหลือ"></div>
                     </div>
                     </div>
 
@@ -4082,8 +4158,8 @@
             { re: /RecursionError|maximum recursion/i, type: 'RecursionError', title: 'ฟังก์ชันเรียกตัวเองไม่รู้จบ', why: 'ฟังก์ชันเรียกตัวเองซ้ำโดยไม่มีจุดหยุด', fix: ['ต้องมีเงื่อนไขหยุด (base case)', 'ทุกครั้งที่เรียกซ้ำ ค่าต้องเข้าใกล้จุดหยุด'] },
             { re: /หมดเวลา|TimeLimit|timed? ?out|time limit/i, type: 'Timeout', title: 'โปรแกรมทำงานนานเกินไป', why: 'มักเกิดจากลูปไม่รู้จบ', fix: ['ลูป while ต้องเปลี่ยนค่าจนเงื่อนไขเป็นเท็จได้', 'ตรวจว่า range() ไม่ใหญ่เกินไป'] },
         ];
-        const ADV_OUT_LABEL = { NoOutput: 'ไม่แสดงผล', Spacing: 'ช่องว่าง/ขึ้นบรรทัดไม่ตรง', Case: 'ตัวพิมพ์เล็ก-ใหญ่ไม่ตรง', FloatInt: 'ได้ทศนิยมแทนจำนวนเต็ม', ExtraText: 'มีข้อความเกิน', MissingLines: 'แสดงผลไม่ครบ', ExtraLines: 'แสดงผลเกิน', WrongValue: 'คำนวณผิด', WrongOutput: 'ผลลัพธ์ไม่ตรง', HiddenCase: 'ไม่ผ่านกรณีพิเศษ (เคสซ่อน)', OtherError: 'Error อื่น ๆ' };
-        const ADV_TEACH_TIP = { IndentationError: 'ทบทวนเรื่องบล็อกและการย่อหน้าหลังเครื่องหมาย : ด้วยตัวอย่าง if/for', SyntaxError: 'ทบทวน : วงเล็บ และเครื่องหมายคำพูด ให้นักเรียนอ่าน Error แล้วชี้บรรทัดที่ผิด', NameError: 'ฝึกสะกดชื่อตัวแปร/คำสั่ง และย้ำว่าข้อความต้องอยู่ในเครื่องหมายคำพูด', TypeError: 'ย้ำว่า input() ได้ข้อความเสมอ ต้องแปลงด้วย int()/float() ก่อนคำนวณ', ValueError: 'ฝึกการรับหลายค่าด้วย input().split() และการแปลงชนิดข้อมูล', EOFError: 'ฝึกอ่านรูปแบบ Input ในโจทย์ ว่ามีกี่บรรทัด/กี่ค่าต่อบรรทัด', Timeout: 'ทบทวนเงื่อนไขหยุดของ while loop', Spacing: 'สอนความต่างของ print(a, b) กับการต่อข้อความด้วย +', ExtraText: 'ย้ำว่าข้อความใน input("...") ถูกนับเป็น Output', MissingLines: 'ทบทวน range() และตำแหน่ง print ในลูป', ExtraLines: 'ทบทวน range() และตำแหน่ง print ในลูป', WrongValue: 'ให้นักเรียนฝึก trace โค้ดด้วยมือกับ Input ตัวอย่าง', HiddenCase: 'ฝึกคิดกรณีขอบ (0, ค่าติดลบ, ค่าเท่ากัน, ข้อมูลตัวเดียว)', FloatInt: 'ทบทวนความต่างของ / กับ //', NoOutput: 'ย้ำการใช้ print() และการเรียกใช้ฟังก์ชัน', Case: 'ย้ำว่า Python แยกตัวพิมพ์เล็ก-ใหญ่' };
+        const ADV_OUT_LABEL = { NoOutput: 'ไม่แสดงผล', Spacing: 'ช่องว่าง/ขึ้นบรรทัดไม่ตรง', Case: 'ตัวพิมพ์เล็ก-ใหญ่ไม่ตรง', FloatInt: 'ได้ทศนิยมแทนจำนวนเต็ม', ExtraText: 'มีข้อความเกิน', MissingLines: 'แสดงผลไม่ครบ', ExtraLines: 'แสดงผลเกิน', WrongValue: 'คำนวณผิด', WrongOutput: 'ผลลัพธ์ไม่ตรง', HiddenCase: 'ไม่ผ่านกรณีพิเศษ (เคสซ่อน)', Incomplete: 'เขียนโค้ดไม่ครบ', OtherError: 'Error อื่น ๆ' };
+        const ADV_TEACH_TIP = { IndentationError: 'ทบทวนเรื่องบล็อกและการย่อหน้าหลังเครื่องหมาย : ด้วยตัวอย่าง if/for', SyntaxError: 'ทบทวน : วงเล็บ และเครื่องหมายคำพูด ให้นักเรียนอ่าน Error แล้วชี้บรรทัดที่ผิด', NameError: 'ฝึกสะกดชื่อตัวแปร/คำสั่ง และย้ำว่าข้อความต้องอยู่ในเครื่องหมายคำพูด', TypeError: 'ย้ำว่า input() ได้ข้อความเสมอ ต้องแปลงด้วย int()/float() ก่อนคำนวณ', ValueError: 'ฝึกการรับหลายค่าด้วย input().split() และการแปลงชนิดข้อมูล', EOFError: 'ฝึกอ่านรูปแบบ Input ในโจทย์ ว่ามีกี่บรรทัด/กี่ค่าต่อบรรทัด', Timeout: 'ทบทวนเงื่อนไขหยุดของ while loop', Spacing: 'สอนความต่างของ print(a, b) กับการต่อข้อความด้วย +', ExtraText: 'ย้ำว่าข้อความใน input("...") ถูกนับเป็น Output', MissingLines: 'ทบทวน range() และตำแหน่ง print ในลูป', ExtraLines: 'ทบทวน range() และตำแหน่ง print ในลูป', WrongValue: 'ให้นักเรียนฝึก trace โค้ดด้วยมือกับ Input ตัวอย่าง', HiddenCase: 'ฝึกคิดกรณีขอบ (0, ค่าติดลบ, ค่าเท่ากัน, ข้อมูลตัวเดียว)', FloatInt: 'ทบทวนความต่างของ / กับ //', NoOutput: 'ย้ำการใช้ print() และการเรียกใช้ฟังก์ชัน', Case: 'ย้ำว่า Python แยกตัวพิมพ์เล็ก-ใหญ่', Incomplete: 'ให้นักเรียนเขียนแผน (รับข้อมูล → ประมวลผล → แสดงผล) เป็นคอมเมนต์ก่อน แล้วเติมโค้ดทีละส่วน' };
         const advErrLabel = t => (PY_ERR.find(x => x.type === t) || {}).title || ADV_OUT_LABEL[t] || t;
         function pyExplain(err) {
             if (!err) return null;
@@ -4094,7 +4170,9 @@
         function pyExplainHTML(x, src) {
             const lines = String(src || '').split('\n');
             const ln = x.line && lines[x.line - 1] !== undefined ? `<div class="mt-1 font-code text-xs bg-white rounded-lg px-2 py-1 border border-rose-200 whitespace-pre-wrap">บรรทัด ${x.line}: ${esc(lines[x.line - 1]) || '(บรรทัดว่าง)'}</div>` : '';
-            return `<b>🐞 ${esc(x.title)}</b> <span class="text-[11px] opacity-70">(${esc(x.type)})</span>${ln}<div class="mt-1">${esc(x.why)}</div><ul class="mt-1 list-disc list-inside text-[13px] space-y-0.5">${x.fix.map(f => `<li>${esc(f)}</li>`).join('')}</ul>`;
+            const st = (x.type === 'SyntaxError' || x.type === 'IndentationError') && typeof coachStaticSyntax === 'function' ? coachStaticSyntax(src) : null;
+            const pin = st ? `<div class="mt-1 font-semibold">📍 จุดที่น่าจะผิด: บรรทัด ${st.line} — ${st.msg}</div>` : '';
+            return `<b>🐞 ${esc(x.title)}</b> <span class="text-[11px] opacity-70">(${esc(x.type)})</span>${ln}${pin}<div class="mt-1">${esc(x.why)}</div><ul class="mt-1 list-disc list-inside text-[13px] space-y-0.5">${x.fix.map(f => `<li>${esc(f)}</li>`).join('')}</ul>`;
         }
         function pyExplainText(err) { const x = pyExplain(err); return x ? `\n💡 ${x.title}${x.line ? ' (บรรทัด ' + x.line + ')' : ''}: ${x.why}\n- ${x.fix.join('\n- ')}` : ''; }
         // วิเคราะห์ว่าผลลัพธ์ต่างจากที่ควรได้อย่างไร (ไม่บอกคำตอบ)
@@ -4194,7 +4272,7 @@
         async function advLoad(force) {
             const who = advWho();
             if (!force && ADV.loadedFor === who) return;
-            ADV.loadedFor = who; ADV.passed = {}; ADV.codes = {}; ADV.missions = {}; ADV.drafts = {}; ADV.last = {}; ADV.tries = {}; ADV.diag = {}; ADV.bossHP = {}; ADV.cloud = false;
+            ADV.loadedFor = who; COACH.feat = {}; COACH.reveal = {}; ADV.passed = {}; ADV.codes = {}; ADV.missions = {}; ADV.drafts = {}; ADV.last = {}; ADV.tries = {}; ADV.diag = {}; ADV.bossHP = {}; ADV.cloud = false;
             try { ADV.help = JSON.parse(lsGet(advKey('help')) || '{}') || {}; } catch (e) { ADV.help = {}; }
             try { ADV.boss = JSON.parse(lsGet(advKey('boss')) || '{}') || {}; } catch (e) { ADV.boss = {}; }
             try { ADV.last = JSON.parse(lsGet(advKey('last')) || '{}') || {}; } catch (e) {}
@@ -4475,7 +4553,9 @@
                     <pre class="font-code text-sm bg-slate-900 text-green-300 p-3 rounded-xl whitespace-pre-wrap">${esc(r.out) || '(ไม่มีผลลัพธ์)'}</pre>
                     ${r.err ? `<pre class="font-code text-xs text-red-600 mt-2 whitespace-pre-wrap">${esc(r.err)}</pre><div class="mt-2 rounded-xl bg-rose-50 border border-rose-200 p-3 text-sm text-rose-900">${pyExplainHTML(pyExplain(r.err), src)}</div>` : ''}`;
                 advLog('run', ADV.stage, null, null, r.err ? pyExplain(r.err).type : 'ok');
-                if (r.err) advBotSay(pyExplainHTML(pyExplain(r.err), src), 'err');
+                if (ADV.stage) { advHelpState(ADV.stage.id).runs++; advSaveHelp(); }
+                if (r.err) { const x = pyExplain(r.err); advBotSay(`<div class="mb-1">${coachChip(coachCat(x.type))}</div>` + pyExplainHTML(x, src), 'err'); }
+                advUpdateHelpBtns();
             } finally { advBusy(false); }
         }
         async function advCheck() {
@@ -4517,12 +4597,12 @@
                 }
                 if (all) { advLog('check', s, passN, results.length, 'Pass'); ADV.diag[s.id] = null; advBotSay(`🎉 เยี่ยมมาก! ผ่านทั้ง ${passN} เคส`, 'ok'); }
                 else {
-                    const d = advDiagnose(results, src); h.fails++; advSaveHelp();
+                    let d = advDiagnose(results, src); h.fails++; advSaveHelp();
+                    const inc = coachIncomplete(src, s, coachFeatOf(src), COACH.feat[s.id] || (CAN_EDIT ? coachFeatOf(ADV_SOL[s.id]) : null));
+                    if (inc && (inc.strong || !passN && (!d || !/Error$/.test(d.type)))) d = { type: 'Incomplete', kind: 'err', html: `<b>🧩 เขียนโค้ดยังไม่ครบ</b><div class="mt-1">${inc.msg}</div><div class="mt-1">📍 ${inc.start}</div>` };
                     ADV.diag[s.id] = d; advLog('check', s, passN, results.length, d ? d.type : 'WrongOutput');
-                    if (d) { advBotSay(d.html, d.kind); box.insertAdjacentHTML('beforeend', `<div class="mt-3 rounded-xl bg-white border border-rose-200 p-3 text-sm text-rose-900"><div class="text-xs text-slate-400 font-game mb-1">🧭 น้องไพวิเคราะห์ให้</div>${d.html}</div>`); }
-                    const nudge = h.lv < s.hints.length ? `ยังติดอยู่? กด <b>💡 ขอคำใบ้ขั้นที่ ${h.lv + 1}</b> ได้เลย (ไม่เฉลยทันทีนะ)` : '';
-                    const unlock = h.fails === 2 && s.approach && !s.boss && !h.ap ? '🔓 ปลดล็อก <b>🧭 แนวทางการคิด</b> แล้ว' : '';
-                    if (nudge || unlock) advBotSay([unlock, nudge].filter(Boolean).join('<br>'), 'info');
+                    if (d) box.insertAdjacentHTML('beforeend', `<div class="mt-3 rounded-xl bg-white border border-rose-200 p-3 text-sm text-rose-900"><div class="flex items-center gap-2 text-xs text-slate-400 font-game mb-1">👩‍🏫 ครูเบลล์วิเคราะห์ให้ ${coachChip(coachCat(d.type))}</div>${d.html}</div>`);
+                    coachAfterFail(s, d, passN, results.length, src);
                     advUpdateHelpBtns();
                 }
                 if (all) info = await advOnPass(s, src);
@@ -4554,18 +4634,18 @@
                 s, first, mission,
                 newStages: ADV_STAGES.filter(x => advStOpen(x.chapter, x.idx) && !openBefore.has(x.id)),
                 newCh: ADV_CHAPTERS.filter(c => c.stages.length && advChOpen(c) && !chBefore.has(c.id)),
-                tries: ADV.tries[s.id] || 1, hint: advHelpState(s.id).lv > 0, last: ADV.last[s.id], boss: s.boss, bossSec
+                tries: ADV.tries[s.id] || 1, hint: (h => h.lv > 0 || h.l1 || h.ap || h.l4)(advHelpState(s.id)), sol: advHelpState(s.id).l5, last: ADV.last[s.id], boss: s.boss, bossSec
             };
         }
 
         // ---------- หน้าจอ 3: สรุปผลภารกิจ ----------
         function advShowComplete(info) {
             const s = info.s;
-            const stars = Math.max(1, 3 - (info.hint ? 1 : 0) - (info.tries > 3 ? 1 : 0));
+            const stars = info.sol ? 1 : Math.max(1, 3 - (info.hint ? 1 : 0) - (info.tries > 3 ? 1 : 0));
             advEl('adv-done-title').textContent = info.boss ? '👹 ปราบบอสสำเร็จ!' : 'ภารกิจสำเร็จ!';
             advEl('adv-done-stage').textContent = `${info.boss ? (ADV_BOSS_ICON[s.chapter.id] || '👹') : s.chapter.icon} ด่าน ${advLabel(s)} · ${s.title}`;
             advEl('adv-done-stars').innerHTML = [1, 2, 3].map(i => `<span class="adv-done-star ${i <= stars ? '' : 'off'}" style="animation-delay:${.25 + i * .2}s">⭐</span>`).join('');
-            advEl('adv-done-score').innerHTML = `ผ่าน Test Case <b>${info.last ? info.last.p + '/' + info.last.n : 'ทุก'}</b> เคส (100%) · ตรวจ ${info.tries} ครั้ง${info.hint ? ' · ใช้คำใบ้' : ' · ไม่ใช้คำใบ้'}${info.bossSec != null ? ' · ใช้เวลา ' + advMMSS(info.bossSec) : ''}`
+            advEl('adv-done-score').innerHTML = `ผ่าน Test Case <b>${info.last ? info.last.p + '/' + info.last.n : 'ทุก'}</b> เคส (100%) · ตรวจ ${info.tries} ครั้ง${info.sol ? ' · ดูเฉลย' : info.hint ? ' · ใช้ความช่วยเหลือ' : ' · ไม่ใช้ความช่วยเหลือ'}${info.bossSec != null ? ' · ใช้เวลา ' + advMMSS(info.bossSec) : ''}`
                 + `<div class="text-xs text-slate-400 mt-1">${stars === 3 ? 'ยอดเยี่ยม! ผ่านแบบไม่ใช้คำใบ้' : 'ลองผ่านโดยไม่ใช้คำใบ้และตรวจไม่เกิน 3 ครั้ง เพื่อรับ 3 ดาว'}</div>`;
             const tile = (icon, big, small, cls) => `<div class="rounded-2xl p-3 border-2 ${cls}"><div class="text-2xl">${icon}</div><div class="text-lg">${big}</div><div class="text-[11px] opacity-70">${small}</div></div>`;
             advEl('adv-done-rewards').innerHTML = info.first
@@ -4589,55 +4669,377 @@
             advConfetti();
         }
 
-        // ===================== Python Helper (น้องไพผู้ช่วย) =====================
-        function advHelpState(id) { return ADV.help[id] || (ADV.help[id] = { lv: 0, fails: 0, ap: false }); }
+        // ===================== ครูเบลล์ AI Coding Coach (ช่วยเหลือ 5 ระดับ ไม่เฉลยทันที) =====================
+        // ระดับ 1 คำใบ้ · 2 อธิบายแนวคิด · 3 ช่วยตรวจโค้ด · 4 ตัวอย่างบางส่วน · 5 เฉลยพร้อมคำอธิบาย
+        // ข้อมูลจากเฉลยของครูขอผ่าน RPC ใน sql/ai-coach.sql (นักเรียนไม่เห็นโค้ดเฉลยจนกว่าจะปลดล็อกระดับ 4–5)
+        function advHelpState(id) {
+            const h = ADV.help[id] || (ADV.help[id] = {});
+            h.lv = h.lv || 0; h.fails = h.fails || 0; h.runs = h.runs || 0; h.l3 = h.l3 || 0; h.ap = !!h.ap; h.l1 = !!h.l1; h.l4 = !!h.l4; h.l5 = !!h.l5;
+            return h;
+        }
         function advSaveHelp() { lsSet(advKey('help'), JSON.stringify(ADV.help)); }
-        const ADV_BUBBLE = { info: 'bg-slate-100 text-slate-700', hint: 'bg-yellow-50 border border-yellow-200 text-yellow-900', err: 'bg-rose-50 border border-rose-200 text-rose-900', ok: 'bg-green-50 border border-green-200 text-green-800', idea: 'bg-sky-50 border border-sky-200 text-sky-900' };
+        const ADV_BUBBLE = { info: 'bg-slate-100 text-slate-700', hint: 'bg-yellow-50 border border-yellow-200 text-yellow-900', err: 'bg-rose-50 border border-rose-200 text-rose-900', ok: 'bg-green-50 border border-green-200 text-green-800', idea: 'bg-sky-50 border border-sky-200 text-sky-900', sol: 'bg-violet-50 border border-violet-200 text-violet-900' };
         function advBotSay(html, kind) {
             const feed = advEl('adv-helper-feed'); if (!feed) return;
-            feed.insertAdjacentHTML('beforeend', `<div class="flex gap-2 items-start adv-bubble"><img src="explorer.png" alt="" class="w-8 h-8 object-contain shrink-0 mt-0.5" onerror="this.outerHTML='<span class=&quot;text-xl&quot;>🧭</span>'"><div class="rounded-2xl rounded-tl-none px-3 py-2 min-w-0 ${ADV_BUBBLE[kind || 'info']}">${html}</div></div>`);
+            feed.insertAdjacentHTML('beforeend', `<div class="flex gap-2 items-start adv-bubble"><img src="krubell.webp" alt="" class="cb-mini-av" onerror="this.onerror=null;this.src='explorer.png'"><div class="rounded-2xl rounded-tl-none px-3 py-2 min-w-0 flex-1 ${ADV_BUBBLE[kind || 'info']}">${html}</div></div>`);
             feed.scrollTop = feed.scrollHeight;
         }
+
+        const COACH = { feat: {}, reveal: {}, busy: false, replay: null };
+        const CB_CAT = { Syntax: ['Syntax Error', 'cb-c-syn', '✏️'], Runtime: ['Runtime Error', 'cb-c-run', '💥'], Logic: ['Logic Error', 'cb-c-log', '🧮'], Incomplete: ['Incomplete Code', 'cb-c-inc', '🧩'] };
+        function coachCat(t) {
+            if (!t || t === 'ok' || t === 'Pass') return null;
+            if (t === 'SyntaxError' || t === 'IndentationError') return 'Syntax';
+            if (t === 'Incomplete' || t === 'NoOutput') return 'Incomplete';
+            if (PY_ERR.some(x => x.type === t) || t === 'OtherError') return 'Runtime';
+            if (ADV_OUT_LABEL[t]) return 'Logic';
+            return null;
+        }
+        const coachChip = cat => cat ? `<span class="cb-cat ${CB_CAT[cat][1]}">${CB_CAT[cat][2]} ${CB_CAT[cat][0]}</span>` : '';
+
+        // ---------- ลักษณะของโค้ด (ใช้ทั้งโค้ดนักเรียนและเฉลย) ----------
+        function coachFeatOf(code) {
+            if (!code || !String(code).trim()) return null;
+            const c = String(code).replace(/#.*$/gm, ''), n = re => (c.match(re) || []).length;
+            return { input: n(/\binput\s*\(/g), print: n(/\bprint\s*\(/g), if: n(/^\s*if\b/gm), elif: n(/^\s*elif\b/gm), else: n(/^\s*else\s*:/gm), for: n(/^\s*for\b/gm), while: n(/^\s*while\b/gm),
+                def: n(/^\s*def\b/gm), split: n(/\.split\s*\(/g), int: n(/\bint\s*\(/g), float: n(/\bfloat\s*\(/g), range: n(/\brange\s*\(/g), list: n(/\[/g) + n(/\blist\s*\(/g),
+                fmt: n(/:\.\d+f/g) + n(/\bround\s*\(/g), mod: n(/[^%]%[^%]/g), len: n(/\blen\s*\(/g) };
+        }
+        async function coachFeatures(s) {
+            if (!s) return null;
+            if (CAN_EDIT) return coachFeatOf(ADV_SOL[s.id]);
+            if (s.id in COACH.feat) return COACH.feat[s.id];
+            let f = null;
+            if (sb && advUid()) { try { const { data, error } = await sb.rpc('coach_features', { p_stage: String(s.id) }); if (!error) f = data || null; else return null; } catch (e) { return null; } }
+            return COACH.feat[s.id] = f;
+        }
+        const CB_CONCEPT = {
+            input: { name: f => `รับข้อมูลด้วย input()${f.input > 1 ? ` ${f.input} ครั้ง` : ''}`, why: 'input() รอให้ผู้ใช้พิมพ์ข้อมูล 1 บรรทัด แล้วส่งกลับมาเป็นข้อความ (str) เสมอ ใช้ input() เปล่า ๆ ไม่ต้องใส่ข้อความในวงเล็บ', ex: 'name = input()\nprint("สวัสดี", name)' },
+            convert: { name: f => f.float && !f.int ? 'แปลงเป็นทศนิยมด้วย float()' : 'แปลงข้อความเป็นตัวเลขด้วย int()' + (f.float ? ' / float()' : ''), why: 'ค่าจาก input() เป็นข้อความ ถ้าจะนำไปคำนวณต้องแปลงเป็นตัวเลขก่อน', ex: 'a = int(input())\nb = int(input())\nprint(a + b)' },
+            split: { name: () => 'แยกหลายค่าในบรรทัดเดียวด้วย split()', why: 'ถ้า Input หลายค่าอยู่ในบรรทัดเดียวคั่นด้วยช่องว่าง ใช้ .split() แยกออกจากกัน', ex: 'a, b = input().split()\nprint(int(a) * int(b))' },
+            if: { name: () => 'เงื่อนไข if', why: 'if ใช้ตัดสินใจ ทำคำสั่งในบล็อกเมื่อเงื่อนไขเป็นจริง อย่าลืม : ท้ายบรรทัด และย่อหน้าบรรทัดข้างใต้', ex: 'x = int(input())\nif x > 0:\n    print("บวก")' },
+            ifelse: { name: f => f.elif ? 'เงื่อนไข if-elif-else' : 'เงื่อนไข if-else', why: 'ใช้เมื่อมีหลายทางเลือก ถ้าเงื่อนไขแรกไม่จริงจะตรวจ elif ถัดไป และถ้าไม่ตรงเลยจะทำ else', ex: 'score = int(input())\nif score >= 50:\n    print("ผ่าน")\nelse:\n    print("ไม่ผ่าน")' },
+            for: { name: () => 'วนซ้ำด้วย for loop', why: 'for i in range(n) ทำคำสั่งในบล็อกซ้ำ n รอบ โดย i มีค่า 0, 1, ..., n-1', ex: 'for i in range(1, 4):\n    print("รอบที่", i)' },
+            while: { name: () => 'วนซ้ำด้วย while loop', why: 'while ทำซ้ำตราบที่เงื่อนไขเป็นจริง ต้องเปลี่ยนค่าในลูปให้เงื่อนไขเป็นเท็จได้ ไม่เช่นนั้นจะวนไม่รู้จบ', ex: 'n = 3\nwhile n > 0:\n    print(n)\n    n -= 1' },
+            list: { name: () => 'ลิสต์ (list)', why: 'ลิสต์เก็บข้อมูลหลายค่าในตัวแปรเดียว เข้าถึงด้วยตำแหน่งที่เริ่มนับจาก 0', ex: 'nums = [3, 5, 8]\nprint(nums[0], len(nums))' },
+            def: { name: () => 'ฟังก์ชัน def', why: 'def สร้างชุดคำสั่งที่เรียกใช้ซ้ำได้ และใช้ return ส่งผลลัพธ์กลับ', ex: 'def square(x):\n    return x * x\n\nprint(square(4))' },
+            fmt: { name: () => 'จัดรูปแบบทศนิยม', why: 'ใน f-string ใส่ :.2f ต่อท้ายตัวแปร เพื่อแสดงทศนิยม 2 ตำแหน่งเสมอ', ex: 'avg = 7 / 3\nprint(f"{avg:.2f}")   # 2.33' },
+            mod: { name: () => 'หารเอาเศษด้วย %', why: 'a % b ให้เศษจากการหาร เช่น ใช้ตรวจเลขคู่ด้วย x % 2 == 0', ex: 'print(7 % 2)   # 1\nprint(8 % 2)   # 0' }
+        };
+        function coachConcepts(f) {
+            if (!f) return [];
+            const C = [];
+            if (f.input) C.push('input'); if (f.int || f.float) C.push('convert'); if (f.split) C.push('split');
+            if (f.if) C.push(f.else || f.elif ? 'ifelse' : 'if'); if (f.for) C.push('for'); if (f.while) C.push('while');
+            if (f.list) C.push('list'); if (f.def) C.push('def'); if (f.mod) C.push('mod'); if (f.fmt) C.push('fmt');
+            return C;
+        }
+        function coachNeedText(f) { const C = coachConcepts(f); return C.length ? 'โจทย์นี้ต้องใช้: ' + C.map(k => '<b>' + esc(CB_CONCEPT[k].name(f)) + '</b>').join(' · ') : ''; }
+
+        // ---------- ระดับความช่วยเหลือปรับตามความสามารถ (Adaptive) ----------
+        const CB_MODE = { fast: ['⚡ ใบ้สั้น', 'ทำด่านก่อนหน้าได้ดีมาก ครูเบลล์จะใบ้แค่เล็กน้อยให้คิดต่อเอง'], normal: ['🎯 ปกติ', 'ครูเบลล์ช่วยทีละขั้นตามที่ขอ'], support: ['🤝 ช่วยละเอียด', 'ครูเบลล์จะอธิบายพร้อมตัวอย่าง และแนะนำระดับถัดไปให้ทุกครั้งที่ตรวจไม่ผ่าน'] };
+        function coachProfile() {
+            const ids = new Set(ADV_STAGES.map(s => String(s.id)));
+            const hs = Object.entries(ADV.help).filter(([id]) => ids.has(String(id))).map(([, h]) => h);
+            const passed = advPassN();
+            if (!hs.length && passed < 3) return 'normal';
+            const avgF = hs.length ? hs.reduce((t, h) => t + (h.fails || 0), 0) / hs.length : 0;
+            const avgLv = hs.length ? hs.reduce((t, h) => t + (h.lv || 0) + (h.ap ? 1 : 0), 0) / hs.length : 0;
+            const deep = hs.filter(h => h.l4 || h.l5).length;
+            if (deep >= 2 || avgF >= 3) return 'support';
+            if (passed >= 3 && avgF < 1.5 && avgLv < 1 && !deep) return 'fast';
+            return 'normal';
+        }
+        function coachLevels(s) {
+            const h = advHelpState(s.id), mode = coachProfile(), boss = !!s.boss, nH = s.hints.length, T = advIsT() || CAN_EDIT;
+            const src = advCodeEl ? advCodeEl.value.replace(/#.*$/gm, '').trim() : '', starter = String(s.starter || '').replace(/#.*$/gm, '').trim();
+            const wrote = !!src && src !== starter;
+            const need4 = mode === 'fast' ? 3 : 2, prev5 = (h.lv > 0 || h.l1) && h.ap && h.l3 > 0 && h.l4;
+            const L = [null,
+                { open: true, used: h.lv > 0 || h.l1 },
+                { open: T || (!boss && (h.ap || h.fails >= 2 || (nH > 0 && h.lv >= nH) || (!nH && h.l1) || (mode === 'support' && h.fails >= 1))), used: h.ap,
+                  why: boss ? 'ด่านบอสไม่มีอธิบายแนวคิด' : nH && h.lv < nH ? `ใช้คำใบ้ให้ครบ หรือตรวจผิดอีก ${Math.max(1, 2 - h.fails)} ครั้ง` : `ใช้ระดับ 1 หรือตรวจผิดอีก ${Math.max(1, 2 - h.fails)} ครั้ง` },
+                { open: T || (wrote && (h.fails > 0 || h.runs > 0 || h.l3 > 0)), used: h.l3 > 0, why: wrote ? 'กด ▶ Run หรือ ✅ ตรวจคำตอบก่อน 1 ครั้ง' : 'เขียนโค้ดของตัวเองก่อน แล้วกด ▶ Run' },
+                { open: T || (!boss && (h.l4 || (h.fails >= need4 && h.l3 > 0))), used: h.l4,
+                  why: boss ? 'ด่านบอสไม่มีตัวอย่างโค้ด' : [h.fails < need4 ? `ตรวจผิดอีก ${need4 - h.fails} ครั้ง` : '', !h.l3 ? 'ใช้ระดับ 3 ก่อน' : ''].filter(Boolean).join(' · ') },
+                { open: T || (!boss && (h.l5 || (h.fails >= 3 && prev5))), used: h.l5,
+                  why: boss ? 'ด่านบอสไม่มีเฉลย' : [h.fails < 3 ? `ตรวจผิดอีก ${3 - h.fails} ครั้ง` : '', !prev5 ? 'ใช้ระดับ 1–4 ก่อน' : ''].filter(Boolean).join(' · ') }];
+            return L;
+        }
+        const CB_LV = [null, ['💡', 'คำใบ้', 'บอกแนวคิดที่ควรใช้'], ['📘', 'อธิบายแนวคิด', 'หลักการ + ตัวอย่างคล้ายกัน'], ['🔍', 'ช่วยตรวจโค้ด', 'ชี้ว่าผิดตรงไหน เพราะอะไร'], ['🧩', 'ตัวอย่างบางส่วน', 'โครงโค้ดให้เติมต่อเอง'], ['🗝️', 'ดูเฉลย', 'วิธีทำทีละขั้นตอน']];
+        function advUpdateHelpBtns() {
+            const box = advEl('cb-levels'), modeEl = advEl('cb-mode'); if (!box) return;
+            const m = coachProfile(); modeEl.textContent = CB_MODE[m][0]; modeEl.title = CB_MODE[m][1];
+            const s = ADV.stage;
+            const btn = (i, open, st, sub) => `<button type="button" class="cb-lv ${st}" ${open ? '' : 'disabled'} onclick="coachAsk(${i})" title="${esc(CB_LV[i][2])}"><span class="cb-lv-n">${i}</span><span class="cb-lv-ic">${CB_LV[i][0]}</span><span class="cb-lv-t"><b>${CB_LV[i][1]}</b><small>${sub}</small></span></button>`;
+            if (!s) { box.innerHTML = [1, 2, 3, 4, 5].map(i => btn(i, false, 'lock', '🔒 ใช้ได้ในด่านภารกิจ')).join(''); return; }
+            const L = coachLevels(s), h = advHelpState(s.id), nH = s.hints.length;
+            box.innerHTML = [1, 2, 3, 4, 5].map(i => {
+                const x = L[i];
+                if (!x.open) return btn(i, false, 'lock', '🔒 ' + esc(x.why || ''));
+                let sub = esc(CB_LV[i][2]);
+                if (i === 1) sub = nH ? (h.lv >= nH ? 'ใช้คำใบ้ครบแล้ว · กดดูอีกครั้ง' : `ขั้นที่ ${h.lv + 1}/${nH}${advBossActive(s) ? ' (−30 วิ)' : ''}`) : h.l1 ? 'เปิดแล้ว · กดดูอีกครั้ง' : sub;
+                if (i === 3 && h.l3) sub = `ตรวจแล้ว ${h.l3} ครั้ง · แก้แล้วกดตรวจใหม่ได้`;
+                if ((i === 2 || i === 4 || i === 5) && x.used) sub = 'เปิดแล้ว · กดดูอีกครั้ง';
+                const used = i === 1 ? (nH ? h.lv >= nH : h.l1) : i === 3 ? false : x.used;
+                return btn(i, true, used ? 'used' : 'open', sub);
+            }).join('');
+        }
+        async function coachAsk(lv) {
+            const s = ADV.stage; if (!s || COACH.busy) return;
+            if (COACH.replay) await COACH.replay;
+            if (ADV.stage !== s) return;
+            const L = coachLevels(s); if (!L[lv] || !L[lv].open) return;
+            const h = advHelpState(s.id), mode = coachProfile();
+            COACH.busy = true; advEl('cb-levels').classList.add('busy');
+            try {
+                if (lv === 1) await coachHint(s, h, mode);
+                else if (lv === 2) await coachConcept(s, h, mode);
+                else if (lv === 3) await coachReview(s, h, mode);
+                else if (lv === 4) await coachPartial(s, h);
+                else if (lv === 5) await coachSolution(s, h);
+            } finally { COACH.busy = false; const b = advEl('cb-levels'); if (b) b.classList.remove('busy'); advUpdateHelpBtns(); }
+        }
+
+        // ---------- ระดับ 1: คำใบ้ ----------
         const advHintHTML = (s, i) => `<b>💡 คำใบ้ขั้นที่ ${i + 1}/${s.hints.length}</b><div class="whitespace-pre-wrap mt-0.5">${esc(s.hints[i])}</div>`;
-        const advApproachHTML = s => `<b>🧭 แนวทางการคิด</b><pre class="whitespace-pre-wrap font-code text-xs mt-1 bg-white/80 rounded-lg p-2">${esc(s.approach)}</pre>`;
+        async function coachHint(s, h, mode) {
+            const nH = s.hints.length;
+            if (nH && h.lv < nH) {
+                if (advBossActive(s)) { ADV.boss[s.id] -= 30000; advSaveBoss(); advBossTick(); showToast('⏱️ ใช้คำใบ้ในด่านบอส เสียเวลา 30 วินาที', 'warning'); }
+                h.lv++; advSaveHelp(); advLog('help', s, 1, null, 'L1');
+                let html = advHintHTML(s, h.lv - 1);
+                if (h.lv === 1 && mode !== 'fast') { const need = coachNeedText(await coachFeatures(s)); if (need) html = `<div class="mb-1">🧠 ${need}</div>` + html; }
+                advBotSay(html, 'hint');
+                if (h.lv >= nH && !s.boss) advBotSay('ใช้คำใบ้ครบแล้ว ถ้ายังติดอยู่ ลองกด <b>2 📘 อธิบายแนวคิด</b> ได้เลย', 'info');
+                return;
+            }
+            if (!nH) {
+                const need = coachNeedText(await coachFeatures(s));
+                if (!h.l1) { h.l1 = true; advSaveHelp(); advLog('help', s, 1, null, 'L1'); }
+                advBotSay(`<b>💡 คำใบ้</b><div>${need || 'แบ่งโจทย์เป็น 3 ส่วน: รับข้อมูล (input) → ประมวลผล → แสดงผล (print)'}</div><div class="mt-1">ลองเริ่มจากเขียนส่วนรับข้อมูลก่อน แล้วค่อยคิดส่วนคำนวณนะ</div>`, 'hint');
+                return;
+            }
+            s.hints.forEach((_, i) => advBotSay(advHintHTML(s, i), 'hint'));
+        }
+
+        // ---------- ระดับ 2: อธิบายแนวคิด + ตัวอย่างที่คล้ายกัน ----------
+        async function coachConcept(s, h, mode, replay) {
+            const f = await coachFeatures(s), C = coachConcepts(f);
+            if (!replay && !h.ap) { h.ap = true; advSaveHelp(); advLog('help', s, 2, null, 'L2'); }
+            const show = mode === 'fast' ? C.slice(0, 2) : C;
+            let html = '<b>📘 อธิบายแนวคิด</b>';
+            if (s.approach) html += `<pre class="cb-pre">${esc(s.approach)}</pre>`;
+            html += show.map(k => `<div class="cb-concept"><b>${esc(CB_CONCEPT[k].name(f))}</b><div>${esc(CB_CONCEPT[k].why)}</div><pre class="cb-code">${esc(CB_CONCEPT[k].ex)}</pre></div>`).join('');
+            if (!s.approach && !show.length) html += '<div class="mt-1">วางแผนก่อนเขียน: 1) โจทย์ให้ Input อะไร กี่บรรทัด 2) ต้องคำนวณหรือตัดสินใจอะไร 3) ต้องแสดงผลรูปแบบไหน ลองเขียนเป็นภาษาไทยทีละบรรทัดเป็นคอมเมนต์ก่อน แล้วค่อยแปลงเป็นโค้ด</div>';
+            html += '<div class="mt-1 text-[12px] opacity-80">ลองนำหลักการนี้ไปปรับใช้กับโจทย์ของเราดูนะ 💪</div>';
+            advBotSay(html, 'idea');
+        }
+
+        // ---------- ระดับ 3: ช่วยตรวจโค้ด (ตรวจ 4 ประเภท: Syntax / Runtime / Logic / Incomplete) ----------
+        function coachStaticSyntax(src) {
+            const lines = String(src || '').split('\n');
+            for (let i = 0; i < lines.length; i++) {
+                const t = lines[i].replace(/\s+#.*$/, '').replace(/^\s*#.*$/, '').trim(); if (!t) continue;
+                const kw = (t.match(/^(if|elif|else|for|while|def|try|except|finally|class)\b/) || [])[1];
+                if (kw && !t.endsWith(':')) return { line: i + 1, msg: `บรรทัดนี้ขึ้นต้นด้วย <b>${kw}</b> แต่ยังไม่มีเครื่องหมาย <b>:</b> ท้ายบรรทัด` };
+                if (/^(if|elif|while)\b/.test(t) && /[^=!<>]=[^=]/.test(t.replace(/^(if|elif|while)/, ''))) return { line: i + 1, msg: 'ในเงื่อนไขต้องใช้ <b>==</b> เพื่อเปรียบเทียบ ส่วน <b>=</b> ใช้กำหนดค่า' };
+                const o = (t.match(/\(/g) || []).length, c = (t.match(/\)/g) || []).length;
+                if (o !== c) return { line: i + 1, msg: `วงเล็บเปิด <b>(</b> ${o} ตัว แต่ปิด <b>)</b> ${c} ตัว` };
+                if ((t.match(/"/g) || []).length % 2 || (t.match(/'/g) || []).length % 2) return { line: i + 1, msg: 'เครื่องหมายคำพูดเปิดแล้วยังไม่ปิด' };
+            }
+            return null;
+        }
+        function coachIncomplete(src, s, sf, f) {
+            const code = String(src || '').replace(/#.*$/gm, '').trim(), starter = String(s.starter || '').replace(/#.*$/gm, '').trim();
+            if (!code) return { strong: true, msg: 'ยังไม่มีโค้ดที่ทำงานได้เลย (มีแต่คอมเมนต์หรือว่างอยู่)', start: 'เริ่มจากเขียนส่วนรับข้อมูลตามที่โจทย์บอก', q: 'โจทย์ให้ข้อมูลอะไรเข้ามาบ้าง กี่บรรทัด?' };
+            if (code === starter) return { strong: true, msg: 'โค้ดยังเหมือนโค้ดเริ่มต้น ยังไม่ได้เติมส่วนที่ต้องทำ', start: 'อ่านคอมเมนต์ (#) ในโค้ดเริ่มต้น แล้วเขียนโค้ดใต้คอมเมนต์แต่ละข้อ', q: 'คอมเมนต์แรกบอกให้ทำอะไร?' };
+            if (/____|^\s*pass\s*$|^\s*\.\.\.\s*$/m.test(code)) return { strong: true, msg: 'ยังมีช่องว่าง (____ , pass หรือ ...) ที่ยังไม่ได้เติม', start: 'หาบรรทัดที่มี ____ แล้วเติมให้ครบทีละช่อง', q: 'ช่องที่ว่างอยู่ควรใส่ค่าหรือเงื่อนไขอะไร?' };
+            sf = sf || {};
+            if (!sf.print) return { strong: false, msg: 'โค้ดยังไม่มีคำสั่ง print() จึงยังไม่แสดงคำตอบออกมา', start: 'เพิ่ม print() เพื่อแสดงผลลัพธ์ตามที่โจทย์ต้องการ', q: 'โจทย์ต้องการให้แสดงอะไรออกมา?' };
+            if (f && f.input && sf.input < f.input && !sf.for && !sf.while) return { strong: false, msg: `รับข้อมูลด้วย input() แล้ว ${sf.input} ครั้ง แต่โจทย์นี้ต้องรับข้อมูล ${f.input} ครั้ง`, start: 'ดูตัวอย่าง Input ในโจทย์ว่ามีกี่บรรทัด', q: 'ยังขาดข้อมูลตัวไหนอีกบ้าง?' };
+            return null;
+        }
+        function coachQuestion(sf, f) {
+            if (!f || !sf) return '';
+            if (f.if && sf.if && (f.else || f.elif) && !sf.else && !sf.elif) return 'เขียนเงื่อนไขแรกได้แล้ว ลองคิดดูว่าถ้าเงื่อนไขนั้น<b>ไม่เป็นจริง</b> เราควรใช้คำสั่งอะไร?';
+            if (f.if && !sf.if) return 'โจทย์นี้ต้อง “ตัดสินใจ” ตามเงื่อนไข เราใช้คำสั่งอะไรในการตรวจเงื่อนไข?';
+            if ((f.for || f.while) && !(sf.for || sf.while)) return 'มีงานที่ต้องทำซ้ำหลายครั้งไหม? ถ้ามี คำสั่งไหนช่วยให้ไม่ต้องเขียนซ้ำ?';
+            if ((f.int || f.float) && sf.input && !(sf.int || sf.float)) return 'ค่าที่ได้จาก input() เป็นข้อความ ถ้าจะนำไปคำนวณ ต้องทำอะไรก่อน?';
+            if (f.split && sf.input && !sf.split) return 'ข้อมูลหลายค่าอยู่ในบรรทัดเดียวกันหรือเปล่า? ถ้าใช่ จะแยกออกจากกันอย่างไร?';
+            if (f.fmt && !sf.fmt) return 'โจทย์ต้องการทศนิยมกี่ตำแหน่ง? เราจัดรูปแบบตัวเลขได้อย่างไร?';
+            return '';
+        }
+        function coachPraise(sf, f, r, t, passN, total) {
+            const P = [];
+            if (passN) P.push(`ผ่านแล้ว ${passN} จาก ${total} เคส`);
+            else if (r && !r.err && t && normOut(r.out) === normOut(t.expected)) P.push('ได้ผลลัพธ์ตรงกับตัวอย่างแล้ว');
+            if (f && f.input && sf.input >= f.input) P.push(`รับข้อมูลครบ ${f.input} ค่าแล้ว`);
+            else if (sf.input) P.push('เริ่มรับข้อมูลด้วย input() แล้ว');
+            if (f && f.if && sf.if) P.push(sf.else || sf.elif || !(f.else || f.elif) ? 'เขียนเงื่อนไขครบแล้ว' : 'เขียนเงื่อนไข if ได้แล้ว');
+            if (f && (f.for || f.while) && (sf.for || sf.while)) P.push('ใช้ลูปทำซ้ำได้แล้ว');
+            if (r && !r.err && !P.length) P.push('โปรแกรมรันได้โดยไม่มี Error');
+            const pre = ['เก่งมาก!', 'ดีมาก!', 'เยี่ยมเลย!', 'มาถูกทางแล้ว!'][Math.floor(Math.random() * 4)];
+            return P.length ? `${pre} ${P.slice(0, 2).join(' และ')}${passN ? ' เหลืออีกนิดเดียว' : ''}` : 'ขอบคุณที่ลองเขียนเองก่อนนะ นี่คือก้าวแรกที่สำคัญ';
+        }
+        function coachErrHTML(x, src, mode) {
+            const lines = String(src || '').split('\n'), st = (x.type === 'SyntaxError' || x.type === 'IndentationError') ? coachStaticSyntax(src) : null;
+            const line = st ? st.line : x.line;
+            let view = '';
+            if (line && lines[line - 1] !== undefined) {
+                const from = Math.max(1, line - 1);
+                view = `<pre class="cb-code cb-lines">${lines.slice(from - 1, line + (line < lines.length ? 1 : 0)).map((L, i) => `<span class="${from + i === line ? 'cb-bad' : ''}"><i>${from + i}</i>${esc(L) || ' '}</span>`).join('\n')}</pre>`;
+            }
+            return { line, html: `<div><b>${esc(x.title)}</b> <span class="text-[11px] opacity-70">(${esc(x.type)})</span></div>${view}${st ? `<div>📍 ${st.msg}</div>` : ''}<div class="mt-1">${esc(x.why)}</div>${mode === 'fast' ? '' : `<ul class="cb-ul">${x.fix.map(f => `<li>${esc(f)}</li>`).join('')}</ul>`}` };
+        }
+        function coachIOTable(t, out) {
+            if (!t || t.hidden) return '';
+            const cell = (lbl, v, cls) => `<div><small>${lbl}</small><pre class="${cls || ''}">${esc(normOut(v)) || '(ว่าง)'}</pre></div>`;
+            return `<div class="cb-io">${cell('Input', t.input)}${cell('ควรได้', t.expected, 'ok')}${cell('โค้ดเราได้', out, 'bad')}</div>`;
+        }
+        async function coachReview(s, h, mode) {
+            const src = advCodeEl.value;
+            advBotSay('🔍 ขอครูเบลล์อ่านโค้ดแป๊บนึงนะ...', 'info');
+            const wait = advEl('adv-helper-feed').lastElementChild;
+            const f = await coachFeatures(s), sf = coachFeatOf(src) || {};
+            const t = s.tests.find(x => !x.hidden) || s.tests[0];
+            const inc = coachIncomplete(src, s, sf, f);
+            const r = inc && inc.strong ? null : await runPy(src, t ? t.input : '');
+            h.l3++; advSaveHelp(); advLog('help', s, 3, null, 'L3');
+            let cat = null, body = '', start = '', q = '';
+            if (inc && inc.strong) { cat = 'Incomplete'; body = `<div>${inc.msg}</div>`; start = inc.start; q = inc.q; }
+            else if (r.err) {
+                const x = pyExplain(r.err), e = coachErrHTML(x, src, mode); cat = coachCat(x.type); body = e.html;
+                start = e.line ? `เริ่มแก้ที่ <b>บรรทัด ${e.line}</b>${cat === 'Syntax' && e.line > 1 ? ' (หรือบรรทัดก่อนหน้า)' : ''}` : 'อ่านข้อความ Error บรรทัดสุดท้าย แล้วหาบรรทัดที่ระบบชี้';
+                q = cat === 'Syntax' ? 'ลองดูบรรทัดนั้นว่าลืมเครื่องหมาย : วงเล็บ หรือเครื่องหมายคำพูดหรือเปล่า?'
+                    : /ValueError|TypeError/.test(x.type) ? 'ค่าที่ได้จาก input() เป็นข้อมูลชนิดอะไร แล้วต้องแปลงก่อนไหม?'
+                    : x.type === 'EOFError' ? 'โจทย์ให้ Input กี่บรรทัด แล้วโค้ดเราเรียก input() กี่ครั้ง?' : 'ลองใส่ print() ดูค่าตัวแปรก่อนบรรทัดที่ผิด ว่าเป็นอย่างที่คิดไหม?';
+            } else if (t && normOut(r.out) === normOut(t.expected)) {
+                body = '<div>✅ ผลลัพธ์ตรงกับตัวอย่างแล้ว!</div>' + (s.tests.length > 1 ? '<div class="mt-1">กด <b>✅ ตรวจคำตอบ</b> เพื่อตรวจกับเคสอื่น ๆ และลองคิดกรณีพิเศษ เช่น 0 ค่าติดลบ ค่าเท่ากัน หรือข้อมูลตัวเดียว</div>' : '');
+            } else if (inc) { cat = 'Incomplete'; body = `<div>${inc.msg}</div>`; start = inc.start; q = inc.q; }
+            else {
+                const d = advDiagOutput(r.out || '', t ? t.expected : ''); cat = coachCat(d.type) || 'Logic';
+                body = `<div><b>${esc(d.title)}</b></div>${mode === 'fast' ? '' : coachIOTable(t, r.out)}${mode === 'fast' ? '' : `<ul class="cb-ul">${d.tips.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`}`;
+                start = 'คำนวณด้วยมือกับ Input ตัวอย่าง แล้วไล่โค้ดทีละบรรทัดเทียบว่าเริ่มต่างกันตรงไหน';
+                q = coachQuestion(sf, f) || 'บรรทัดไหนในโค้ดที่ทำให้ผลลัพธ์ต่างจากที่ควรได้?';
+            }
+            if (!q && cat) q = coachQuestion(sf, f);
+            const praise = coachPraise(sf, f, r, t, 0, 0);
+            if (wait && wait.isConnected) wait.remove();
+            advBotSay(`<div class="flex items-center gap-2 flex-wrap mb-1"><b>🔍 ครูเบลล์ตรวจโค้ดให้แล้ว</b>${coachChip(cat)}</div><div class="cb-praise">🌟 ${praise}</div>${body}${start ? `<div class="mt-1">📍 ${start}</div>` : ''}${q ? `<div class="cb-q">🤔 ${q}</div>` : ''}`, cat ? 'err' : 'ok');
+        }
+
+        // ---------- ระดับ 4–5: ขอข้อมูลจากเฉลยผ่าน RPC (ตรวจเงื่อนไขฝั่งเซิร์ฟเวอร์) ----------
+        function coachSkeleton(code) {
+            return String(code || '').replace(/\r/g, '').split('\n').map(ln => {
+                const ind = ln.match(/^[ \t]*/)[0], t = ln.slice(ind.length); let m;
+                if (!t.trim() || t.startsWith('#') || /\binput\s*\(/.test(t)) return ln;
+                if ((m = t.match(/^(if|elif|while)\b/))) return `${ind}${m[1]} ____:`;
+                if (/^for\b/.test(t)) { m = t.match(/^for\s+([\w, ]*\w)\s+in\b/); return `${ind}for ${m ? m[1] : '____'} in ____:`; }
+                if (/^(else|try|finally)\s*:/.test(t) || /^(except|def|class)\b/.test(t)) return ln;
+                if (/^return\b/.test(t)) return ind + 'return ____';
+                if (/^print\s*\(/.test(t)) return ind + 'print(____)';
+                if ((m = t.match(/^([A-Za-z_]\w*(\s*,\s*[A-Za-z_]\w*)*\s*(\/\/|\*\*|[-+*/%])?=)(?!=)/))) return `${ind}${m[1]} ____`;
+                return ind + '____  # เติมโค้ดบรรทัดนี้';
+            }).join('\n');
+        }
+        async function coachReveal(s, lv) {
+            const c = COACH.reveal[s.id] = COACH.reveal[s.id] || {};
+            if (c[lv]) return { ok: true, code: c[lv] };
+            if (CAN_EDIT) { const sol = ADV_SOL[s.id]; if (!sol || !sol.trim()) return { ok: false, reason: 'no_solution' }; return { ok: true, code: c[lv] = lv === 4 ? coachSkeleton(sol) : sol }; }
+            if (!sb || !advUid()) return { ok: false, reason: 'not_logged_in' };
+            try {
+                const { data, error } = await sb.rpc('coach_reveal', { p_stage: String(s.id), p_level: lv });
+                if (error) return { ok: false, reason: /coach_reveal|function|schema cache/i.test(error.message) ? 'no_sql' : 'error', msg: error.message };
+                if (data && data.ok) c[lv] = data.code;
+                return data || { ok: false, reason: 'error' };
+            } catch (e) { return { ok: false, reason: 'error', msg: String(e) }; }
+        }
+        function coachRevealFail(r) {
+            const M = { need_fails: `ระบบนับว่าตรวจไม่ผ่านแล้ว ${r.fails || 0} ครั้ง ต้องพยายามให้ครบ ${r.need} ครั้งก่อนนะ ลองแก้แล้วกด ✅ ตรวจคำตอบอีกครั้ง`,
+                no_solution: 'ด่านนี้คุณครูยังไม่ได้ใส่โค้ดเฉลยไว้ ลองถามคุณครูได้เลยนะ', not_logged_in: 'ต้องเข้าสู่ระบบด้วยบัญชีนักเรียนก่อน จึงจะใช้ระดับนี้ได้',
+                boss: 'ด่านบอสต้องพิชิตด้วยตัวเองนะ 💪', no_sql: 'ระบบยังไม่พร้อม (คุณครูต้องรันไฟล์ sql/ai-coach.sql ใน Supabase ก่อน)' };
+            advBotSay(M[r.reason] || 'ขอข้อมูลไม่สำเร็จ ลองใหม่อีกครั้งนะ' + (r.msg ? ` (${esc(r.msg)})` : ''), 'info');
+        }
+        async function coachPartial(s, h, replay) {
+            const r = await coachReveal(s, 4);
+            if (!r.ok) { if (!replay) coachRevealFail(r); return; }
+            if (!replay && !h.l4) { h.l4 = true; advSaveHelp(); advLog('help', s, 4, null, 'L4'); }
+            advBotSay(`<b>🧩 ตัวอย่างบางส่วน</b><div>นี่คือโครงของโค้ด ช่อง <code>____</code> คือส่วนที่ต้องคิดและเติมเอง ลองทีละช่องนะ</div><pre class="cb-code">${esc(r.code)}</pre><button type="button" class="cb-mini" onclick="coachInsertSkeleton()">📋 วางโครงนี้ลงในตัวแก้โค้ด</button>`, 'idea');
+        }
+        function coachInsertSkeleton() {
+            const s = ADV.stage, c = s && COACH.reveal[s.id] && COACH.reveal[s.id][4]; if (!c) return;
+            if (advCodeEl.value.trim() && !confirm('แทนที่โค้ดปัจจุบันด้วยโครงโค้ดนี้? (โค้ดเดิมจะหายไป)')) return;
+            advCodeEl.value = c; advGutter(); advFlushDraft(false); advCodeEl.focus();
+        }
+        function coachExplainLine(t) {
+            let m;
+            if ((m = t.match(/^([\w, ]+?)\s*=\s*(int|float)\(\s*input\(\s*\)\s*\)$/))) return `รับข้อมูล 1 บรรทัด แปลงเป็น${m[2] === 'int' ? 'จำนวนเต็ม' : 'ทศนิยม'} แล้วเก็บในตัวแปร ${m[1]}`;
+            if (/map\(\s*(int|float)\s*,\s*input\(\s*\)\.split/.test(t)) return 'รับหลายค่าในบรรทัดเดียว แยกด้วย split() แล้วแปลงทุกค่าเป็นตัวเลข';
+            if ((m = t.match(/^([\w, ]+?)\s*=\s*input\(\s*\)\.split\(/))) return `รับข้อมูลบรรทัดเดียว แล้วแยกด้วยช่องว่าง เก็บใน ${m[1]}`;
+            if ((m = t.match(/^([\w, ]+?)\s*=\s*input\(/))) return `รับข้อมูลเป็นข้อความ เก็บในตัวแปร ${m[1]}`;
+            if ((m = t.match(/^for\s+(\w+)\s+in\s+range\((.*)\)\s*:/))) return `วนซ้ำโดยให้ ${m[1]} เปลี่ยนค่าตาม range(${m[2]}) คำสั่งที่ย่อหน้าข้างใต้จะทำทุกรอบ`;
+            if ((m = t.match(/^for\s+(.+?)\s+in\s+(.+):/))) return `วนซ้ำ หยิบข้อมูลจาก ${m[2]} มาทีละตัวเก็บใน ${m[1]}`;
+            if ((m = t.match(/^while\s+(.+):/))) return `ทำซ้ำตราบที่ ${m[1]} ยังเป็นจริง`;
+            if ((m = t.match(/^if\s+(.+):/))) return `ตรวจเงื่อนไข ถ้า ${m[1]} เป็นจริง ให้ทำคำสั่งในบล็อกข้างใต้`;
+            if ((m = t.match(/^elif\s+(.+):/))) return `ถ้าเงื่อนไขก่อนหน้าไม่จริง ให้ตรวจ ${m[1]} ต่อ`;
+            if (/^else\s*:/.test(t)) return 'ถ้าไม่ตรงเงื่อนไขใดเลย ให้ทำคำสั่งในบล็อกนี้';
+            if ((m = t.match(/^def\s+(\w+)\((.*)\)\s*:/))) return `สร้างฟังก์ชันชื่อ ${m[1]} รับค่า ${m[2] || '(ไม่มี)'}`;
+            if ((m = t.match(/^return\s+(.+)/))) return `ส่งผลลัพธ์ ${m[1]} กลับไปให้ผู้เรียกใช้ฟังก์ชัน`;
+            if (/^print\(\s*f["']/.test(t)) return /:\.\d+f/.test(t) ? 'แสดงผลด้วย f-string ค่าตัวแปรอยู่ใน { } และ :.2f คือแสดงทศนิยม 2 ตำแหน่ง' : 'แสดงผลด้วย f-string โดยใส่ค่าตัวแปรไว้ใน { }';
+            if (/^print\(/.test(t)) return 'แสดงผลลัพธ์ออกทางหน้าจอ';
+            if ((m = t.match(/^(\w+)\s*(\+|-|\*|\/)=\s*(.+)/))) return `ปรับค่า ${m[1]} โดย${{ '+': 'บวก', '-': 'ลบ', '*': 'คูณ', '/': 'หาร' }[m[2]]}ด้วย ${m[3]} (สะสมค่า)`;
+            if ((m = t.match(/^(\w+)\s*=\s*(.+)/))) return /^([\d.]+|\[\]|""|''|0)$/.test(m[2].trim()) ? `กำหนดค่าเริ่มต้นให้ ${m[1]} = ${m[2]}` : `คำนวณ ${m[2]} แล้วเก็บผลในตัวแปร ${m[1]}`;
+            return 'ทำคำสั่งในบรรทัดนี้';
+        }
+        function coachSolutionHTML(code) {
+            const steps = []; let note = '';
+            String(code).replace(/\r/g, '').split('\n').forEach(L => {
+                const t = L.trim(); if (!t) return;
+                if (t.startsWith('#')) { note = t.replace(/^#+\s*/, ''); return; }
+                let txt = coachExplainLine(t.replace(/\s+#.*$/, ''));
+                if (note) { txt = note + ' — ' + txt; note = ''; }
+                steps.push({ code: L, text: txt });
+            });
+            return `<b>🗝️ เฉลยพร้อมคำอธิบาย</b><div class="text-[12px] opacity-80">อ่านทีละขั้นให้เข้าใจ แล้วลองเขียนเองใหม่โดยไม่ดูเฉลยนะ</div>
+                <ol class="cb-steps">${steps.map(st => `<li><pre class="cb-code">${esc(st.code)}</pre><div>${esc(st.text)}</div></li>`).join('')}</ol>`;
+        }
+        async function coachSolution(s, h, replay) {
+            if (!replay && !h.l5 && !confirm('ดูเฉลยพร้อมคำอธิบาย?\n\nถ้าผ่านด่านหลังดูเฉลย จะได้คะแนนการผ่านด่าน 1 ดาว\nลองพยายามอีกครั้งก่อนก็ได้นะ 💪')) return;
+            const r = await coachReveal(s, 5);
+            if (!r.ok) { if (!replay) coachRevealFail(r); return; }
+            if (!replay && !h.l5) { h.l5 = true; advSaveHelp(); advLog('help', s, 5, null, 'L5'); }
+            advBotSay(coachSolutionHTML(r.code), 'sol');
+        }
+        // หลังตรวจไม่ผ่าน: ชื่นชมสิ่งที่ทำได้ + บอกประเภทข้อผิดพลาด + คำถามนำ + แนะนำระดับถัดไป (ตามความสามารถ)
+        function coachAfterFail(s, d, passN, total, src) {
+            const h = advHelpState(s.id), mode = coachProfile(), sf = coachFeatOf(src) || {}, f = COACH.feat[s.id] || (CAN_EDIT ? coachFeatOf(ADV_SOL[s.id]) : null);
+            const cat = coachCat(d ? d.type : 'WrongOutput'), q = mode === 'fast' ? '' : coachQuestion(sf, f);
+            const praise = passN ? `เก่งมาก! ผ่านแล้ว ${passN} จาก ${total} เคส เหลืออีกนิดเดียว` : sf.input || sf.print ? coachPraise(sf, f, { err: !!(d && /Error$/.test(d.type)) }, null, 0, 0) : '';
+            advBotSay(`<div class="flex items-center gap-2 flex-wrap mb-1">${coachChip(cat)}<span class="text-[12px] opacity-70">ตรวจครั้งที่ ${h.fails}</span></div>${praise ? `<div class="cb-praise">🌟 ${praise}</div>` : ''}${d ? d.html : ''}${q ? `<div class="cb-q">🤔 ${q}</div>` : ''}`, 'err');
+            const L = coachLevels(s), next = [1, 2, 3, 4, 5].find(i => L[i].open && !L[i].used && !(i === 1 && s.hints.length && h.lv >= s.hints.length));
+            const unlocked = [2, 4, 5].filter(i => L[i].open && !L[i].used && (i !== 2 || h.fails === 2 || mode === 'support'));
+            if (mode === 'fast') { if (h.fails >= 2 && next) advBotSay(`ลองคิดอีกนิดนะ ถ้ายังติดกด <b>${next} ${CB_LV[next][0]} ${CB_LV[next][1]}</b> ได้`, 'info'); }
+            else if (next) advBotSay(`${unlocked.length ? `🔓 ปลดล็อก <b>${unlocked.map(i => `${i} ${CB_LV[i][1]}`).join(', ')}</b> แล้ว<br>` : ''}ยังติดอยู่? ลองกด <b>${next} ${CB_LV[next][0]} ${CB_LV[next][1]}</b> ${next === 3 ? 'ให้ครูเบลล์ช่วยดูโค้ด' : 'ได้เลย'} (ไม่เฉลยทันทีนะ)`, 'info');
+        }
         function advRenderHelper() {
             const feed = advEl('adv-helper-feed'); if (!feed) return;
             feed.innerHTML = '';
             const s = ADV.stage;
-            if (!s) { advBotSay('โหมดฝึกอิสระ: ลองเขียนโค้ดแล้วกด ▶ Run ถ้าเกิด Error น้องไพจะอธิบายให้เป็นภาษาไทย'); advUpdateHelpBtns(); return; }
-            const h = advHelpState(s.id);
+            if (!s) { advBotSay('โหมดฝึกอิสระ: ลองเขียนโค้ดแล้วกด ▶ Run ถ้าเกิด Error ครูเบลล์จะอธิบายให้เป็นภาษาไทย'); advUpdateHelpBtns(); return; }
+            const h = advHelpState(s.id), mode = coachProfile();
+            coachFeatures(s); // โหลดล่วงหน้า
             advBotSay(s.boss && !advIsPassed(s.id)
-                ? `👹 <b>ด่านบอส!</b> ต้องผ่านทุก Test Case ก่อนหมดเวลา<br>ขอคำใบ้ได้ แต่<b>เสียเวลา 30 วินาที</b>ต่อครั้ง`
-                : 'สวัสดี! ลองทำตามนี้นะ<br>1) อ่านโจทย์และตัวอย่าง 2) เขียนโค้ด 3) กด ▶ Run ลองก่อน 4) กด ✅ ตรวจคำตอบ<br>ติดตรงไหนกด 💡 ขอคำใบ้ได้ทีละขั้น');
+                ? `👹 <b>ด่านบอส!</b> ต้องผ่านทุก Test Case ก่อนหมดเวลา<br>ขอคำใบ้ (ระดับ 1) ได้ แต่<b>เสียเวลา 30 วินาที</b>ต่อครั้ง · ช่วยตรวจโค้ด (ระดับ 3) ใช้ได้ไม่เสียเวลา`
+                : `สวัสดีจ้า! ${mode === 'fast' ? 'ด่านก่อน ๆ ทำได้ดีมาก ด่านนี้ลองคิดเองก่อนนะ ครูเชื่อว่าทำได้ 💪' : mode === 'support' ? 'ไม่ต้องรีบนะ ครูเบลล์อยู่ตรงนี้ ติดตรงไหนกดขอความช่วยเหลือทีละระดับได้เลย 🤝' : 'ลองทำตามนี้นะ'}<br>1) อ่านโจทย์และตัวอย่าง 2) เขียนโค้ด 3) กด ▶ Run ลองก่อน 4) กด ✅ ตรวจคำตอบ<br>ติดตรงไหน กดระดับความช่วยเหลือด้านล่างได้ทีละขั้น (1 → 5)`);
             s.hints.slice(0, h.lv).forEach((_, i) => advBotSay(advHintHTML(s, i), 'hint'));
-            if (h.ap && s.approach) advBotSay(advApproachHTML(s), 'idea');
             if (ADV.diag[s.id]) advBotSay(ADV.diag[s.id].html, ADV.diag[s.id].kind);
             advUpdateHelpBtns();
-        }
-        function advUpdateHelpBtns() {
-            const s = ADV.stage, hb = advEl('adv-hint'), ab = advEl('adv-approach'); if (!hb) return;
-            if (!s) { hb.disabled = ab.disabled = true; hb.textContent = '💡 ขอคำใบ้'; ab.textContent = '🧭 แนวทางการคิด'; return; }
-            const h = advHelpState(s.id), n = s.hints.length;
-            hb.disabled = h.lv >= n;
-            hb.textContent = h.lv >= n ? '💡 ใช้คำใบ้ครบแล้ว' : `💡 ขอคำใบ้ ${h.lv + 1}/${n}${advBossActive(s) ? ' (−30 วิ)' : ''}`;
-            if (!s.approach || s.boss) { ab.disabled = true; ab.textContent = s.boss ? '🧭 บอสไม่ให้ดูแนวทาง' : '🧭 ไม่มีแนวทางในด่านนี้'; return; }
-            const unlocked = h.ap || h.fails >= 2 || h.lv >= n;
-            ab.disabled = !unlocked || h.ap;
-            ab.textContent = h.ap ? '🧭 เปิดแนวทางแล้ว' : unlocked ? '🧭 ดูแนวทางการคิด' : `🔒 แนวทาง (ลองตรวจอีก ${2 - h.fails} ครั้ง)`;
-        }
-        function advAskHint() {
-            const s = ADV.stage; if (!s) return;
-            const h = advHelpState(s.id); if (h.lv >= s.hints.length) return;
-            if (advBossActive(s)) { ADV.boss[s.id] -= 30000; advSaveBoss(); advBossTick(); showToast('⏱️ ใช้คำใบ้ในด่านบอส เสียเวลา 30 วินาที', 'warning'); }
-            h.lv++; advSaveHelp();
-            advBotSay(advHintHTML(s, h.lv - 1), 'hint');
-            if (h.lv >= s.hints.length && s.approach && !s.boss && !h.ap) advBotSay('ใช้คำใบ้ครบแล้ว ถ้ายังติดอยู่ กด <b>🧭 ดูแนวทางการคิด</b> ได้เลย', 'info');
-            advUpdateHelpBtns();
-        }
-        function advShowApproach() {
-            const s = ADV.stage; if (!s || !s.approach || s.boss) return;
-            const h = advHelpState(s.id); if (h.ap) return;
-            h.ap = true; advSaveHelp(); advBotSay(advApproachHTML(s), 'idea'); advUpdateHelpBtns();
+            COACH.replay = (h.ap || h.l4 || h.l5) ? (async () => {
+                if (h.ap && ADV.stage === s) await coachConcept(s, h, mode, true);
+                if (h.l4 && ADV.stage === s) await coachPartial(s, h, true);
+                if (h.l5 && ADV.stage === s) await coachSolution(s, h, true);
+            })().catch(() => {}) : null;
         }
 
         // ===================== Boss Battle =====================
@@ -4800,8 +5202,25 @@
                 stuck.slice(0, 2).forEach(x => reasons.push(`ติดด่าน ${advLabel(x.st)} (ตรวจผิด ${x.fails} ครั้ง)`));
             }
             const status = !started ? 'idle' : reasons.length ? 'risk' : ((gain != null && gain >= 0.7) || (post != null && post >= 80)) ? 'great' : 'ok';
+            // การขอความช่วยเหลือจากครูเบลล์ (kind = 'help', error_type = 'L1'..'L5')
+            const help = atts.filter(a => a.kind === 'help'), helpLv = [0, 0, 0, 0, 0, 0];
+            help.forEach(a => { const n = +((String(a.error_type || '').match(/^L(\d)/) || [])[1] || 0); if (n >= 1 && n <= 5) helpLv[n]++; });
+            const passedS = new Set([...passed].map(String));
+            const helpPairs = [...new Set(help.filter(a => a.stage_id !== ADV_FREE).map(a => String(a.stage_id)))].map(sid => ({ sid, l4: help.some(a => String(a.stage_id) === sid && a.error_type === 'L4'), l5: help.some(a => String(a.stage_id) === sid && a.error_type === 'L5'), passed: passedS.has(sid) }));
+            const failedChecks = atts.filter(a => a.kind === 'check' && a.error_type !== 'Pass');
+            const failsOpen = failedChecks.filter(a => !passedS.has(String(a.stage_id))).length;
+            const cats = { Syntax: 0, Runtime: 0, Logic: 0, Incomplete: 0 };
+            code.forEach(a => { const c = coachCat(a.error_type); if (c) cats[c]++; });
+            const helpWhy = [];
+            if (failsOpen >= 5) helpWhy.push(`ตรวจผิดในด่านที่ยังไม่ผ่าน ${failsOpen} ครั้ง`);
+            if (helpPairs.filter(p => p.l5).length >= 2) helpWhy.push(`ดูเฉลย ${helpPairs.filter(p => p.l5).length} ด่าน`);
+            const l4Stuck = helpPairs.filter(p => p.l4 && !p.passed);
+            if (l4Stuck.length) helpWhy.push(`ใช้ตัวอย่างโค้ดแล้วยังไม่ผ่าน ${l4Stuck.length} ด่าน`);
+            const topCat = Object.entries(cats).sort((a, b) => b[1] - a[1])[0];
+            if (helpWhy.length && topCat && topCat[1] >= 3) helpWhy.push(`ผิดบ่อย: ${CB_CAT[topCat[0]][0]}`);
             return { s, mine, perUnit, pre, post, gain, prog, passed, atts, code, runs: code.filter(a => a.kind === 'run').length, checks: code.filter(a => a.kind === 'check').length,
-                errs: Object.entries(errs).sort((a, b) => b[1] - a[1]), tags, stuck, lastActive, islands, stars, bosses, reasons, status, started: !!started };
+                errs: Object.entries(errs).sort((a, b) => b[1] - a[1]), tags, stuck, lastActive, islands, stars, bosses, reasons, status, started: !!started,
+                help: help.length, helpLv, helpPairs, failedChecks: failedChecks.length, failsOpen, cats, helpWhy };
         }
 
         // ---------- หน้าวิเคราะห์ของครู ----------
@@ -4915,6 +5334,8 @@
             document.getElementById('ta-error-tips').innerHTML = errTypes.slice(0, 3).map(([t, c]) =>
                 `<div class="text-xs p-2 rounded-lg bg-rose-50 border border-rose-100"><b>${esc(advErrLabel(t))}</b> (${c} ครั้ง) — ${esc(ADV_TEACH_TIP[t] || 'ยกตัวอย่างและให้นักเรียนอธิบายโค้ดของตัวเอง')}</div>`).join('');
 
+            taRenderHelp(ms);
+
             // 6) ยังไม่เริ่มเรียน / มีความเสี่ยง
             document.getElementById('ta-risk').innerHTML = risk.length ? risk.sort((a, b) => b.reasons.length - a.reasons.length).map(m => `<div class="p-3 rounded-xl border border-rose-200 bg-rose-50/50">
                 ${stuChip(m.s, `<span class="flex flex-wrap gap-1 mt-1">${m.reasons.map(r => `<span class="text-[10px] px-2 py-0.5 rounded-full bg-white border border-rose-200 text-rose-700">${esc(r)}</span>`).join('')}</span>`)}</div>`).join('')
@@ -4923,6 +5344,41 @@
                 : '<div class="text-xs text-slate-400 text-center py-4">ทุกคนเริ่มเรียนแล้ว 👍</div>';
             document.getElementById('ta-risk-count').textContent = `${risk.length} คน`;
             document.getElementById('ta-idle-count').textContent = `${idle.length} คน`;
+        }
+
+        // ---------- วิเคราะห์การช่วยเหลือ (ครูเบลล์) ----------
+        function taRenderHelp(ms) {
+            const el = id => document.getElementById(id); if (!el('ta-help-kpis')) return;
+            const lv = [0, 0, 0, 0, 0, 0], cats = { Syntax: 0, Runtime: 0, Logic: 0, Incomplete: 0 };
+            ms.forEach(m => { m.helpLv.forEach((v, i) => lv[i] += v); Object.keys(cats).forEach(k => cats[k] += m.cats[k]); });
+            const pairs = ms.flatMap(m => m.helpPairs), self = pairs.filter(p => p.passed && !p.l5).length, viaSol = pairs.filter(p => p.passed && p.l5).length, open = pairs.filter(p => !p.passed).length;
+            const totalHelp = lv.reduce((a, b) => a + b, 0), fails = ms.reduce((t, m) => t + m.failedChecks, 0), helpers = ms.filter(m => m.help).length;
+            const kpi = (icon, label, val, sub, cls) => `<div class="rounded-2xl p-3 border border-slate-200 bg-slate-50/60"><div class="text-[11px] text-slate-500 flex items-center gap-1"><span>${icon}</span>${label}</div><div class="text-xl font-game ${cls || 'text-slate-800'}">${val}</div><div class="text-[10px] text-slate-400">${sub}</div></div>`;
+            el('ta-help-kpis').innerHTML =
+                kpi('🙋', 'ขอความช่วยเหลือ', totalHelp.toLocaleString(), `${helpers} คน · เฉลี่ย ${taFmt(totalHelp / (helpers || 1), 1)} ครั้ง/คน`, 'text-violet-700') +
+                kpi('💪', 'แก้ได้เองหลังได้รับคำใบ้', pairs.length ? taFmt(self / pairs.length * 100) + '%' : '-', `${self} จาก ${pairs.length} กรณี (ไม่ดูเฉลย)`, 'text-emerald-600') +
+                kpi('🗝️', 'ผ่านหลังดูเฉลย', viaSol, `ยังไม่ผ่าน ${open} กรณี`, 'text-amber-600') +
+                kpi('🔁', 'ตรวจโค้ดไม่ผ่าน', fails.toLocaleString(), `เฉลี่ย ${taFmt(fails / (ms.length || 1), 1)} ครั้ง/คน`, 'text-rose-600');
+            const bars = (rows, color) => { const max = Math.max(1, ...rows.map(r => r[1])); return rows.map(([lbl, v, c]) => `<div class="text-xs"><div class="flex justify-between"><span>${lbl}</span><b>${v}</b></div><div class="h-2 bg-slate-100 rounded-full overflow-hidden"><div class="h-full rounded-full ${c || color}" style="width:${v / max * 100}%"></div></div></div>`).join(''); };
+            el('ta-help-levels').innerHTML = totalHelp ? bars([1, 2, 3, 4, 5].map(i => [`${i}. ${CB_LV[i][0]} ${CB_LV[i][1]}`, lv[i], ['', 'bg-yellow-400', 'bg-sky-400', 'bg-indigo-400', 'bg-violet-500', 'bg-rose-500'][i]]))
+                : '<div class="text-xs text-slate-400 text-center py-4">ยังไม่มีการขอความช่วยเหลือ (ต้องรันไฟล์ sql/ai-coach.sql ก่อน)</div>';
+            const catN = Object.values(cats).reduce((a, b) => a + b, 0);
+            const CAT_TIP = { Syntax: 'ฝึกอ่าน Error แล้วชี้บรรทัด ตรวจ : วงเล็บ เครื่องหมายคำพูด', Runtime: 'ย้ำชนิดข้อมูลจาก input() และจำนวนบรรทัดของ Input', Logic: 'ให้นักเรียน trace โค้ดด้วยมือกับ Input ตัวอย่าง', Incomplete: 'ให้วางแผนเป็นคอมเมนต์ก่อนเขียนโค้ดทีละส่วน' };
+            el('ta-help-cats').innerHTML = catN ? bars(Object.keys(cats).map(k => [`${CB_CAT[k][2]} ${CB_CAT[k][0]}`, cats[k], { Syntax: 'bg-amber-400', Runtime: 'bg-rose-400', Logic: 'bg-sky-500', Incomplete: 'bg-violet-400' }[k]]))
+                + (() => { const top = Object.entries(cats).sort((a, b) => b[1] - a[1])[0]; return top[1] ? `<div class="text-[11px] mt-2 p-2 rounded-lg bg-violet-50 border border-violet-100">💡 พบ <b>${CB_CAT[top[0]][0]}</b> มากที่สุด — ${CAT_TIP[top[0]]}</div>` : ''; })()
+                : '<div class="text-xs text-slate-400 text-center py-4">ยังไม่มีข้อมูลข้อผิดพลาด</div>';
+            const byStage = {};
+            ms.forEach(m => m.atts.forEach(a => { if (a.kind !== 'help' || a.stage_id === ADV_FREE) return; const b = byStage[a.stage_id] = byStage[a.stage_id] || { n: 0, who: new Set(), sol: 0 }; b.n++; b.who.add(a.user_id); if (a.error_type === 'L5') b.sol++; }));
+            const topSt = Object.entries(byStage).map(([sid, b]) => ({ st: ADV_STAGES.find(x => String(x.id) === String(sid)), ...b })).filter(x => x.st).sort((a, b) => b.n - a.n).slice(0, 5);
+            el('ta-help-stages').innerHTML = topSt.length ? topSt.map(x => `<div class="text-xs p-2 rounded-xl border border-slate-200"><div class="font-semibold truncate">${advLabel(x.st)} · ${esc(x.st.title)}</div><div class="text-[11px] text-slate-500">ขอช่วย ${x.n} ครั้ง · ${x.who.size} คน${x.sol ? ` · ดูเฉลย ${x.sol} คน` : ''}</div></div>`).join('')
+                : '<div class="text-xs text-slate-400 text-center py-4">ยังไม่มีข้อมูล</div>';
+            const need = ms.filter(m => m.helpWhy.length).sort((a, b) => b.helpWhy.length - a.helpWhy.length || b.failsOpen - a.failsOpen);
+            el('ta-help-need-count').textContent = `(${need.length} คน)`;
+            el('ta-help-need').innerHTML = need.length ? need.slice(0, 8).map(m => `<div class="p-2.5 rounded-xl border border-rose-200 bg-rose-50/50">${stuChip(m.s, `<span class="flex flex-wrap gap-1 mt-1">${m.helpWhy.map(r => `<span class="text-[10px] px-2 py-0.5 rounded-full bg-white border border-rose-200 text-rose-700">${esc(r)}</span>`).join('')}</span>`)}</div>`).join('')
+                : '<div class="text-xs text-slate-400 text-center py-4">🎉 ยังไม่มีนักเรียนที่เข้าเกณฑ์</div>';
+            const topFail = ms.filter(m => m.failedChecks).sort((a, b) => b.failedChecks - a.failedChecks).slice(0, 5);
+            el('ta-help-fails').innerHTML = topFail.length ? topFail.map(m => `<div class="p-2.5 rounded-xl border border-slate-200 flex items-center gap-2">${stuChip(m.s)}<span class="ml-auto text-right text-[11px] text-slate-500 shrink-0"><b class="text-rose-600 text-base font-game">${m.failedChecks}</b> ครั้ง<br>ขอช่วย ${m.help} ครั้ง</span></div>`).join('')
+                : '<div class="text-xs text-slate-400 text-center py-4">ยังไม่มีข้อมูลการตรวจโค้ด</div>';
         }
 
         // ---------- ระดับรายบุคคล: แกลเลอรีนักเรียน ----------
@@ -4955,6 +5411,10 @@
                 'ก่อนเรียน (%)': r1(m.pre), 'หลังเรียน (%)': r1(m.post), 'N-Gain (%)': m.gain == null ? '' : r1(m.gain * 100), 'ด่านที่ผ่าน': m.passed.size, 'ด่านทั้งหมด': ADV_STAGES.length, 'ชนะบอส': m.bosses, 'ดาว': m.stars,
                 'จำนวน Run': m.runs, 'จำนวนตรวจคำตอบ': m.checks, 'ข้อผิดพลาดที่พบบ่อย': m.errs[0] ? advErrLabel(m.errs[0][0]) : '', 'ทักษะที่ต้องพัฒนา': m.tags.filter(t => t.pct < 60).map(t => un(t.tag)).join(', '),
                 'ใช้งานล่าสุด': m.lastActive ? new Date(m.lastActive).toLocaleString('th-TH') : '', 'สถานะ': TA_STATUS_TXT[m.status], 'เหตุผลที่ควรติดตาม': m.reasons.join(' / ') })));
+            add('การช่วยเหลือ', c.ms.map(m => ({ 'รหัสนักเรียน': un(m.s.studentId), 'ชื่อ-นามสกุล': un(m.s.firstname + ' ' + m.s.lastname), 'ชั้น/ห้อง': un(m.s.class + '/' + m.s.room),
+                'ตรวจไม่ผ่าน (ครั้ง)': m.failedChecks, 'ขอช่วยทั้งหมด': m.help, 'ระดับ 1 คำใบ้': m.helpLv[1], 'ระดับ 2 แนวคิด': m.helpLv[2], 'ระดับ 3 ตรวจโค้ด': m.helpLv[3], 'ระดับ 4 ตัวอย่างบางส่วน': m.helpLv[4], 'ระดับ 5 ดูเฉลย': m.helpLv[5],
+                'แก้ได้เองหลังได้รับคำใบ้ (ด่าน)': m.helpPairs.filter(p => p.passed && !p.l5).length, 'ผ่านหลังดูเฉลย (ด่าน)': m.helpPairs.filter(p => p.passed && p.l5).length,
+                'Syntax Error': m.cats.Syntax, 'Runtime Error': m.cats.Runtime, 'Logic Error': m.cats.Logic, 'Incomplete Code': m.cats.Incomplete, 'ควรได้รับการช่วยเหลือเพิ่ม': m.helpWhy.join(' / ') })));
             add('รายหน่วย', c.units.map(u => { const p = c.ms.map(m => m.perUnit.find(x => x.u.id === u.id)); const g = taAvg(p.map(x => x.gain));
                 return { 'หน่วยการเรียนรู้': un(u.title), 'จำนวนสอบก่อน': p.filter(x => x.pre != null).length, 'เฉลี่ยก่อนเรียน (%)': r1(taAvg(p.map(x => x.pre))), 'จำนวนสอบหลัง': p.filter(x => x.post != null).length, 'เฉลี่ยหลังเรียน (%)': r1(taAvg(p.map(x => x.post))), 'N-Gain เฉลี่ย (%)': g == null ? '' : r1(g * 100) }; }));
             add('ทักษะ', (c.tags || []).map(t => ({ 'หัวข้อ': un(t.tag), 'ตอบถูกล่าสุด (%)': r1(t.pct), 'ก่อนเรียน (%)': r1(t.pre), 'หลังเรียน (%)': r1(t.post) })));
@@ -5083,6 +5543,12 @@
                         return `<tr class="border-t border-slate-100 ${st.boss ? 'bg-rose-50/60' : ''}"><td class="py-1.5 whitespace-nowrap">${thDateTime(p.passed_at)}</td><td>${st.boss ? '👹 ' : esc(st.chapter.icon) + ' '}<b>${advLabel(st)}</b> ${esc(st.title)}</td><td class="text-center whitespace-nowrap">⭐${advStarOf(st)} 🪙${advCoinOf(st)}</td><td class="text-center">${tries || '-'}</td></tr>`; }).join('')}</tbody></table></div>`
                         : '<div class="text-sm text-slate-400 text-center py-6">ยังไม่ได้ผ่านภารกิจบนแผนที่</div>'}
                     ${m.stuck.length ? `<div class="mt-3 text-xs text-rose-700">⚠️ ด่านที่ติดอยู่: ${m.stuck.map(x => `${advLabel(x.st)} ${esc(x.st.title)} (ผิด ${x.fails} ครั้ง)`).join(', ')}</div>` : ''}
+                    ${m.help || m.failedChecks ? `<div class="mt-3 p-3 rounded-xl bg-violet-50 border border-violet-100 text-xs space-y-1.5">
+                        <div class="font-game text-violet-800">🤖 การขอความช่วยเหลือจากครูเบลล์</div>
+                        <div class="flex flex-wrap gap-1">${[1, 2, 3, 4, 5].map(i => `<span class="px-2 py-0.5 rounded-full bg-white border border-violet-200">${CB_LV[i][0]} ${CB_LV[i][1]} <b>${m.helpLv[i]}</b></span>`).join('')}</div>
+                        <div class="text-slate-600">ตรวจโค้ดไม่ผ่าน ${m.failedChecks} ครั้ง · แก้ได้เองหลังได้รับคำใบ้ ${m.helpPairs.filter(p => p.passed && !p.l5).length} ด่าน · ผ่านหลังดูเฉลย ${m.helpPairs.filter(p => p.passed && p.l5).length} ด่าน</div>
+                        <div class="flex flex-wrap gap-1">${Object.keys(m.cats).filter(k => m.cats[k]).map(k => coachChip(k).replace('</span>', ` ${m.cats[k]}</span>`)).join('')}</div>
+                        ${m.helpWhy.length ? `<div class="text-rose-700">🙋 ควรได้รับการช่วยเหลือเพิ่ม: ${m.helpWhy.map(esc).join(' · ')}</div>` : ''}</div>` : ''}
                 </div>
                 <div class="rp-card bg-white rounded-2xl p-5 border border-slate-200"><div class="font-game text-slate-800 mb-3">📝 ประวัติการสอบ</div>
                     ${m.mine.length ? `<div class="space-y-2">${m.mine.slice().sort((a, b) => String(b.timestamp).localeCompare(String(a.timestamp))).map(r => { const u = unitsData.find(x => x.id === r.unitId); const pct = r.total ? Math.round(r.score / r.total * 100) : 0;
@@ -5254,8 +5720,6 @@
             closeDlg();
             advCodeEl.value = ADV.stage ? ADV.stage.starter : ''; advGutter(); advFlushDraft(true); advSetSaved('↺ เริ่มใหม่แล้ว');
         }
-        advEl('adv-hint').onclick = advAskHint;
-        advEl('adv-approach').onclick = advShowApproach;
         window.addEventListener('pagehide', () => { try { advFlushDraft(false); } catch (e) {} });
         window.advRenderMap = advRenderMap;
 
