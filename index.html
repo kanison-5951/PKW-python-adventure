@@ -304,6 +304,117 @@
         .sx-clip{position:absolute;left:-26px;top:-24px;font-size:clamp(40px,4vw,56px);transform:rotate(-14deg);filter:drop-shadow(0 4px 3px rgba(60,30,10,.4));z-index:2}
         .sx-py{position:absolute;right:-24px;top:-22px;width:clamp(50px,4.6vw,64px);height:clamp(50px,4.6vw,64px);padding:8px;border-radius:999px;background:#fff;border:3px solid #7c4a1e;box-shadow:0 4px 0 #5b3311,0 8px 12px rgba(60,30,10,.3);z-index:2}
         @media (max-width:640px){.sx-hero{min-height:0}.sx-char{width:104px;margin-right:-1.4rem}.sx-wood{padding:.7rem 1.2rem .9rem;margin:1.2rem 0 1.8rem}.sx-wood h2{font-size:24px;-webkit-text-stroke:5px #6b3a12}.sx-wood p{font-size:10px;padding:.25rem .7rem;margin:.4rem -.6rem -2.2rem;white-space:normal}.sx-clip{display:none}.sx-py{width:40px;height:40px;padding:5px;right:-12px;top:-16px}.sx-wood::before,.sx-wood::after{display:none}}
+        /* ---------- หน้าทำข้อสอบ (ex-v2) ---------- */
+        .ex-v2 .hidden{display:none!important}
+        .ex-hero{min-height:170px;padding-top:0}
+        .ex-char{flex:0 0 auto;width:clamp(150px,13vw,200px);height:auto;position:relative;z-index:2;margin:0 -2.6rem -.6rem 0;
+            filter:drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 -2px 0 #fff) drop-shadow(0 8px 10px rgba(15,40,90,.3));animation:hvFloat 4s ease-in-out infinite}
+        .ex-wood{padding:.9rem 3.4rem .9rem 4.2rem}
+        .ex-wood h2{font-size:clamp(22px,2.5vw,36px);-webkit-text-stroke:6px #6b3a12}
+        .ex-wood p{margin:.5rem -1.2rem -2.4rem;white-space:normal}
+        .ex-clip{position:absolute;left:-22px;top:-18px;font-size:clamp(38px,3.6vw,52px);transform:rotate(-12deg);filter:drop-shadow(0 4px 3px rgba(60,30,10,.4));z-index:2}
+        .ex-grid{display:grid;grid-template-columns:300px minmax(0,1fr);gap:1.1rem;align-items:start}
+        .ex-side,.ex-main{background:rgba(255,255,255,.96);border:3px solid #fff;border-radius:26px;box-shadow:0 0 0 2px rgba(147,197,253,.5),0 16px 40px rgba(8,47,73,.22)}
+        .ex-side{padding:1.1rem 1rem 1rem;position:sticky;top:calc(var(--hv-hdr,64px) + 12px)}
+        .ex-side-h{font:600 16px/1.3 'Mitr',sans-serif;color:#1e3a8a;text-align:center;margin-bottom:.6rem}
+        .ex-top{display:flex;flex-direction:column;gap:.9rem}
+        .ex-prog{display:flex;align-items:center;justify-content:center;gap:.6rem;padding:.3rem 0}
+        .ex-ring{--p:0;width:118px;height:118px;border-radius:50%;display:grid;place-items:center;flex:0 0 auto;
+            background:conic-gradient(#22c55e calc(var(--p)*1%),#e2e8f0 0);transition:background .3s}
+        .ex-ring>div{width:94px;height:94px;border-radius:50%;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:inset 0 2px 6px rgba(15,23,42,.08)}
+        .ex-ring b{font:600 22px/1 'Mitr',sans-serif;color:#1e293b}
+        .ex-ring small{font:400 12px/1.4 'Mitr',sans-serif;color:#64748b}
+        .ex-pct{font:600 15px/1 'Mitr',sans-serif;color:#15803d;background:#dcfce7;border-radius:999px;padding:.3rem .6rem}
+        .ex-timer{display:flex;align-items:center;gap:.7rem;background:linear-gradient(180deg,#fff7ed,#ffe4e6);border:2px solid #fecdd3;border-radius:18px;padding:.6rem .9rem}
+        .ex-clock{font-size:40px;line-height:1;filter:drop-shadow(0 3px 2px rgba(0,0,0,.18))}
+        .ex-timer small{display:block;font:500 13px/1.2 'Mitr',sans-serif;color:#1e3a8a}
+        .ex-time{font:600 15px/1.2 'Mitr',sans-serif;color:#1e293b}
+        .ex-time b{font:700 30px/1.1 'Mitr',sans-serif;color:#dc2626;letter-spacing:.04em;font-variant-numeric:tabular-nums}
+        .ex-timer:not(.low){background:linear-gradient(180deg,#f0fdf4,#e0f2fe);border-color:#bae6fd}
+        .ex-timer:not(.low) .ex-time b{color:#0369a1}
+        .ex-timer.crit{animation:exPulse 1s ease-in-out infinite}
+        @keyframes exPulse{50%{box-shadow:0 0 0 6px rgba(239,68,68,.25)}}
+        .ex-nav-h{font:600 15px/1 'Mitr',sans-serif;color:#1e3a8a;margin:1rem 0 .6rem .2rem}
+        .ex-nav{display:grid;grid-template-columns:repeat(5,1fr);gap:.5rem}
+        .ex-nav button{position:relative;height:42px;border-radius:12px;background:#fff;border:2px solid #e2e8f0;font:600 16px/1 'Mitr',sans-serif;color:#334155;box-shadow:0 3px 0 #e2e8f0;transition:transform .1s}
+        .ex-nav button:hover{border-color:#93c5fd}
+        .ex-nav button:active{transform:translateY(2px)}
+        .ex-nav button.ok{background:linear-gradient(180deg,#4ade80,#16a34a);border-color:#16a34a;color:#fff;box-shadow:0 3px 0 #15803d}
+        .ex-nav button.cur{background:linear-gradient(180deg,#60a5fa,#2563eb);border-color:#1d4ed8;color:#fff;box-shadow:0 3px 0 #1e40af,0 0 0 3px rgba(59,130,246,.25)}
+        .ex-nav button.mk::after{content:'';position:absolute;top:-5px;right:-4px;width:12px;height:12px;border-radius:50%;background:#f59e0b;border:2px solid #fff}
+        .ex-legend{display:flex;flex-wrap:wrap;gap:.4rem .8rem;margin-top:.9rem;font:400 12px/1 'Mitr',sans-serif;color:#334155}
+        .ex-legend span{display:inline-flex;align-items:center;gap:.3rem}
+        .ex-legend i{width:14px;height:14px;border-radius:4px;border:2px solid #cbd5e1;background:#fff}
+        .ex-legend i.ok{background:#22c55e;border-color:#16a34a}.ex-legend i.cur{background:#3b82f6;border-color:#1d4ed8}.ex-legend i.mk{background:#f59e0b;border-color:#fff;border-radius:50%;box-shadow:0 0 0 1px #f59e0b}
+        .ex-who{margin-top:.8rem;padding-top:.7rem;border-top:1px dashed #cbd5e1;font-size:12px;color:#64748b;text-align:center}
+        .ex-main{padding:1.1rem 1.2rem 1rem;display:flex;flex-direction:column;min-height:520px}
+        .ex-main-h{display:flex;align-items:center;flex-wrap:wrap;gap:.6rem}
+        .ex-step{display:inline-flex;align-items:center;gap:.45rem;background:#e0f2fe;color:#1e3a8a;font:600 17px/1 'Mitr',sans-serif;padding:.65rem 1.1rem;border-radius:999px}
+        .ex-tag{font:400 13px/1 'Mitr',sans-serif;color:#475569;background:#f1f5f9;border-radius:999px;padding:.5rem .8rem}
+        .ex-tag:empty{display:none}
+        .ex-bar{flex:1 1 140px;height:10px;border-radius:999px;background:#e2e8f0;overflow:hidden;min-width:100px}
+        .ex-bar>div{height:100%;border-radius:inherit;background:linear-gradient(90deg,#38bdf8,#2563eb);transition:width .3s}
+        .ex-warn{display:flex;align-items:center;gap:.5rem;margin-top:.8rem;padding:.6rem .8rem;background:#ffe4e6;border:2px solid #fda4af;color:#9f1239;border-radius:14px;font-size:13px}
+        #exam-form{display:flex;flex-direction:column;flex:1}
+        .ex-q{flex:1;padding:1.2rem .3rem .6rem}
+        .ex-q-text{font:600 clamp(18px,1.6vw,22px)/1.55 'Mitr',sans-serif;color:#0f172a;margin-bottom:1rem}
+        .ex-q-text pre,.ex-q-text code{font-family:ui-monospace,Consolas,monospace;font-size:.85em}
+        .ex-q-text pre{background:#0f172a;color:#fde68a;border-radius:12px;padding:.8rem 1rem;margin:.6rem 0;overflow-x:auto;font-weight:400}
+        .ex-opts{display:flex;flex-direction:column;gap:.75rem}
+        .ex-opt{position:relative;display:flex;align-items:center;gap:.9rem;min-height:58px;padding:.6rem 1.3rem;border-radius:999px;background:#fff;border:2px solid #e2e8f0;
+            box-shadow:0 3px 0 #e2e8f0;cursor:pointer;transition:border-color .15s,background .15s,transform .1s}
+        .ex-opt:hover{border-color:#93c5fd;background:#f8fbff}
+        .ex-opt:active{transform:translateY(2px)}
+        .ex-opt input{position:absolute;opacity:0;pointer-events:none}
+        .ex-dot{flex:0 0 auto;width:26px;height:26px;border-radius:50%;border:2.5px solid #94a3b8;background:#fff;transition:.15s}
+        .ex-letter{flex:0 0 auto;font:600 19px/1 'Mitr',sans-serif;color:#1e293b;min-width:1.6em}
+        .ex-opt-t{flex:1;min-width:0;font:400 19px/1.45 'Mitr',sans-serif;color:#1e293b;overflow-wrap:anywhere}
+        .ex-opt:has(input:checked){border-color:#3b82f6;background:linear-gradient(180deg,#eff6ff,#dbeafe);box-shadow:0 3px 0 #93c5fd,0 0 0 3px rgba(59,130,246,.18)}
+        .ex-opt:has(input:checked) .ex-dot{border-color:#2563eb;background:radial-gradient(circle,#fff 0 4px,#2563eb 5px)}
+        .ex-opt:has(input:focus-visible){outline:3px solid #93c5fd;outline-offset:2px}
+        .ex-foot{display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin-top:1rem;padding:.8rem;border-radius:20px;background:#f1f7ff}
+        .ex-btn{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;height:50px;padding:0 1.5rem;border-radius:999px;font:600 17px/1 'Mitr',sans-serif;transition:transform .1s,box-shadow .1s,background .15s;white-space:nowrap}
+        .ex-btn:active:not(:disabled){transform:translateY(3px)}
+        .ex-btn:disabled{opacity:.45;cursor:not-allowed}
+        .ex-btn.ghost{background:#fff;border:2px solid #bfdbfe;color:#1e3a8a;box-shadow:0 3px 0 #bfdbfe}
+        .ex-btn.ghost:hover:not(:disabled){background:#eff6ff}
+        .ex-btn.mark.on{background:#fef3c7;border-color:#f59e0b;color:#92400e;box-shadow:0 3px 0 #fcd34d}
+        .ex-btn.primary{background:linear-gradient(180deg,#3b82f6,#1d4ed8);color:#fff;box-shadow:0 4px 0 #1e3a8a;padding:0 1.9rem}
+        .ex-btn.send{background:linear-gradient(180deg,#4ade80,#16a34a);color:#fff;box-shadow:0 4px 0 #15803d}
+        @media (max-width:1023px){
+            .ex-grid{grid-template-columns:minmax(0,1fr)}
+            .ex-side{position:static;padding:.8rem}
+            .ex-side-h,.ex-who{display:none}
+            .ex-top{flex-direction:row;align-items:stretch;gap:.6rem}
+            .ex-prog{flex:0 0 auto;padding:0}
+            .ex-ring{width:84px;height:84px}.ex-ring>div{width:66px;height:66px}.ex-ring b{font-size:17px}.ex-ring small{font-size:10px}
+            .ex-pct{display:none}
+            .ex-timer{flex:1;min-width:0}
+            .ex-nav-h{margin:.8rem 0 .5rem}
+            .ex-nav{grid-template-columns:repeat(auto-fill,minmax(40px,1fr));gap:.45rem}
+            .ex-nav button{height:38px;font-size:15px}
+            .ex-legend{margin-top:.3rem}
+            .ex-main{min-height:0}
+        }
+        @media (max-width:640px){
+            .ex-hero{min-height:0}
+            .ex-char{width:96px;margin-right:-1.4rem}
+            .ex-wood{padding:.65rem 1rem .85rem 1.6rem;margin:1rem 0 1.6rem}
+            .ex-wood h2{font-size:18px;-webkit-text-stroke:4px #6b3a12;white-space:normal}
+            .ex-wood p{font-size:11px;margin:.4rem -.4rem -2rem}
+            .ex-clip{display:none}
+            .ex-wood h2 .nw{display:block;font-size:.8em}
+            .ex-clock{font-size:30px}.ex-time b{font-size:24px}
+            .ex-main{padding:.8rem .7rem;border-radius:22px}
+            .ex-step{font-size:15px;padding:.55rem .9rem}
+            .ex-q-text{font-size:17px}
+            .ex-opt{min-height:52px;padding:.55rem 1rem;gap:.65rem;border-radius:22px}
+            .ex-dot{width:22px;height:22px}
+            .ex-letter,.ex-opt-t{font-size:16px}
+            .ex-foot{display:grid;grid-template-columns:1fr 1fr;padding:.6rem}
+            .ex-foot .mark{grid-column:1/-1;grid-row:1}
+            .ex-btn{height:46px;padding:0 .8rem;font-size:15px}
+        }
         .sx-unit{display:grid;grid-template-columns:150px minmax(0,1fr) 170px 170px 160px;align-items:center;gap:1rem;padding:.8rem;border-radius:22px;background:#fff;border:2px solid #e2e8f0;box-shadow:0 4px 0 rgba(30,64,175,.06)}
         .sx-unit.done{border-color:#86efac;box-shadow:0 0 0 2px #bbf7d0,0 4px 0 rgba(22,163,74,.15)}
         .sx-art{height:104px;border-radius:18px;display:grid;place-items:center;box-shadow:inset 0 -6px 0 rgba(0,0,0,.12)}
@@ -999,57 +1110,57 @@
         </section>
 
         <!-- VIEW 3: EXAM RUNNER PAGE -->
-        <section id="view-exam" class="hidden space-y-6">
-            <div class="bg-white rounded-2xl shadow-md border border-slate-200 overflow-hidden select-none" id="exam-card-wrapper">
-                <!-- Exam Header -->
-                <div class="bg-slate-900 text-white p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
-                    <div>
-                        <span id="exam-type-badge" class="px-3 py-1 rounded-full text-xs font-semibold bg-amber-500 text-slate-900 mb-2 inline-block">แบบทดสอบก่อนเรียน</span>
-                        <h2 id="exam-unit-title" class="text-xl font-bold">หน่วยที่ 1: ความรู้เบื้องต้นเกี่ยวกับ Python</h2>
-                        <p id="exam-student-info" class="text-xs text-slate-400 mt-1">ผู้เข้าสอบ: -</p>
-                    </div>
-                    <div class="flex items-center space-x-4 bg-slate-800 px-4 py-2 rounded-xl border border-slate-700">
-                        <div class="text-right">
-                            <div class="text-[10px] text-slate-400">เวลาที่เหลือ</div>
-                            <div id="exam-timer" class="text-xl font-mono font-bold text-emerald-400">20:00</div>
+        <section id="view-exam" class="hidden ex-v2 select-none">
+            <!-- ป้ายไม้หัวเรื่อง + ตัวละคร -->
+            <div class="sx-hero ex-hero">
+                <img src="exam-char.webp" class="ex-char" alt="" aria-hidden="true" onerror="this.src='scout-half.webp?v=2'">
+                <div class="sx-wood ex-wood">
+                    <span class="ex-clip" aria-hidden="true">📋</span>
+                    <div class="sx-wood-t"><h2 id="exam-type-badge">แบบทดสอบก่อนเรียน (Pre-test)</h2><p id="exam-unit-title">หน่วยที่ 1 : ความรู้เบื้องต้นภาษา Python</p></div>
+                    <span class="sx-py"><svg viewBox="0 0 110 110" class="py-logo" aria-hidden="true"><defs><linearGradient id="pyB4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5a9fd4"/><stop offset="1" stop-color="#306998"/></linearGradient><linearGradient id="pyY4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe873"/><stop offset="1" stop-color="#ffd43b"/></linearGradient></defs><path fill="url(#pyB4)" d="M54 4c-25 0-24 11-24 11v12h25v4H20S4 29 4 54s14 24 14 24h9V66s-1-14 14-14h24s13 0 13-13V18S80 4 54 4zm-13 8a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9z"/><path fill="url(#pyY4)" d="M56 106c25 0 24-11 24-11V83H55v-4h35s16 2 16-23-14-24-14-24h-9v12s1 14-14 14H45S32 58 32 71v21s-2 14 24 14zm13-8a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9z"/></svg></span>
+                </div>
+            </div>
+
+            <div class="ex-grid" id="exam-card-wrapper">
+                <!-- แผงซ้าย: ความก้าวหน้า เวลา และไปยังข้อ -->
+                <aside class="ex-side">
+                    <h3 class="ex-side-h">ความก้าวหน้าในการทำข้อสอบ</h3>
+                    <div class="ex-top">
+                        <div class="ex-prog">
+                            <div class="ex-ring" id="exam-ring" style="--p:0"><div><b id="exam-ring-count">0 / 0</b><small>ข้อ</small></div></div>
+                            <span class="ex-pct" id="exam-ring-pct">0%</span>
                         </div>
-                        <i class="fa-regular fa-clock text-2xl text-amber-400"></i>
+                        <div class="ex-timer" id="exam-timer-box">
+                            <span class="ex-clock" aria-hidden="true">⏰</span>
+                            <div><small>เวลาที่เหลือ</small><div class="ex-time"><b id="exam-timer">20:00</b> <span>นาที</span></div></div>
+                        </div>
                     </div>
-                </div>
+                    <div class="ex-nav-h">ไปยังข้อที่</div>
+                    <div class="ex-nav" id="exam-nav-grid"></div>
+                    <div class="ex-legend"><span><i class="ok"></i>ตอบแล้ว</span><span><i class="cur"></i>กำลังทำ</span><span><i class="mk"></i>ทำเครื่องหมาย</span><span><i></i>ยังไม่ตอบ</span></div>
+                    <p id="exam-student-info" class="ex-who">ผู้เข้าสอบ: -</p>
+                </aside>
 
-                <!-- Progress Bar -->
-                <div class="bg-slate-100 h-2.5 w-full">
-                    <div id="exam-progress-bar" class="bg-gradient-to-r from-sky-500 to-indigo-600 h-2.5 transition-all duration-300" style="width: 0%"></div>
-                </div>
-
-                <!-- Exam Body -->
-                <div class="p-6 md:p-8">
-                    <div id="tab-warning-banner" class="hidden mb-4 p-3 bg-rose-100 border border-rose-300 text-rose-800 rounded-xl text-xs flex items-center">
-                        <i class="fa-solid fa-triangle-exclamation mr-2 text-base"></i>
+                <!-- แผงขวา: คำถาม -->
+                <div class="ex-main">
+                    <div class="ex-main-h">
+                        <span class="ex-step"><span aria-hidden="true">🗒️</span><span id="question-step-indicator">ข้อที่ 1 จาก 5</span></span>
+                        <span class="ex-tag" id="exam-q-tag"></span>
+                        <div class="ex-bar"><div id="exam-progress-bar" style="width:0%"></div></div>
+                    </div>
+                    <div id="tab-warning-banner" class="hidden ex-warn">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
                         <span><strong>คำเตือนเรื่องความโปร่งใส:</strong> ตรวจพบการสลับหน้าจอออกนอกข้อสอบ <span id="tab-warning-count" class="font-bold">0</span> ครั้ง</span>
                     </div>
 
-                    <form id="exam-form" onsubmit="submitExam(event)" class="space-y-6">
-                        <div id="single-question-container">
-                        </div>
+                    <form id="exam-form" onsubmit="submitExam(event)">
+                        <div id="single-question-container" class="ex-q"></div>
 
-                        <!-- Single Question Navigation Buttons -->
-                        <div class="pt-6 border-t border-slate-200 flex items-center justify-between">
-                            <button type="button" id="btn-prev-question" onclick="navigateQuestion(-1)" class="px-5 py-2.5 rounded-xl border border-slate-300 text-slate-600 hover:bg-slate-100 text-sm font-medium transition flex items-center">
-                                <i class="fa-solid fa-chevron-left mr-2"></i> ย้อนกลับ
-                            </button>
-                            
-                            <div class="text-xs font-semibold text-slate-500" id="question-step-indicator">
-                                ข้อ 1 จาก 5
-                            </div>
-
-                            <button type="button" id="btn-next-question" onclick="navigateQuestion(1)" class="px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm shadow transition flex items-center">
-                                ถัดไป <i class="fa-solid fa-chevron-right ml-2"></i>
-                            </button>
-
-                            <button type="submit" id="btn-submit-exam" class="hidden px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm shadow-lg transition flex items-center">
-                                <i class="fa-solid fa-paper-plane mr-2"></i> ยืนยันส่งคำตอบทั้งหมด
-                            </button>
+                        <div class="ex-foot">
+                            <button type="button" id="btn-prev-question" onclick="navigateQuestion(-1)" class="ex-btn ghost"><i class="fa-solid fa-chevron-left"></i> ข้อก่อนหน้า</button>
+                            <button type="button" id="btn-mark-question" onclick="toggleMarkQuestion()" class="ex-btn ghost mark"><i class="fa-regular fa-bookmark"></i> <span>ทำเครื่องหมาย</span></button>
+                            <button type="button" id="btn-next-question" onclick="navigateQuestion(1)" class="ex-btn primary">ข้อต่อไป <i class="fa-solid fa-chevron-right"></i></button>
+                            <button type="submit" id="btn-submit-exam" class="hidden ex-btn send"><i class="fa-solid fa-paper-plane"></i> ส่งคำตอบทั้งหมด</button>
                         </div>
                     </form>
                 </div>
@@ -1879,7 +1990,7 @@
             populateCourseDropdowns(); populateExportRoomDropdown();
             const restore = () => Object.entries(keep).forEach(([id, val]) => { const el = document.getElementById(id); if (el && [...el.options].some(o => o.value === val)) el.value = val; });
             restore();
-            document.body.classList.toggle('home-scene', v === 'home' || v === 'teacher' || v === 'units'); if (v === 'home' || v === 'teacher' || v === 'units') hvSyncHdr();
+            document.body.classList.toggle('home-scene', v === 'home' || v === 'teacher' || v === 'units' || v === 'exam'); if (v === 'home' || v === 'teacher' || v === 'units' || v === 'exam') hvSyncHdr();
             if (v === 'home') { renderMyCourses(); renderLearnPath(); homeLbRender(); renderHomeUnits(); renderLeaderboard(); } else if (v === 'leaderboard') lbRender(); else if (v === 'units') renderUnitsExamList(); else if (v === 'analytics') renderAnalyticsView(); else if (v === 'teacher') { renderTeacherUnitsList(); renderStudentTable(); renderAdvTeacher(); if (!document.querySelector('.tp-tile.active')) { let t = 'units'; try { t = localStorage.getItem('pkw_tp_tab') || 'units'; } catch (_) { } switchTeacherTab(t); } else tpSyncCourse(); } else if (v === 'adventure') advLoad().then(advRenderAll);
             restore();
         }
@@ -2080,6 +2191,10 @@
         async function submitExam(e) {
             if (e && e.preventDefault) e.preventDefault();
             const a = activeExamState; if (!a || a.grading) return;
+            if (e && e.isTrusted && a.timeLeft > 0) {
+                const left = a.questions.filter((_, i) => !examAnswered(i)).length;
+                if (left && !confirm(`ยังมีอีก ${left} ข้อที่ยังไม่ได้ตอบ ต้องการส่งคำตอบเลยหรือไม่?`)) return;
+            }
             clearInterval(a.timerInterval); removeAntiCheatingListeners(); clearTimeout(_saveT);
             a.grading = true; showToast('กำลังตรวจคำตอบ...', 'info');
             const grades = await gradeAllCoding(); const coding = {};
@@ -2484,7 +2599,7 @@
             if (targetView) targetView.classList.remove('hidden');
             const bn = document.getElementById('app-banner');
             if (bn) bn.classList.toggle('hidden', viewId === 'exam' || viewId === 'adventure' || viewId === 'leaderboard' || viewId === 'home');
-            document.body.classList.toggle('home-scene', viewId === 'home' || viewId === 'teacher' || viewId === 'units'); if (viewId === 'home' || viewId === 'teacher' || viewId === 'units') hvSyncHdr();
+            document.body.classList.toggle('home-scene', viewId === 'home' || viewId === 'teacher' || viewId === 'units' || viewId === 'exam'); if (viewId === 'home' || viewId === 'teacher' || viewId === 'units' || viewId === 'exam') hvSyncHdr();
 
             window.scrollTo({ top: 0, behavior: 'smooth' });
 
@@ -3335,9 +3450,10 @@
         function launchExamUI() {
             const examType = activeExamState.examType;
             const unit = { title: activeExamState.unitTitle };
-            document.getElementById('exam-type-badge').innerText = examType === 'pre' ? 'แบบทดสอบก่อนเรียน (Pre-test)' : 'แบบทดสอบหลังเรียน (Post-test)';
-            document.getElementById('exam-type-badge').className = examType === 'pre' ? 'px-3 py-1 rounded-full text-xs font-semibold bg-amber-500 text-slate-900 mb-2 inline-block' : 'px-3 py-1 rounded-full text-xs font-semibold bg-indigo-600 text-white mb-2 inline-block';
+            document.getElementById('exam-type-badge').innerHTML = examType === 'pre' ? 'แบบทดสอบก่อนเรียน <span class="nw">(Pre-test)</span>' : 'แบบทดสอบหลังเรียน <span class="nw">(Post-test)</span>';
+            document.getElementById('view-exam').dataset.type = examType;
             document.getElementById('exam-unit-title').innerText = unit.title;
+            if (!activeExamState.marked) activeExamState.marked = {};
             document.getElementById('exam-student-info').innerText = `ผู้เข้าสอบ: ${currentUser.firstname} ${currentUser.lastname} (${currentUser.class}/${currentUser.room})`;
 
             setupAntiCheatingListeners();
@@ -3354,10 +3470,11 @@
             const total = activeExamState.questions.length;
             const idx = activeExamState.currentIndex;
 
-            document.getElementById('question-step-indicator').innerText = `ข้อ ${idx + 1} จาก ${total}`;
+            document.getElementById('question-step-indicator').innerText = `ข้อที่ ${idx + 1} จาก ${total}`;
             document.getElementById('exam-progress-bar').style.width = `${((idx + 1) / total) * 100}%`;
+            document.getElementById('exam-q-tag').textContent = q.tag ? 'หมวด: ' + q.tag : '';
 
-            document.getElementById('btn-prev-question').classList.toggle('hidden', idx === 0);
+            document.getElementById('btn-prev-question').disabled = idx === 0;
             document.getElementById('btn-next-question').classList.toggle('hidden', idx === total - 1);
             document.getElementById('btn-submit-exam').classList.toggle('hidden', idx !== total - 1);
 
@@ -3365,12 +3482,15 @@
 
             let inputHTML = '';
             if (q.type === 'choice' || !q.type) {
+                const TH = ['ก', 'ข', 'ค', 'ง', 'จ', 'ฉ', 'ช', 'ซ'];
                 inputHTML = `
-                    <div class="space-y-3">
+                    <div class="ex-opts" role="radiogroup">
                         ${q.options.map((opt, oIdx) => `
-                            <label class="flex items-center p-3.5 border rounded-xl hover:bg-slate-50 cursor-pointer transition ${savedAnswer === oIdx ? 'border-indigo-600 bg-indigo-50/40 ring-1 ring-indigo-500' : 'border-slate-200'}">
-                                <input type="radio" name="step_answer" value="${oIdx}" ${savedAnswer === oIdx ? 'checked' : ''} onchange="saveCurrentStepAnswer(${oIdx})" class="w-4 h-4 text-indigo-600 focus:ring-indigo-500">
-                                <span class="ml-3 text-sm text-slate-700 font-medium">${opt}</span>
+                            <label class="ex-opt">
+                                <input type="radio" name="step_answer" value="${oIdx}" ${savedAnswer === oIdx ? 'checked' : ''} onchange="saveCurrentStepAnswer(${oIdx})">
+                                <span class="ex-dot" aria-hidden="true"></span>
+                                <b class="ex-letter">${TH[oIdx] || oIdx + 1}.</b>
+                                <span class="ex-opt-t">${opt}</span>
                             </label>
                         `).join('')}
                     </div>
@@ -3399,21 +3519,43 @@
             }
 
             container.innerHTML = `
-                <div class="space-y-4">
-                    <div class="flex items-center space-x-2">
-                        <span class="px-2.5 py-1 rounded-lg bg-indigo-100 text-indigo-700 font-bold text-xs">ข้อที่ ${idx + 1}</span>
-                        <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 font-medium text-xs">หมวด: ${q.tag || 'ทั่วไป'}</span>
-                    </div>
-                    <h3 class="text-base sm:text-lg font-bold text-slate-800 leading-relaxed">${sanitizeQuestionHtml(q.text || '')}</h3>
-                    <div class="pt-2">${inputHTML}</div>
-                </div>
+                <h3 class="ex-q-text">${sanitizeQuestionHtml(q.text || '')}</h3>
+                ${inputHTML}
             `;
+            renderExamProgress();
+        }
+
+        // แผงความก้าวหน้า: วงแหวน + ปุ่มไปยังข้อ + สถานะทำเครื่องหมาย
+        function examAnswered(i) { const v = activeExamState.userAnswers[i]; return !(v === undefined || v === null || String(v).trim() === ''); }
+        function renderExamProgress() {
+            const a = activeExamState; if (!a) return;
+            const total = a.questions.length, cur = a.currentIndex, mk = a.marked || {};
+            let done = 0;
+            const btns = a.questions.map((_, i) => {
+                const ok = examAnswered(i); if (ok) done++;
+                const cls = [i === cur ? 'cur' : ok ? 'ok' : '', mk[i] ? 'mk' : ''].join(' ');
+                return `<button type="button" class="${cls}" onclick="jumpToQuestion(${i})" aria-label="ข้อที่ ${i + 1}${ok ? ' (ตอบแล้ว)' : ''}${mk[i] ? ' (ทำเครื่องหมาย)' : ''}">${i + 1}</button>`;
+            }).join('');
+            const nav = document.getElementById('exam-nav-grid'); if (nav) nav.innerHTML = btns;
+            const pct = total ? Math.round(done / total * 100) : 0;
+            document.getElementById('exam-ring').style.setProperty('--p', pct);
+            document.getElementById('exam-ring-count').textContent = `${done} / ${total}`;
+            document.getElementById('exam-ring-pct').textContent = pct + '%';
+            const mb = document.getElementById('btn-mark-question');
+            if (mb && mb.dataset.on !== String(!!mk[cur])) { mb.dataset.on = String(!!mk[cur]); mb.classList.toggle('on', !!mk[cur]); mb.innerHTML = mk[cur] ? '<i class="fa-solid fa-bookmark"></i> <span>ยกเลิกเครื่องหมาย</span>' : '<i class="fa-regular fa-bookmark"></i> <span>ทำเครื่องหมาย</span>'; }
+        }
+        function jumpToQuestion(i) { if (!activeExamState || i === activeExamState.currentIndex) return; activeExamState.currentIndex = i; renderQuestionStep(); }
+        function toggleMarkQuestion() {
+            const a = activeExamState; if (!a) return;
+            a.marked = a.marked || {}; if (a.marked[a.currentIndex]) delete a.marked[a.currentIndex]; else a.marked[a.currentIndex] = true;
+            renderExamProgress();
         }
 
         function saveCurrentStepAnswer(val) {
             if (activeExamState) {
                 activeExamState.userAnswers[activeExamState.currentIndex] = val;
                 saveDraft();
+                renderExamProgress();
             }
         }
 
@@ -3437,6 +3579,7 @@
                 const m = Math.floor(activeExamState.timeLeft / 60).toString().padStart(2, '0');
                 const s = (activeExamState.timeLeft % 60).toString().padStart(2, '0');
                 if (timerEl) timerEl.innerText = `${m}:${s}`;
+                const tb = document.getElementById('exam-timer-box'); if (tb) { tb.classList.toggle('low', activeExamState.timeLeft <= 300); tb.classList.toggle('crit', activeExamState.timeLeft <= 60); }
 
                 if (activeExamState.timeLeft <= 0) {
                     clearInterval(activeExamState.timerInterval);
