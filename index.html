@@ -304,6 +304,191 @@
         .sx-clip{position:absolute;left:-26px;top:-24px;font-size:clamp(40px,4vw,56px);transform:rotate(-14deg);filter:drop-shadow(0 4px 3px rgba(60,30,10,.4));z-index:2}
         .sx-py{position:absolute;right:-24px;top:-22px;width:clamp(50px,4.6vw,64px);height:clamp(50px,4.6vw,64px);padding:8px;border-radius:999px;background:#fff;border:3px solid #7c4a1e;box-shadow:0 4px 0 #5b3311,0 8px 12px rgba(60,30,10,.3);z-index:2}
         @media (max-width:640px){.sx-hero{min-height:0}.sx-char{width:104px;margin-right:-1.4rem}.sx-wood{padding:.7rem 1.2rem .9rem;margin:1.2rem 0 1.8rem}.sx-wood h2{font-size:24px;-webkit-text-stroke:5px #6b3a12}.sx-wood p{font-size:10px;padding:.25rem .7rem;margin:.4rem -.6rem -2.2rem;white-space:normal}.sx-clip{display:none}.sx-py{width:40px;height:40px;padding:5px;right:-12px;top:-16px}.sx-wood::before,.sx-wood::after{display:none}}
+        /* ---------- หน้าจัดการข้อสอบ (Question Editor) ---------- */
+        body.qe-open{overflow:hidden}
+        .qe{position:fixed;inset:0;z-index:50;background:rgba(15,23,42,.55);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);display:flex;padding:14px}
+        .qe.hidden{display:none}
+        .qe-shell{flex:1;min-width:0;display:flex;flex-direction:column;background:linear-gradient(180deg,#f5f8ff,#eef3fb);border-radius:24px;box-shadow:0 30px 80px rgba(15,23,42,.35);overflow:hidden}
+        .qe-top{display:flex;align-items:center;gap:.9rem;padding:.9rem 1.2rem;background:#fff;border-bottom:1px solid #e5eaf3}
+        .qe-logo{width:48px;height:48px;flex:0 0 auto;border-radius:14px;display:grid;place-items:center;font-size:22px;color:#fff;background:linear-gradient(135deg,#3b82f6,#4f46e5);box-shadow:0 6px 14px rgba(59,130,246,.35)}
+        .qe-h{font:700 clamp(18px,1.7vw,24px)/1.2 'Mitr',sans-serif;color:#0f172a}
+        .qe-sub{font-size:13.5px;color:#64748b;margin-top:.1rem}
+        .qe-status{margin-left:auto;display:inline-flex;align-items:center;gap:.45rem;max-width:46%;padding:.5rem .9rem;border-radius:999px;font:500 13px/1.25 'Mitr',sans-serif;border:1.5px solid}
+        .qe-status span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+        .qe-status.ok{background:#ecfdf5;color:#047857;border-color:#a7f3d0}.qe-status.ok svg,.qe-status.ok i{color:#10b981}
+        .qe-status.busy{background:#eff6ff;color:#1d4ed8;border-color:#bfdbfe}
+        .qe-status.warn{background:#fffbeb;color:#92400e;border-color:#fcd34d}
+        .qe-x{width:42px;height:42px;flex:0 0 auto;border-radius:12px;border:1.5px solid #e2e8f0;background:#fff;color:#334155;font-size:18px}
+        .qe-x:hover{background:#f1f5f9}
+        .qe-tabs{display:flex;gap:.6rem;padding:.8rem 1.2rem;overflow-x:auto;scrollbar-width:none}
+        .qe-tabs button{flex:0 0 auto;display:inline-flex;align-items:center;gap:.55rem;padding:.65rem 1.3rem;border-radius:14px;background:#fff;border:1.5px solid #dbe3f0;color:#1e293b;font:500 15px/1 'Mitr',sans-serif;box-shadow:0 2px 0 #e2e8f0;transition:.15s}
+        .qe-tabs button:hover{border-color:#93c5fd}
+        .qe-tabs button svg,.qe-tabs button i{color:#3b82f6}
+        .qe-tabs button.on{background:linear-gradient(180deg,#3b82f6,#2563eb);border-color:#2563eb;color:#fff;box-shadow:0 4px 12px rgba(37,99,235,.35)}
+        .qe-tabs button.on svg,.qe-tabs button.on i{color:#fff}
+        .qe-body{flex:1;min-height:0;display:grid;grid-template-columns:250px minmax(0,1fr) 300px;gap:1rem;padding:0 1.2rem 1rem;overflow:hidden}
+        .qe[data-tab="list"] .qe-body,.qe[data-tab="preview"] .qe-body{grid-template-columns:250px minmax(0,1fr)}
+        .qe[data-tab="list"] .qe-right,.qe[data-tab="preview"] .qe-right{display:none}
+        .qe-side,.qe-main,.qe-right{min-height:0;overflow-y:auto;scrollbar-width:thin}
+        .qe-side{display:flex;flex-direction:column;gap:.8rem;position:relative}
+        .qe-card{background:#fff;border:1.5px solid #e5eaf3;border-radius:20px;padding:1rem;box-shadow:0 4px 14px rgba(15,23,42,.04)}
+        .qe-card-h{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin-bottom:.7rem}
+        .qe-card-h b{font:600 16px/1.2 'Mitr',sans-serif;color:#0f172a;display:inline-flex;align-items:center;gap:.45rem}
+        .qe-card-h b svg,.qe-card-h b i{color:#2563eb}
+        .qe-card-h small{font-size:11.5px;color:#64748b}
+        .qe-add{width:38px;height:38px;border-radius:12px;background:linear-gradient(180deg,#3b82f6,#2563eb);color:#fff;font-size:16px;box-shadow:0 3px 8px rgba(37,99,235,.35)}
+        .qe-listcard{display:flex;flex-direction:column;min-height:0;flex:0 1 auto}
+        .qe-list{display:flex;flex-direction:column;gap:.45rem;max-height:46vh;overflow-y:auto;padding:2px;scrollbar-width:thin}
+        .qe-item{position:relative;display:flex;align-items:center;gap:.5rem;padding:.55rem .4rem .55rem .35rem;border-radius:14px;border:1.5px solid #e5eaf3;background:#fff;cursor:pointer;transition:border-color .15s,background .15s,box-shadow .15s}
+        .qe-item:hover{border-color:#93c5fd}
+        .qe-item.on{border-color:#3b82f6;background:#eff6ff;box-shadow:0 0 0 3px rgba(59,130,246,.15)}
+        .qe-item.bad{border-left:4px solid #f43f5e}
+        .qe-item.dragging,.qe-row.dragging{opacity:.4}
+        .qe-item.drop-a,.qe-row.drop-a{box-shadow:0 -3px 0 #2563eb}
+        .qe-item.drop-b,.qe-row.drop-b{box-shadow:0 3px 0 #2563eb}
+        .qe-grip{color:#cbd5e1;cursor:grab;font-size:13px;padding:0 .1rem}
+        .qe-radio{width:18px;height:18px;flex:0 0 auto;border-radius:50%;border:2px solid #94a3b8;background:#fff}
+        .qe-item.on .qe-radio{border-color:#2563eb;background:radial-gradient(circle,#2563eb 0 4px,#fff 5px)}
+        .qe-item-t{flex:1;min-width:0;display:flex;flex-direction:column}
+        .qe-item-t b{font:600 14.5px/1.2 'Mitr',sans-serif;color:#1e293b;display:flex;align-items:center;gap:.35rem}
+        .qe-item.on .qe-item-t b{color:#1d4ed8}
+        .qe-ti{font-size:11px;color:#94a3b8}
+        .qe-item-t small{font-size:11.5px;color:#64748b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+        .qe-dot{width:18px;height:18px;flex:0 0 auto;border-radius:50%;background:#f43f5e;color:#fff;font:700 11px/18px 'Mitr',sans-serif;text-align:center}
+        .qe-more{width:28px;height:28px;flex:0 0 auto;border-radius:8px;color:#64748b}
+        .qe-more:hover{background:#e2e8f0}
+        .qe-hint{margin-top:.55rem;font-size:11.5px;color:#94a3b8;text-align:center}
+        .qe-empty{padding:1.2rem .5rem;text-align:center;font-size:13px;color:#94a3b8}
+        .qe-dl{display:flex;flex-direction:column;gap:.45rem;font-size:14px}
+        .qe-dl div{display:flex;justify-content:space-between;gap:.5rem}
+        .qe-dl dt{color:#475569}.qe-dl dd{font-weight:600;color:#0f172a}
+        .qe-dl .bad{margin-top:.2rem;padding:.45rem .6rem;border-radius:10px;background:#fff1f2;color:#be123c}.qe-dl .bad dt,.qe-dl .bad dd{color:#be123c}
+        .qe-dl .good{margin-top:.2rem;padding:.45rem .6rem;border-radius:10px;background:#ecfdf5}.qe-dl .good dt,.qe-dl .good dd{color:#047857}
+        .qe-dl-sep{margin-top:.15rem;padding-top:.5rem;border-top:1px dashed #dbe3f0}
+        .qe-dl .qe-dl-diff{display:flex;gap:.3rem;justify-content:flex-start;flex-wrap:wrap}
+        .qe-dl-diff span{padding:.2rem .5rem;border-radius:999px;font:500 11.5px/1.2 'Mitr',sans-serif}
+        .qe-dl-diff .easy,.qe-chip.d-easy{background:#dcfce7;color:#15803d}
+        .qe-dl-diff .medium,.qe-chip.d-medium{background:#fef3c7;color:#b45309}
+        .qe-dl-diff .hard,.qe-chip.d-hard{background:#ffe4e6;color:#be123c}
+        .qe-chip.pts{background:#e0e7ff;color:#3730a3}
+        .qe-dd{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:.3rem;vertical-align:middle;background:#f59e0b}
+        .qe-dd.easy{background:#22c55e}.qe-dd.hard{background:#f43f5e}
+        .qe-diff{display:grid;grid-template-columns:repeat(3,1fr);gap:.45rem}
+        .qe-diff button{height:44px;border-radius:12px;border:1.5px solid #dbe3f0;background:#fff;font:500 15px/1 'Mitr',sans-serif;color:#334155;transition:.15s}
+        .qe-diff button:hover{border-color:#93c5fd}
+        .qe-diff .easy.on{background:linear-gradient(180deg,#22c55e,#16a34a);border-color:#16a34a;color:#fff;box-shadow:0 3px 8px rgba(22,163,74,.3)}
+        .qe-diff .medium.on{background:linear-gradient(180deg,#fbbf24,#f59e0b);border-color:#f59e0b;color:#fff;box-shadow:0 3px 8px rgba(245,158,11,.3)}
+        .qe-diff .hard.on{background:linear-gradient(180deg,#fb7185,#e11d48);border-color:#e11d48;color:#fff;box-shadow:0 3px 8px rgba(225,29,72,.3)}
+        .qe-pts{display:flex;align-items:center;gap:.4rem}
+        .qe-pts button{width:40px;height:44px;flex:0 0 auto;border-radius:12px;border:1.5px solid #dbe3f0;background:#fff;color:#2563eb}
+        .qe-pts button:hover{background:#eff6ff}
+        .qe-pts input{width:84px;height:44px;text-align:center;border:1.5px solid #dbe3f0;border-radius:12px;font:600 17px/1 'Mitr',sans-serif;color:#0f172a;outline:none}
+        .qe-pts input:focus{border-color:#3b82f6;box-shadow:0 0 0 4px rgba(59,130,246,.12)}
+        .qe-pts span{font:500 14px/1 'Mitr',sans-serif;color:#475569}
+        .qe-char{width:170px;align-self:flex-start;margin:auto 0 -1rem -.4rem;filter:drop-shadow(0 8px 12px rgba(15,40,90,.25));pointer-events:none}
+        .qe-edit-h{display:flex;align-items:center;gap:.6rem;margin-bottom:.9rem}
+        .qe-edit-h h4{font:700 22px/1 'Mitr',sans-serif;color:#0f172a}.qe-edit-h h4 span{color:#64748b;font-weight:500}
+        .qe-type{display:inline-flex;align-items:center;gap:.4rem;padding:.4rem .75rem;border-radius:999px;background:#ede9fe;color:#5b21b6;font:500 13px/1 'Mitr',sans-serif}
+        .qe-nav{width:42px;height:42px;border-radius:12px;border:1.5px solid #dbe3f0;background:#fff;color:#1e293b}
+        .qe-nav:hover:not(:disabled){border-color:#3b82f6;color:#2563eb}.qe-nav:disabled{opacity:.35;cursor:not-allowed}
+        .qe-lbl{display:flex;align-items:center;flex-wrap:wrap;gap:.35rem;margin:1rem 0 .45rem;font:600 15px/1.3 'Mitr',sans-serif;color:#0f172a}
+        .qe-lbl:first-of-type{margin-top:0}
+        .qe-lbl em{color:#e11d48;font-style:normal}
+        .qe-lbl small{font:400 12px/1.3 'Mitr',sans-serif;color:#64748b}
+        .qe-lbl svg,.qe-lbl i{color:#2563eb}
+        .qe-rich-wrap{border:1.5px solid #dbe3f0;border-radius:16px;overflow:hidden;background:#fff}
+        .qe-rich-wrap:focus-within{border-color:#3b82f6;box-shadow:0 0 0 4px rgba(59,130,246,.12)}
+        .qe-tool{display:flex;flex-wrap:wrap;align-items:center;gap:.15rem;padding:.4rem .5rem;background:#f8fafc;border-bottom:1.5px solid #e5eaf3}
+        .qe-tool button,.qe-tool label{position:relative;min-width:36px;height:36px;padding:0 .45rem;display:inline-grid;place-items:center;border-radius:9px;color:#1e293b;font-size:16px;cursor:pointer}
+        .qe-tool button:hover,.qe-tool label:hover{background:#e2e8f0}
+        .qe-tool label input{position:absolute;inset:0;opacity:0;cursor:pointer}
+        .qe-sep{width:1px;height:22px;background:#dbe3f0;margin:0 .3rem}
+        .qe-rich{min-height:150px;max-height:340px;overflow-y:auto;padding:.9rem 1rem;font-size:16px;line-height:1.75;color:#0f172a;outline:none}
+        .qe-opts{display:flex;flex-direction:column;gap:.55rem}
+        .qe-opt{display:flex;align-items:center;gap:.6rem;padding:.35rem .5rem .35rem .8rem;border-radius:14px;border:1.5px solid #dbe3f0;background:#fff;transition:.15s}
+        .qe-opt:focus-within{border-color:#3b82f6}
+        .qe-opt.right{border-color:#34d399;background:#ecfdf5}
+        .qe-pick{position:relative;flex:0 0 auto;cursor:pointer}
+        .qe-pick input{position:absolute;opacity:0;width:24px;height:24px;cursor:pointer}
+        .qe-pick span{display:block;width:22px;height:22px;border-radius:50%;border:2.5px solid #94a3b8;background:#fff;transition:.15s}
+        .qe-pick input:checked+span{border-color:#2563eb;background:radial-gradient(circle,#2563eb 0 5px,#fff 6px)}
+        .qe-pick input:focus-visible+span{outline:3px solid #93c5fd;outline-offset:2px}
+        .qe-opt-l{font:600 15px/1 'Mitr',sans-serif;color:#475569;min-width:1.4em}
+        .qe-opt-in{flex:1;min-width:0;height:40px;border:0;outline:none;background:transparent;font-size:16px;color:#0f172a}
+        .qe-okbadge{flex:0 0 auto;display:inline-flex;align-items:center;gap:.3rem;padding:.35rem .7rem;border-radius:999px;background:#10b981;color:#fff;font:500 12px/1 'Mitr',sans-serif;white-space:nowrap}
+        .qe-trash{width:36px;height:36px;flex:0 0 auto;border-radius:10px;color:#e11d48}
+        .qe-trash:hover:not(:disabled){background:#fff1f2}.qe-trash:disabled{opacity:.25;cursor:not-allowed}
+        .qe-in{display:block;width:100%;padding:.65rem .85rem;border:1.5px solid #dbe3f0;border-radius:14px;background:#fff;font-size:15px;color:#0f172a;outline:none}
+        .qe-in:focus{border-color:#3b82f6;box-shadow:0 0 0 4px rgba(59,130,246,.12)}
+        .qe-code{font-family:ui-monospace,Consolas,monospace;font-size:13px;line-height:1.55;background:#0f172a;color:#fde68a;border-color:#1e293b;tab-size:4}
+        .qe-help{margin-top:.4rem;font-size:11.5px;line-height:1.55;color:#64748b}
+        .qe-check{display:flex;flex-direction:column;gap:.35rem;font-size:13px}
+        .qe-ok,.qe-err,.qe-warn{display:flex;gap:.4rem;align-items:flex-start;padding:.45rem .6rem;border-radius:10px}
+        .qe-ok{background:#ecfdf5;color:#047857}.qe-err{background:#fff1f2;color:#be123c}.qe-warn{background:#fffbeb;color:#92400e}
+        .qe-ok svg,.qe-err svg,.qe-warn svg{margin-top:.15rem;flex:0 0 auto}
+        .qe-muted{color:#94a3b8;text-align:center;font-size:14px}
+        .qe-blank{text-align:center;padding:3rem 1rem;display:flex;flex-direction:column;align-items:center;gap:.6rem;color:#334155}
+        .qe-blank b{font:600 18px/1.3 'Mitr',sans-serif}.qe-blank p{color:#64748b;font-size:14px}
+        .qe-rows{display:flex;flex-direction:column;gap:.45rem}
+        .qe-row{display:flex;align-items:center;gap:.6rem;padding:.6rem .6rem .6rem .4rem;border-radius:14px;border:1.5px solid #e5eaf3;background:#fff;cursor:pointer}
+        .qe-row:hover{border-color:#93c5fd}.qe-row.on{border-color:#3b82f6;background:#eff6ff}
+        .qe-no{width:30px;height:30px;flex:0 0 auto;border-radius:9px;background:#eff6ff;color:#1d4ed8;display:grid;place-items:center;font:600 14px/1 'Mitr',sans-serif}
+        .qe-row-t{flex:1;min-width:0;font-size:14px;color:#1e293b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+        .qe-row-t em{color:#94a3b8}
+        .qe-chip{flex:0 0 auto;display:inline-flex;align-items:center;gap:.3rem;padding:.3rem .6rem;border-radius:999px;background:#f1f5f9;color:#334155;font:500 12px/1 'Mitr',sans-serif;white-space:nowrap}
+        .qe-chip.tag{background:#eef2ff;color:#4338ca;max-width:140px;overflow:hidden;text-overflow:ellipsis}
+        .qe-chip.bad{background:#fff1f2;color:#be123c}.qe-chip.good{background:#ecfdf5;color:#047857}
+        .qe-pv{max-width:900px;margin:0 auto}
+        .qe-pv-note{margin-bottom:.8rem;padding:.5rem .8rem;border-radius:12px;background:#fef9c3;color:#854d0e;font:500 13px/1.3 'Mitr',sans-serif}
+        .qe-pv .ex-q{padding:1rem .2rem .4rem}
+        .qe-pv-key{display:inline-flex;align-items:center;gap:.4rem;font:500 14px/1 'Mitr',sans-serif;color:#334155;cursor:pointer}
+        .qe-pv-ans{margin-top:.8rem;padding:.7rem .9rem;border-radius:14px;background:#ecfdf5;border:1.5px solid #a7f3d0;color:#065f46;font-size:14px}
+        .qe-foot{display:flex;align-items:center;flex-wrap:wrap;gap:.7rem;padding:.8rem 1.2rem;background:#fff;border-top:1px solid #e5eaf3}
+        .qe-btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;height:48px;padding:0 1.3rem;border-radius:14px;font:500 15.5px/1 'Mitr',sans-serif;white-space:nowrap;transition:background .15s,transform .1s}
+        .qe-btn:active:not(:disabled){transform:translateY(2px)}
+        .qe-btn:disabled{opacity:.4;cursor:not-allowed}
+        .qe-btn.sm{height:40px;padding:0 1rem;font-size:14px}
+        .qe-btn.ghost{background:#fff;border:1.5px solid #dbe3f0;color:#1e293b}
+        .qe-btn.ghost:hover:not(:disabled){border-color:#93c5fd;background:#f8fbff}
+        .qe-btn.ghost svg,.qe-btn.ghost i{color:#2563eb}
+        .qe-btn.danger{background:#fff;border:1.5px solid #fecdd3;color:#e11d48}
+        .qe-btn.danger:hover:not(:disabled){background:#fff1f2}
+        .qe-btn.primary{background:linear-gradient(180deg,#6366f1,#4f46e5);color:#fff;box-shadow:0 4px 12px rgba(79,70,229,.35);padding:0 1.8rem}
+        .qe-menu{position:fixed;z-index:80;min-width:180px;padding:.35rem;border-radius:14px;background:#fff;border:1px solid #e2e8f0;box-shadow:0 14px 34px rgba(15,23,42,.2)}
+        .qe-menu button{display:flex;align-items:center;gap:.55rem;width:100%;padding:.55rem .7rem;border-radius:9px;font-size:14px;color:#1e293b;text-align:left}
+        .qe-menu button:hover:not(:disabled){background:#f1f5f9}.qe-menu button:disabled{opacity:.35}
+        .qe-menu button svg,.qe-menu button i{width:16px;color:#64748b}
+        .qe-menu .danger,.qe-menu .danger svg,.qe-menu .danger i{color:#e11d48}
+        @media (max-height:950px){.qe-char{display:none}}
+        @media (max-width:1180px){
+            .qe-body{grid-template-columns:220px minmax(0,1fr)}
+            .qe-right{grid-column:2}
+            .qe-body{overflow-y:auto;align-content:start;grid-auto-rows:max-content}
+            .qe-side,.qe-main,.qe-right{overflow:visible;min-height:auto}
+            .qe-side{grid-row:span 2}
+            .qe-char{display:none}
+        }
+        @media (max-width:820px){
+            .qe{padding:0}.qe-shell{border-radius:0}
+            .qe-top{padding:.7rem .8rem;gap:.6rem;flex-wrap:wrap}.qe-logo{width:40px;height:40px;font-size:18px}
+            .qe-status{order:3;max-width:100%;margin-left:0;flex-basis:100%;justify-content:center}
+            .qe-x{margin-left:auto}
+            .qe-tabs{padding:.6rem .8rem}.qe-tabs button{padding:.55rem .9rem;font-size:14px}
+            .qe-body,.qe[data-tab="list"] .qe-body,.qe[data-tab="preview"] .qe-body{grid-template-columns:minmax(0,1fr);padding:0 .8rem .8rem}
+            .qe-right{grid-column:auto}
+            .qe-side{grid-row:auto}
+            #qe-back{display:none}
+            .qe-list{flex-direction:row;overflow-x:auto;max-height:none}
+            .qe-item{flex:0 0 150px}
+            .qe-hint,.qe-sum{display:none}
+            .qe-right{order:3}
+            .qe-foot{padding:.6rem .8rem;gap:.5rem}
+            .qe-foot .flex-1{display:none}
+            .qe-btn{height:44px;padding:0 .9rem;font-size:14px;flex:1 1 auto}
+            .qe-btn.primary{flex-basis:100%;order:-1}
+            .qe-row .qe-chip:not(.bad):not(.good){display:none}
+            .qe-right{display:block}
+        }
         /* ---------- ครูเบลล์ AI Coding Coach (แผงช่วยเหลือข้าง Editor) ---------- */
         .cb-panel{background:#fff;border:4px solid #fff;border-radius:26px;box-shadow:0 0 0 2px rgba(167,139,250,.35),0 16px 34px rgba(30,27,75,.18);overflow:hidden}
         .cb-head{display:flex;align-items:center;gap:.7rem;padding:.55rem .9rem .55rem .6rem;color:#fff;background:linear-gradient(110deg,#7c3aed,#6366f1 55%,#0ea5e9)}
@@ -1937,29 +2122,46 @@
     </div>
 
     <!-- MODAL 4: MANAGE QUESTIONS IN UNIT -->
-    <div id="modal-manage-questions" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
-        <div class="bg-white rounded-2xl shadow-2xl max-w-3xl w-full max-h-[90vh] flex flex-col overflow-hidden border border-slate-100">
-            <div class="flex items-center justify-between p-6 border-b">
-                <div>
-                    <h3 class="text-lg font-bold text-slate-800 flex items-center">
-                        <i class="fa-solid fa-list-check text-indigo-600 mr-2"></i> จัดการข้อสอบในหน่วยการเรียนรู้
-                    </h3>
-                    <p id="qmodal-unit-title" class="text-xs text-slate-500 mt-0.5">หน่วยที่ 1</p>
+    <div id="modal-manage-questions" class="qe hidden" role="dialog" aria-modal="true" aria-labelledby="qe-title">
+        <div class="qe-shell">
+            <!-- หัว -->
+            <div class="qe-top">
+                <span class="qe-logo" aria-hidden="true"><i class="fa-solid fa-file-pen"></i></span>
+                <div class="min-w-0">
+                    <h3 id="qe-title" class="qe-h">จัดการข้อสอบในหน่วยการเรียนรู้</h3>
+                    <p id="qmodal-unit-title" class="qe-sub">หน่วยที่ 1</p>
                 </div>
-                <button onclick="closeManageQuestionsModal()" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-lg"></i></button>
+                <span id="qe-status" class="qe-status" aria-live="polite"></span>
+                <button type="button" class="qe-x" onclick="closeManageQuestionsModal()" title="ปิด (Esc)" aria-label="ปิด"><i class="fa-solid fa-xmark"></i></button>
             </div>
-
-            <div class="p-6 overflow-y-auto custom-scrollbar flex-grow space-y-4" id="qmodal-questions-list">
+            <!-- แท็บ -->
+            <div class="qe-tabs" role="tablist">
+                <button type="button" data-tab="edit" onclick="qeTab('edit')"><i class="fa-solid fa-pen"></i> แก้ไขข้อสอบ</button>
+                <button type="button" data-tab="list" onclick="qeTab('list')"><i class="fa-solid fa-list-ul"></i> รายการข้อสอบ (<span id="qe-count">0</span>)</button>
+                <button type="button" data-tab="preview" onclick="qeTab('preview')"><i class="fa-solid fa-eye"></i> ตัวอย่าง (Preview)</button>
+                <button type="button" onclick="qeUnitSettings()"><i class="fa-solid fa-gear"></i> ตั้งค่าหน่วยเรียน</button>
             </div>
-
-            <div class="p-4 bg-slate-50 border-t flex items-center justify-between">
-                <button type="button" onclick="addQuestionField()" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-lg shadow flex items-center">
-                    <i class="fa-solid fa-plus mr-1.5"></i> เพิ่มข้อสอบใหม่
-                </button>
-                <div class="flex space-x-2">
-                    <button type="button" onclick="closeManageQuestionsModal()" class="px-4 py-2 bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-semibold rounded-lg">ยกเลิก</button>
-                    <button type="button" onclick="saveManageQuestions()" class="px-5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold rounded-lg shadow">บันทึกข้อสอบทั้งหมด</button>
+            <!-- เนื้อหา -->
+            <div class="qe-body">
+                <div class="qe-side">
+                    <div class="qe-card qe-listcard">
+                        <div class="qe-card-h"><b>รายการข้อสอบ</b><button type="button" class="qe-add" onclick="addQuestionField()" title="เพิ่มข้อสอบใหม่" aria-label="เพิ่มข้อสอบใหม่"><i class="fa-solid fa-plus"></i></button></div>
+                        <div id="qe-list" class="qe-list" aria-label="ลากเพื่อจัดลำดับข้อสอบ"></div>
+                        <div class="qe-hint"><i class="fa-solid fa-grip-vertical"></i> ลากเพื่อจัดลำดับ</div>
+                    </div>
+                    <div class="qe-card qe-sum" id="qe-summary"></div>
+                    <img src="exam-char.webp" alt="" class="qe-char" aria-hidden="true" onerror="this.remove()">
                 </div>
+                <div class="qe-main" id="qmodal-questions-list"></div>
+                <div class="qe-right" id="qe-settings"></div>
+            </div>
+            <!-- แถบล่าง -->
+            <div class="qe-foot">
+                <button type="button" class="qe-btn ghost" id="qe-back" onclick="closeManageQuestionsModal()"><i class="fa-solid fa-arrow-left"></i> กลับไปหน้าหน่วยเรียน</button>
+                <span class="flex-1"></span>
+                <button type="button" class="qe-btn ghost" id="qe-dup" onclick="qeDuplicate()"><i class="fa-regular fa-copy"></i> คัดลอกข้อสอบ</button>
+                <button type="button" class="qe-btn danger" id="qe-del" onclick="qeDeleteCurrent()"><i class="fa-regular fa-trash-can"></i> ลบข้อสอบ</button>
+                <button type="button" class="qe-btn primary" onclick="saveManageQuestions()"><i class="fa-regular fa-floppy-disk"></i> บันทึกข้อสอบ</button>
             </div>
         </div>
     </div>
@@ -2033,7 +2235,7 @@
         async function loadQuestionsForTeacher() {
             const rows = await fetchAll((a, b) => sb.from('questions').select('*').order('unit_id').order('position').range(a, b));
             const by = {};
-            rows.forEach(r => { const q = { id: r.id, type: r.type, text: r.text, tag: r.tag || '', explanation: r.explanation || '' }; if (r.options) q.options = r.options; if (r.correct_index != null) q.correctIndex = r.correct_index; if (r.correct_answer != null) q.correctAnswer = r.correct_answer; if (r.starter_code) q.starterCode = r.starter_code; if (r.test_text) q.testText = r.test_text; (by[r.unit_id] = by[r.unit_id] || []).push(q); });
+            rows.forEach(r => { const q = { id: r.id, type: r.type, text: r.text, tag: r.tag || '', explanation: r.explanation || '' }; if (r.options) q.options = r.options; if (r.correct_index != null) q.correctIndex = r.correct_index; if (r.correct_answer != null) q.correctAnswer = r.correct_answer; if (r.starter_code) q.starterCode = r.starter_code; if (r.test_text) q.testText = r.test_text; q.difficulty = QE_DIFF[r.difficulty] ? r.difficulty : 'medium'; q.points = r.points != null && +r.points > 0 ? +r.points : 1; (by[r.unit_id] = by[r.unit_id] || []).push(q); });
             unitsData.forEach(u => { u.questions = by[u.id] || []; });
         }
         async function loadResults() {
@@ -2090,11 +2292,17 @@
             const row = { id: u.id, course_id: u.courseId, title: u.title, description: u.description || '', time_limit_minutes: u.timeLimitMinutes || 20, is_pre_open: !!u.isPreOpen, is_post_open: !!u.isPostOpen, shuffle_questions: u.shuffleQuestions !== false, shuffle_options: u.shuffleOptions !== false };
             const r = await sb.from('units').upsert(row); if (r.error) dbErr(r.error);
         }
-        async function saveQuestions(u) {
-            if (!CAN_EDIT) return;
-            const r = await sb.rpc('replace_questions', { p_unit: u.id, p_questions: (u.questions || []).map((q, i) => ({ id: q.id, position: i, type: q.type || 'choice', text: q.text || '', tag: q.tag || '', options: q.options || null, correct_index: q.correctIndex ?? null, correct_answer: q.correctAnswer ?? null, explanation: q.explanation || '', starter_code: q.starterCode || '', test_text: q.testText || '' })) });
-            if (r.error) { dbErr(r.error); return; }
-            await loadAll();
+        const questionsPayload = qs => (qs || []).map((q, i) => ({ id: q.id, position: i, type: q.type || 'choice', text: q.text || '', tag: q.tag || '', options: q.options || null, correct_index: q.correctIndex ?? null, correct_answer: q.correctAnswer ?? null, explanation: q.explanation || '', starter_code: q.starterCode || '', test_text: q.testText || '' }));
+        // reload = false ใช้กับการบันทึกอัตโนมัติ (ไม่โหลดข้อมูลทั้งระบบใหม่ทุกครั้ง)
+        async function saveQuestions(u, reload = true) {
+            if (!CAN_EDIT) return false;
+            const r = await sb.rpc('replace_questions', { p_unit: u.id, p_questions: questionsPayload(u.questions) });
+            if (r.error) { dbErr(r.error); return false; }
+            // ระดับความยาก + คะแนน (sql/question-meta.sql) — ถ้ายังไม่ได้รัน SQL ข้อสอบยังบันทึกได้ตามปกติ
+            const m = await sb.rpc('set_question_meta', { p_unit: String(u.id), p_meta: (u.questions || []).map(q => ({ id: String(q.id), difficulty: q.difficulty || 'medium', points: +q.points > 0 ? +q.points : 1 })) });
+            if (m.error && !saveQuestions.warned) { saveQuestions.warned = true; showToast('บันทึกข้อสอบแล้ว แต่ยังบันทึกระดับความยาก/คะแนนไม่ได้ — กรุณารันไฟล์ sql/question-meta.sql ใน Supabase', 'warning'); }
+            if (reload) await loadAll();
+            return true;
         }
         async function patchUnit(id, obj) {
             if (!CAN_EDIT) return; const o = {}; Object.entries(obj).forEach(([k, v]) => { o[UCOL[k] || k] = v; });
@@ -3258,48 +3466,253 @@
             document.getElementById('modal-add-unit').classList.add('hidden');
         }
 
-        // Question Management Modals and Handlers
+        // ===================== ตัวจัดการข้อสอบ (Question Editor) =====================
+        // บันทึกผ่าน saveQuestions() → RPC replace_questions เหมือนเดิม · ฉบับร่างเก็บใน localStorage ทุกครั้งที่แก้
+        // บันทึกขึ้นระบบอัตโนมัติเมื่อทุกข้อตั้งค่าครบ และหน่วยนี้ยังไม่เปิดสอบ (ถ้าเปิดสอบอยู่ ต้องกด "บันทึกข้อสอบ" เอง)
+        const QE = { cur: 0, tab: 'edit', cloudDirty: false, savedAt: 0, cloudAt: 0, saving: false, t: null, ct: null, pv: {}, pvKey: false, drag: null };
+        const QE_TYPES = { choice: ['ปรนัย (ตัวเลือก)', 'fa-list-check'], subjective: ['อัตนัย (เติมคำ)', 'fa-i-cursor'], coding: ['เขียนโค้ด Python', 'fa-code'] };
+        const QE_TH = 'กขคงจฉ';
+        const QE_DIFF = { easy: ['ง่าย', 'easy'], medium: ['ปานกลาง', 'medium'], hard: ['ยาก', 'hard'] };
+        const qeDiffOf = q => QE_DIFF[q.difficulty] ? q.difficulty : 'medium';
+        const qePtsOf = q => +q.points > 0 ? +q.points : 1;
+        const qeNum = n => Number.isInteger(n) ? String(n) : String(+n.toFixed(2));
+        function qeSetDiff(d) { if (!QE_DIFF[d]) return; tempQuestions[QE.cur].difficulty = d; qeChanged(true); }
+        function qeSetPoints(v, el) {
+            const n = Math.round(parseFloat(v) * 100) / 100;
+            tempQuestions[QE.cur].points = n > 0 ? Math.min(n, 100) : v === '' ? '' : n;
+            if (el && n > 100) el.value = 100;
+            qeChanged();
+        }
+        function qeStepPoints(d) {
+            const q = tempQuestions[QE.cur], n = Math.max(0.5, Math.min(100, qePtsOf(q) + d));
+            q.points = n; const el = document.getElementById('qe-pts'); if (el) el.value = qeNum(n); qeChanged();
+        }
+        const qeDraftKey = () => activeUnitForModal ? `pkw_qe_draft_${activeUnitForModal.id}` : '';
+        const qeUnitOpen = () => !!(activeUnitForModal && (activeUnitForModal.isPreOpen || activeUnitForModal.isPostOpen));
+        const qeTime = t => new Date(t).toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' }) + ' น.';
+        const qePlain = html => { const d = document.createElement('div'); d.innerHTML = String(html || ''); return (d.textContent || '').replace(/\s+/g, ' ').trim(); };
+
         function openManageQuestionsModal(unitId) {
             activeUnitForModal = unitsData.find(u => u.id === unitId);
             if (!activeUnitForModal) return;
-
-            document.getElementById('qmodal-unit-title').innerText = activeUnitForModal.title;
             tempQuestions = JSON.parse(JSON.stringify(activeUnitForModal.questions || []));
-
-            renderQuestionFields();
+            Object.assign(QE, { cur: 0, tab: 'edit', cloudDirty: false, savedAt: 0, cloudAt: 0, saving: false, pv: {}, pvKey: false, drag: null });
+            let draft = null; try { draft = JSON.parse(localStorage.getItem(qeDraftKey()) || 'null'); } catch (e) {}
             document.getElementById('modal-manage-questions').classList.remove('hidden');
+            document.body.classList.add('qe-open');
+            renderQuestionFields();
+            if (draft && Array.isArray(draft.questions) && JSON.stringify(draft.questions) !== JSON.stringify(tempQuestions)) {
+                showDlg(`<div class="font-bold text-slate-900">📝 พบฉบับร่างที่ยังไม่ได้บันทึกขึ้นระบบ</div>
+                    <p class="text-sm text-slate-600">บันทึกไว้ในเครื่องนี้เมื่อ ${qeTime(draft.t)} · ${draft.questions.length} ข้อ<br>ต้องการกู้คืนฉบับร่างนี้หรือไม่?</p>
+                    <div class="flex gap-2"><button onclick="qeRestoreDraft()" class="flex-1 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg text-sm font-bold">กู้คืนฉบับร่าง</button>
+                    <button onclick="qeDiscardDraft()" class="px-3 py-2 bg-slate-100 hover:bg-slate-200 rounded-lg text-sm">ใช้ข้อมูลในระบบ</button></div>`);
+            }
         }
+        function qeRestoreDraft() {
+            try { const d = JSON.parse(localStorage.getItem(qeDraftKey())); tempQuestions = d.questions; QE.savedAt = d.t; QE.cloudDirty = true; } catch (e) {}
+            closeDlg(); QE.cur = 0; renderQuestionFields(); qeQueueCloud();
+        }
+        function qeDiscardDraft() { try { localStorage.removeItem(qeDraftKey()); } catch (e) {} closeDlg(); }
 
-        function closeManageQuestionsModal() {
+        function closeManageQuestionsModal(force) {
+            if (force !== true && activeUnitForModal && QE.cloudDirty) {
+                updateQuestionRichText(QE.cur); qeSaveLocal();
+                showDlg(`<div class="font-bold text-slate-900">ยังมีการแก้ไขที่ยังไม่ได้บันทึกขึ้นระบบ</div>
+                    <p class="text-sm text-slate-600">เก็บฉบับร่างไว้ในเครื่องนี้แล้ว เปิดหน้านี้อีกครั้งเพื่อกู้คืนได้</p>
+                    <div class="flex gap-2"><button onclick="closeDlg();saveManageQuestions()" class="flex-1 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg text-sm font-bold">บันทึกแล้วปิด</button>
+                    <button onclick="closeDlg();closeManageQuestionsModal(true)" class="px-3 py-2 bg-slate-100 hover:bg-slate-200 rounded-lg text-sm">ปิดโดยยังไม่บันทึก</button></div>`);
+                return;
+            }
+            clearTimeout(QE.t); clearTimeout(QE.ct); qeCloseMenu();
             document.getElementById('modal-manage-questions').classList.add('hidden');
+            document.body.classList.remove('qe-open');
             activeUnitForModal = null;
             tempQuestions = [];
         }
 
-        function addQuestionField() {
-            tempQuestions.push({
-                id: `q_${Date.now()}_${tempQuestions.length + 1}`,
-                type: 'choice',
-                text: '',
-                options: ['', '', '', ''],
-                correctIndex: 0,
-                correctAnswer: '',
-                explanation: '',
-                tag: 'ทั่วไป'
-            });
-            renderQuestionFields();
+        // ---------- บันทึกอัตโนมัติ + สถานะ ----------
+        function qeChanged(full) {
+            QE.cloudDirty = true;
+            clearTimeout(QE.t); QE.t = setTimeout(qeSaveLocal, 500);
+            qeQueueCloud();
+            if (full) renderQuestionFields(); else qeRefreshSide();
+        }
+        function qeSaveLocal() {
+            if (!activeUnitForModal || !QE.cloudDirty) return;
+            try { localStorage.setItem(qeDraftKey(), JSON.stringify({ t: Date.now(), questions: tempQuestions })); QE.savedAt = Date.now(); } catch (e) {}
+            qeStatus();
+        }
+        function qeQueueCloud() {
+            clearTimeout(QE.ct);
+            if (!sb || !CAN_EDIT || qeUnitOpen()) return;
+            QE.ct = setTimeout(() => qeCloudSave(true), 4000);
+        }
+        async function qeCloudSave(auto) {
+            const u = activeUnitForModal; if (!u) return false;
+            while (QE.saving) await new Promise(r => setTimeout(r, 150));
+            updateQuestionRichText(QE.cur);
+            if (auto && (qeValidate().errors.length || qeUnitOpen() || !QE.cloudDirty)) { qeStatus(); return false; }
+            const snap = JSON.parse(JSON.stringify(tempQuestions));
+            QE.saving = true; qeStatus();
+            const ok = await saveQuestions({ id: u.id, questions: snap }, false);
+            QE.saving = false;
+            if (ok) {
+                u.questions = snap;
+                const ud = unitsData.find(x => x.id === u.id); if (ud) ud.questions = JSON.parse(JSON.stringify(snap));
+                if (activeUnitForModal === u && JSON.stringify(tempQuestions) === JSON.stringify(snap)) { QE.cloudDirty = false; try { localStorage.removeItem(qeDraftKey()); } catch (e) {} }
+                QE.cloudAt = Date.now();
+            }
+            if (activeUnitForModal === u) qeStatus();
+            return ok;
+        }
+        function qeStatus() {
+            const el = document.getElementById('qe-status'); if (!el || !activeUnitForModal) return;
+            const v = qeValidate(); let cls = 'ok', ic = 'fa-circle-check', txt;
+            if (QE.saving) { cls = 'busy'; ic = 'fa-spinner fa-spin'; txt = 'กำลังบันทึกขึ้นระบบ...'; }
+            else if (!QE.cloudDirty) txt = QE.cloudAt ? `บันทึกอัตโนมัติแล้ว ${qeTime(QE.cloudAt)}` : 'ข้อมูลตรงกับในระบบ';
+            else if (v.errors.length) { cls = 'warn'; ic = 'fa-triangle-exclamation'; txt = `ร่างในเครื่อง${QE.savedAt ? ' ' + qeTime(QE.savedAt) : ''} · ยังไม่ครบ ${v.bad.size} ข้อ`; }
+            else if (qeUnitOpen() || !sb) { cls = 'warn'; ic = 'fa-lock'; txt = `ร่างในเครื่อง${QE.savedAt ? ' ' + qeTime(QE.savedAt) : ''} · ${sb ? 'หน่วยนี้เปิดสอบอยู่ กด "บันทึกข้อสอบ" เพื่ออัปเดต' : 'ยังไม่ได้เชื่อมต่อระบบ'}`; }
+            else { cls = 'busy'; ic = 'fa-clock'; txt = 'รอบันทึกอัตโนมัติ...'; }
+            el.className = 'qe-status ' + cls; el.innerHTML = `<i class="fa-solid ${ic}"></i><span>${txt}</span>`;
+            el.title = cls === 'warn' && qeUnitOpen() ? 'ไม่บันทึกอัตโนมัติขณะหน่วยนี้เปิดให้นักเรียนสอบ เพื่อป้องกันข้อสอบเปลี่ยนระหว่างที่นักเรียนกำลังทำ' : '';
         }
 
+        // ---------- ตรวจสอบข้อสอบที่ยังตั้งค่าไม่ครบ ----------
+        function qeIssues(q) {
+            const E = [], W = [], t = q.type || 'choice';
+            if (!qePlain(q.text)) E.push('ยังไม่มีโจทย์คำถาม');
+            if (t === 'choice') {
+                const o = q.options || [];
+                if (o.length < 2) E.push('ต้องมีตัวเลือกอย่างน้อย 2 ตัว');
+                const empty = o.filter(x => !String(x || '').trim()).length; if (empty) E.push(`ตัวเลือกยังว่าง ${empty} ช่อง`);
+                if (q.correctIndex == null || q.correctIndex < 0 || q.correctIndex >= o.length) E.push('ยังไม่ได้เลือกคำตอบที่ถูกต้อง');
+                const filled = o.map(x => String(x || '').trim()).filter(Boolean); if (new Set(filled).size !== filled.length) W.push('มีตัวเลือกซ้ำกัน');
+            } else if (t === 'subjective') {
+                if (!String(q.correctAnswer || '').trim()) E.push('ยังไม่มีเฉลยคำตอบ');
+            } else if (t === 'coding') {
+                if (!String(q.correctAnswer || '').trim()) E.push('ยังไม่มีโค้ดเฉลย');
+                if (!String(q.testText || '').trim()) W.push('ยังไม่มี Test Case (ระบบจะเทียบข้อความโค้ดกับเฉลยแทน)');
+            }
+            if (q.points !== undefined && !(+q.points > 0 && +q.points <= 100)) E.push('คะแนนต้องมากกว่า 0 และไม่เกิน 100');
+            if (!String(q.tag || '').trim() || q.tag === 'ทั่วไป') W.push('ยังไม่ได้ระบุหัวข้อย่อย (ใช้วิเคราะห์จุดเด่น/ด้อย)');
+            return { E, W };
+        }
+        function qeValidate() {
+            const errors = [], warns = [], bad = new Set();
+            tempQuestions.forEach((q, i) => { const r = qeIssues(q); r.E.forEach(m => { errors.push([i, m]); bad.add(i); }); r.W.forEach(m => warns.push([i, m])); });
+            return { errors, warns, bad };
+        }
+
+        // ---------- เพิ่ม / ลบ / ย้าย / คัดลอก ----------
+        function addQuestionField(type) {
+            updateQuestionRichText(QE.cur);
+            const prev = tempQuestions[QE.cur];
+            tempQuestions.push({ id: `q_${Date.now()}_${tempQuestions.length + 1}`, type: type || (prev && prev.type) || 'choice', text: '', options: ['', '', '', ''], correctIndex: 0, correctAnswer: '', explanation: '', tag: (prev && prev.tag) || 'ทั่วไป', starterCode: '', testText: '', difficulty: prev ? qeDiffOf(prev) : 'medium', points: prev ? qePtsOf(prev) : 1 });
+            QE.cur = tempQuestions.length - 1; QE.tab = 'edit';
+            qeChanged(true);
+            setTimeout(() => { const e = document.getElementById(`question-editor-${QE.cur}`); if (e) e.focus(); }, 30);
+        }
         function removeQuestionField(index) {
+            if (!tempQuestions[index]) return;
             tempQuestions.splice(index, 1);
+            QE.cur = Math.max(0, Math.min(QE.cur > index ? QE.cur - 1 : QE.cur, tempQuestions.length - 1));
+            qeChanged(true);
+        }
+        function qeDeleteCurrent(index) {
+            const i = index ?? QE.cur, q = tempQuestions[i]; if (!q) return;
+            showDlg(`<div class="font-bold text-slate-900">ลบข้อที่ ${i + 1}?</div><p class="text-sm text-slate-600">${esc(qePlain(q.text).slice(0, 80)) || '(ยังไม่มีโจทย์)'}</p>
+                <p class="text-xs text-slate-500">ข้อนี้จะหายจากระบบเมื่อบันทึก</p>
+                <div class="flex gap-2"><button onclick="closeDlg();removeQuestionField(${i})" class="flex-1 py-2 bg-rose-600 hover:bg-rose-700 text-white rounded-lg text-sm font-bold">ลบข้อสอบ</button>
+                <button onclick="closeDlg()" class="px-3 py-2 bg-slate-100 hover:bg-slate-200 rounded-lg text-sm">ยกเลิก</button></div>`);
+        }
+        function moveQuestionField(index, direction) { qeMove(index, index + direction); }
+        function qeMove(from, to) {
+            qeDragEnd();
+            if (from === to || to < 0 || to >= tempQuestions.length || !tempQuestions[from]) return;
+            updateQuestionRichText(QE.cur);
+            const curQ = tempQuestions[QE.cur];
+            const [q] = tempQuestions.splice(from, 1); tempQuestions.splice(to, 0, q);
+            QE.cur = Math.max(0, tempQuestions.indexOf(curQ));
+            qeChanged(true);
+            showToast(`ย้ายข้อที่ ${from + 1} ไปเป็นข้อที่ ${to + 1}`, 'info');
+        }
+        function qeDuplicate(index) {
+            const i = index ?? QE.cur; if (!tempQuestions[i]) return;
+            updateQuestionRichText(QE.cur);
+            const c = JSON.parse(JSON.stringify(tempQuestions[i])); c.id = `q_${Date.now()}_${tempQuestions.length + 1}`;
+            tempQuestions.splice(i + 1, 0, c); QE.cur = i + 1;
+            qeChanged(true); showToast(`คัดลอกข้อที่ ${i + 1} เป็นข้อที่ ${i + 2} แล้ว`, 'success');
+        }
+        function qeGo(i) {
+            if (i < 0 || i >= tempQuestions.length) return;
+            updateQuestionRichText(QE.cur); QE.cur = i;
+            if (QE.tab === 'list') QE.tab = 'edit';
             renderQuestionFields();
+            const it = document.querySelector(`#qe-list .qe-item[data-i="${i}"]`); if (it) it.scrollIntoView({ block: 'nearest' });
+        }
+        function qeTab(t) { updateQuestionRichText(QE.cur); QE.tab = t; renderQuestionFields(); }
+        function qeUnitSettings() {
+            if (!activeUnitForModal) return;
+            const m = document.getElementById('modal-add-unit'); if (m) m.style.zIndex = 70;
+            openEditUnitModal(activeUnitForModal.id);
         }
 
-        function moveQuestionField(index, direction) {
-            const target = index + direction;
-            if (target < 0 || target >= tempQuestions.length) return;
-            [tempQuestions[index], tempQuestions[target]] = [tempQuestions[target], tempQuestions[index]];
-            renderQuestionFields();
+        // ---------- ลากและวางเพื่อจัดลำดับ ----------
+        function qeDragStart(e, i) { QE.drag = i; e.dataTransfer.effectAllowed = 'move'; try { e.dataTransfer.setData('text/plain', String(i)); } catch (_) {} e.currentTarget.classList.add('dragging'); }
+        function qeDragOver(e) {
+            if (QE.drag == null) return; e.preventDefault();
+            const r = e.currentTarget.getBoundingClientRect(), after = e.clientY > r.top + r.height / 2;
+            e.currentTarget.classList.toggle('drop-a', !after); e.currentTarget.classList.toggle('drop-b', after);
+        }
+        function qeDrop(e, i) {
+            e.preventDefault(); const from = QE.drag; if (from == null) return;
+            const r = e.currentTarget.getBoundingClientRect(); let to = e.clientY > r.top + r.height / 2 ? i + 1 : i;
+            if (from < to) to--;
+            qeMove(from, to);
+        }
+        function qeDragEnd() { QE.drag = null; document.querySelectorAll('.qe-item,.qe-row').forEach(x => x.classList.remove('dragging', 'drop-a', 'drop-b')); }
+
+        // ---------- เมนู ⋮ ของแต่ละข้อ (ใช้แทนการลากบนจอสัมผัสได้) ----------
+        function qeCloseMenu() { const m = document.getElementById('qe-menu'); if (m) m.remove(); }
+        function qeMenu(e, i) {
+            qeCloseMenu();
+            const r = e.currentTarget.getBoundingClientRect(), n = tempQuestions.length, m = document.createElement('div');
+            m.id = 'qe-menu'; m.className = 'qe-menu';
+            const it = (ic, txt, fn, dis, cls) => `<button type="button" ${dis ? 'disabled' : ''} class="${cls || ''}" onclick="qeCloseMenu();${fn}"><i class="fa-solid ${ic}"></i> ${txt}</button>`;
+            m.innerHTML = it('fa-arrow-up', 'เลื่อนขึ้น', `qeMove(${i},${i - 1})`, i === 0) + it('fa-arrow-down', 'เลื่อนลง', `qeMove(${i},${i + 1})`, i === n - 1)
+                + it('fa-angles-up', 'ย้ายไปข้อแรก', `qeMove(${i},0)`, i === 0) + it('fa-copy', 'คัดลอกข้อนี้', `qeDuplicate(${i})`) + it('fa-trash-can', 'ลบข้อนี้', `qeDeleteCurrent(${i})`, false, 'danger');
+            document.body.appendChild(m);
+            m.style.top = Math.min(r.bottom + 4, innerHeight - m.offsetHeight - 8) + 'px';
+            m.style.left = Math.max(8, Math.min(r.right - m.offsetWidth, innerWidth - m.offsetWidth - 8)) + 'px';
+            setTimeout(() => document.addEventListener('click', qeCloseMenu, { once: true }), 0);
+        }
+
+        // ---------- ตัวเลือกคำตอบ ----------
+        function qeSetCorrect(k) { tempQuestions[QE.cur].correctIndex = k; qeChanged(true); }
+        function qeAddOption() {
+            const q = tempQuestions[QE.cur]; q.options = q.options || [];
+            if (q.options.length >= 6) return;
+            q.options.push(''); qeChanged(true);
+            setTimeout(() => { const ins = document.querySelectorAll('.qe-opt-in'); if (ins.length) ins[ins.length - 1].focus(); }, 30);
+        }
+        function qeRemoveOption(k) {
+            const q = tempQuestions[QE.cur]; if (!q.options || q.options.length <= 2) return;
+            q.options.splice(k, 1);
+            if (q.correctIndex === k) q.correctIndex = null; else if (q.correctIndex > k) q.correctIndex--;
+            qeChanged(true);
+        }
+        function qeShuffleOptions() {
+            const q = tempQuestions[QE.cur], o = q.options || []; if (o.length < 2) return;
+            const idx = o.map((_, i) => i);
+            for (let i = idx.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [idx[i], idx[j]] = [idx[j], idx[i]]; }
+            q.options = idx.map(i => o[i]);
+            if (q.correctIndex != null) q.correctIndex = idx.indexOf(q.correctIndex);
+            qeChanged(true);
+        }
+        function qeSetType(t) {
+            const q = tempQuestions[QE.cur]; q.type = t;
+            if (t === 'choice' && (!Array.isArray(q.options) || !q.options.length)) { q.options = ['', '', '', '']; q.correctIndex = 0; }
+            qeChanged(true);
         }
 
         // Rich text: เก็บ HTML เฉพาะแท็ก/รูปแบบที่อนุญาต เพื่อให้แสดงผลได้ทั้งหน้าแก้ไขและหน้าสอบ
@@ -3342,13 +3755,20 @@
             const editor = document.getElementById(`question-editor-${index}`);
             if (!editor) return;
             editor.focus();
-            document.execCommand(command, false, value);
+            if (command === 'code') {
+                const sel = String(window.getSelection() || '');
+                document.execCommand('insertHTML', false, `<code>${esc(sel || 'code')}</code>&nbsp;`);
+            } else document.execCommand(command, false, value);
             tempQuestions[index].text = sanitizeQuestionHtml(editor.innerHTML);
+            if (typeof qeChanged === 'function' && activeUnitForModal) qeChanged();
         }
 
         function updateQuestionRichText(index) {
             const editor = document.getElementById(`question-editor-${index}`);
-            if (editor && tempQuestions[index]) tempQuestions[index].text = sanitizeQuestionHtml(editor.innerHTML);
+            if (editor && tempQuestions[index]) {
+                const html = sanitizeQuestionHtml(editor.innerHTML);
+                tempQuestions[index].text = qePlain(html) ? html : '';
+            }
         }
 
         function questionEditorHtml(value) {
@@ -3360,16 +3780,29 @@
         function updateTempOption(qIndex, optIndex, val) {
             if (tempQuestions[qIndex] && tempQuestions[qIndex].options) {
                 tempQuestions[qIndex].options[optIndex] = val;
+                if (activeUnitForModal) qeChanged();
             }
         }
 
-        function saveManageQuestions() {
+        async function saveManageQuestions(force) {
             if (!activeUnitForModal) return;
-            tempQuestions.forEach((q, idx) => updateQuestionRichText(idx));
-
-            activeUnitForModal.questions = JSON.parse(JSON.stringify(tempQuestions)); saveQuestions(activeUnitForModal);
+            updateQuestionRichText(QE.cur);
+            const v = qeValidate();
+            if (force !== true && v.errors.length) {
+                const byQ = {}; v.errors.forEach(([i, m]) => (byQ[i] = byQ[i] || []).push(m));
+                showDlg(`<div class="font-bold text-slate-900">⚠️ ยังตั้งค่าไม่ครบ ${Object.keys(byQ).length} ข้อ</div>
+                    <p class="text-xs text-slate-500">ตรวจก่อนบันทึก เพื่อไม่ให้นักเรียนเจอข้อสอบที่ไม่มีเฉลยหรือมีตัวเลือกว่าง</p>
+                    <div class="max-h-64 overflow-y-auto space-y-1.5">${Object.entries(byQ).map(([i, ms]) => `<button onclick="closeDlg();qeGo(${i})" class="w-full text-left p-2 rounded-lg border border-rose-200 bg-rose-50 hover:bg-rose-100 text-xs"><b>ข้อที่ ${+i + 1}</b> · ${ms.map(esc).join(' · ')} <span class="float-right text-rose-600 font-bold">ไปแก้ ›</span></button>`).join('')}</div>
+                    <div class="flex gap-2"><button onclick="closeDlg();qeGo(${v.errors[0][0]})" class="flex-1 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg text-sm font-bold">ไปแก้ข้อแรก</button>
+                    <button onclick="closeDlg();saveManageQuestions(true)" class="px-3 py-2 bg-slate-100 hover:bg-slate-200 rounded-lg text-xs">บันทึกทั้งที่ยังไม่ครบ</button></div>`);
+                return;
+            }
+            const unit = activeUnitForModal;
+            const ok = await qeCloudSave(false);
+            if (!ok) return; // dbErr แจ้งข้อผิดพลาดแล้ว ฉบับร่างยังอยู่ในเครื่อง
             showToast('บันทึกคลังข้อสอบในหน่วยนี้เรียบร้อยแล้ว', 'success');
-            closeManageQuestionsModal();
+            if (activeUnitForModal === unit) closeManageQuestionsModal(true);
+            await loadAll();
             renderTeacherUnitsList();
             renderUnitsExamList();
         }
@@ -3503,7 +3936,7 @@
             const box = (u, r, t) => {
                 const lbl = t === 'pre' ? 'ก่อนเรียน (Pre-test)' : 'หลังเรียน (Post-test)', open = t === 'pre' ? u.isPreOpen : u.isPostOpen;
                 if (r) { const pc = Math.round(r.score / (r.total || 1) * 100);
-                    return `<div class="sx-box ${t} done"><div class="sx-box-h">${lbl}</div><div class="sx-box-b"><b>${t === 'pre' ? '✅' : '☑️'} ทำแล้ว</b><span>${r.score}/${r.total} ข้อ (${pc}%)</span></div></div>`; }
+                    return `<div class="sx-box ${t} done"><div class="sx-box-h">${lbl}</div><div class="sx-box-b"><b>${t === 'pre' ? '✅' : '☑️'} ทำแล้ว</b><span>${r.score}/${r.total} คะแนน (${pc}%)</span></div></div>`; }
                 if (open && stu) return `<div class="sx-box ${t} open"><div class="sx-box-h">${lbl}</div><button class="sx-start" onclick="startExam('${u.id}','${t}')">▶ เริ่มทำแบบทดสอบ</button></div>`;
                 return `<div class="sx-box ${t} lock"><div class="sx-box-h">${lbl}</div><div class="sx-box-b"><b>🔒 ${open ? 'เปิดให้สอบ' : 'ยังไม่ได้ทำ'}</b>${open ? '' : '<span>รอครูเปิดสอบ</span>'}</div></div>`;
             };
@@ -3548,7 +3981,7 @@
 
             document.getElementById('question-step-indicator').innerText = `ข้อที่ ${idx + 1} จาก ${total}`;
             document.getElementById('exam-progress-bar').style.width = `${((idx + 1) / total) * 100}%`;
-            document.getElementById('exam-q-tag').textContent = q.tag ? 'หมวด: ' + q.tag : '';
+            document.getElementById('exam-q-tag').textContent = [q.tag ? 'หมวด: ' + q.tag : '', +q.points > 0 ? `${+q.points} คะแนน` : ''].filter(Boolean).join(' · ');
 
             document.getElementById('btn-prev-question').disabled = idx === 0;
             document.getElementById('btn-next-question').classList.toggle('hidden', idx === total - 1);
@@ -3914,85 +4347,169 @@
             renderUnitsExamList();
         }
 
+        // ---------- วาดหน้าจัดการข้อสอบ ----------
         function renderQuestionFields() {
-            const container = document.getElementById('qmodal-questions-list');
-            if (!container) return;
-
-            if (tempQuestions.length === 0) {
-                container.innerHTML = `<div class="text-center py-8 text-slate-400 text-xs">ยังไม่มีข้อสอบในหน่วยนี้ กดปุ่ม "เพิ่มข้อสอบใหม่" ด้านล่าง</div>`;
-                return;
-            }
-
-            container.innerHTML = tempQuestions.map((q, idx) => `
-                <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-3 relative">
-                    <div class="flex items-center justify-between gap-2">
-                        <span class="font-bold text-xs text-indigo-600">ข้อที่ ${idx + 1}</span>
-                        <div class="flex items-center gap-1.5">
-                            <button type="button" onclick="moveQuestionField(${idx}, -1)" ${idx === 0 ? 'disabled' : ''} title="เลื่อนขึ้น" class="px-2.5 py-1.5 rounded-lg border border-slate-300 text-slate-600 hover:bg-indigo-50 disabled:opacity-30"><i class="fa-solid fa-arrow-up"></i></button>
-                            <button type="button" onclick="moveQuestionField(${idx}, 1)" ${idx === tempQuestions.length - 1 ? 'disabled' : ''} title="เลื่อนลง" class="px-2.5 py-1.5 rounded-lg border border-slate-300 text-slate-600 hover:bg-indigo-50 disabled:opacity-30"><i class="fa-solid fa-arrow-down"></i></button>
-                            <button type="button" onclick="removeQuestionField(${idx})" class="text-rose-500 hover:text-rose-700 text-xs font-bold px-2">
-                                <i class="fa-solid fa-trash mr-1"></i> ลบข้อนี้
-                            </button>
-                        </div>
-                    </div>
-                    <div class="grid grid-cols-1 sm:grid-cols-4 gap-2">
-                        <div class="sm:col-span-2 sm:col-span-4">
-                            <label class="block text-[11px] font-semibold text-slate-600 mb-1">โจทย์คำถาม</label>
-                            <div class="flex flex-wrap items-center gap-1.5 p-2 bg-white border border-slate-200 border-b-0 rounded-t-lg">
-                                <button type="button" onmousedown="event.preventDefault()" onclick="formatQuestionText(${idx}, 'bold')" title="ตัวหนา" class="w-8 h-8 rounded border hover:bg-indigo-50 font-bold">B</button>
-                                <button type="button" onmousedown="event.preventDefault()" onclick="formatQuestionText(${idx}, 'italic')" title="ตัวเอียง" class="w-8 h-8 rounded border hover:bg-indigo-50 italic">I</button>
-                                <button type="button" onmousedown="event.preventDefault()" onclick="formatQuestionText(${idx}, 'underline')" title="ขีดเส้นใต้" class="w-8 h-8 rounded border hover:bg-indigo-50 underline">U</button>
-                                <label class="flex items-center gap-1 text-[11px] text-slate-600 px-2">สีตัวอักษร <input type="color" value="#1e293b" onchange="formatQuestionText(${idx}, 'foreColor', this.value)" class="w-7 h-7 border-0 bg-transparent cursor-pointer"></label>
-                                <label class="flex items-center gap-1 text-[11px] text-slate-600 px-2">ไฮไลท์ <input type="color" value="#fff176" onchange="formatQuestionText(${idx}, 'hiliteColor', this.value)" class="w-7 h-7 border-0 bg-transparent cursor-pointer"></label>
-                                <button type="button" onmousedown="event.preventDefault()" onclick="formatQuestionText(${idx}, 'removeFormat')" class="px-2 h-8 rounded border hover:bg-slate-100 text-[11px]">ล้างรูปแบบ</button>
-                            </div>
-                            <div id="question-editor-${idx}" contenteditable="true" oninput="updateQuestionRichText(${idx})" class="question-rich-editor w-full min-h-[190px] max-h-[420px] overflow-y-auto px-3 py-3 border border-slate-300 rounded-b-lg bg-white text-sm leading-7 focus:outline-none focus:ring-2 focus:ring-indigo-500" data-placeholder="${q.type === 'coding' ? 'พิมพ์โจทย์การเขียนโปรแกรมได้หลายบรรทัด เช่น สถานการณ์ เงื่อนไข และตัวอย่างผลลัพธ์...' : 'พิมพ์โจทย์คำถามได้หลายบรรทัด...'}">${questionEditorHtml(q.text || '')}</div>
-                            <p class="text-[10px] text-slate-500 mt-1">รองรับหลายบรรทัด ตัวหนา ตัวเอียง ขีดเส้นใต้ สีตัวอักษร และไฮไลท์ข้อความ</p>
-                        </div>
-                        <div>
-                            <label class="block text-[11px] font-semibold text-indigo-700 mb-1"><i class="fa-solid fa-tag mr-1"></i>หัวข้อย่อย (วิเคราะห์จุดเด่น/ด้อย)</label>
-                            <input type="text" value="${esc(q.tag || '')}" onchange="tempQuestions[${idx}].tag = this.value.trim() || 'ทั่วไป'" placeholder="พิมพ์ระบุหัวข้อย่อย..." class="w-full px-2.5 py-1.5 border border-indigo-200 bg-indigo-50/40 rounded-lg text-xs focus:ring-2 focus:ring-indigo-500">
-                        </div>
-                        <div>
-                            <label class="block text-[11px] font-semibold text-slate-600 mb-1">ประเภทข้อสอบ</label>
-                            <select onchange="tempQuestions[${idx}].type = this.value; renderQuestionFields();" class="w-full px-2 py-1.5 border border-slate-300 rounded-lg text-xs">
-                                <option value="choice" ${q.type === 'choice' ? 'selected' : ''}>ปรนัย (4 ตัวเลือก)</option>
-                                <option value="subjective" ${q.type === 'subjective' ? 'selected' : ''}>อัตนัย (เติมคำ)</option>
-                                <option value="coding" ${q.type === 'coding' ? 'selected' : ''}>เขียนโค้ด Python</option>
-                            </select>
-                        </div>
-                    </div>
-                    ${q.type === 'choice' ? `
-                        <div class="space-y-1.5">
-                            <label class="block text-[11px] font-semibold text-slate-600">ตัวเลือกตอบ (เลือกข้อที่ถูกต้อง)</label>
-                            ${(q.options || ['', '', '', '']).map((opt, oIdx) => `
-                                <div class="flex items-center space-x-2">
-                                    <input type="radio" name="correct_opt_${idx}" ${q.correctIndex === oIdx ? 'checked' : ''} onchange="tempQuestions[${idx}].correctIndex = ${oIdx}" class="text-indigo-600">
-                                    <input type="text" value="${esc(opt)}" onchange="updateTempOption(${idx}, ${oIdx}, this.value)" placeholder="ตัวเลือกที่ ${oIdx + 1}" class="w-full px-2.5 py-1 border border-slate-300 rounded-lg text-xs">
-                                </div>
-                            `).join('')}
-                        </div>
-                    ` : `
-                        <div>
-                            <label class="block text-[11px] font-semibold text-slate-600 mb-1">เฉลยคำตอบที่ถูกต้อง</label>
-                            ${q.type === 'coding'
-                                ? `<textarea rows="4" onchange="tempQuestions[${idx}].correctAnswer = this.value" placeholder="โค้ดเฉลยตัวอย่าง (รันได้จริง ใช้แสดงเฉลยและทดสอบ Test Case)" class="w-full px-2.5 py-1.5 border border-slate-300 rounded-lg text-xs font-mono">${esc(q.correctAnswer || '')}</textarea>`
-                                : `<input type="text" value="${esc(q.correctAnswer || '')}" onchange="tempQuestions[${idx}].correctAnswer = this.value" placeholder="พิมพ์คำตอบเฉลย..." class="w-full px-2.5 py-1.5 border border-slate-300 rounded-lg text-xs">`}
-                        </div>
-                    `}
-                    ${q.type === 'coding' ? `<div class="bg-indigo-50/60 p-3 rounded-lg border border-indigo-100">
-                        <label class="block text-[11px] font-semibold text-indigo-700 mb-1"><i class="fa-solid fa-flask mr-1"></i>ชุดทดสอบ (Test Case) สำหรับ Grader อัตโนมัติ</label>
-                        <textarea rows="9" onchange="tempQuestions[${idx}].testText = this.value" placeholder="5&#10;3&#10;&gt;&gt;&gt;&#10;8&#10;===&#10;@hidden&#10;10&#10;20&#10;&gt;&gt;&gt;&#10;30" class="w-full px-2.5 py-1.5 border border-slate-300 rounded-lg text-xs font-mono">${esc(q.testText || '')}</textarea>
-                        <div class="text-[10px] text-slate-500 mt-1 leading-relaxed">แต่ละเคสคั่นด้วยบรรทัด <b>===</b> · ภายในเคส: บรรทัดบน = Input (ถ้ามี), บรรทัด <b>&gt;&gt;&gt;</b>, บรรทัดล่าง = Output ที่ถูกต้อง · ขึ้นต้นเคสด้วย <b>@hidden</b> เพื่อซ่อนจากนักเรียน · เทียบ Output โดยไม่สนช่องว่างท้ายบรรทัด · ข้อความใน input("...") นับเป็น Output ด้วย · คะแนน = สัดส่วนเคสที่ผ่าน · ถ้าไม่ใส่ Test Case ระบบจะเทียบข้อความโค้ดกับเฉลยแบบเดิม</div>
-                        <button type="button" onclick="teacherCheckTests(${idx})" class="mt-2 px-3 py-1 bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-bold rounded-lg"><i class="fa-solid fa-play mr-1"></i>ทดสอบโค้ดเฉลยกับ Test Case</button>
-                    </div>` : ''}
-                    <div>
-                        <label class="block text-[11px] font-semibold text-slate-600 mb-1">คำอธิบายเฉลยคำตอบ (Explanation)</label>
-                        <input type="text" value="${esc(q.explanation || '')}" onchange="tempQuestions[${idx}].explanation = this.value" placeholder="ระบุเหตุผลหรือคำอธิบายเพิ่มเติม..." class="w-full px-2.5 py-1.5 border border-slate-300 rounded-lg text-xs bg-amber-50/50">
-                    </div>
-                </div>
-            `).join('');
+            const main = document.getElementById('qmodal-questions-list'); if (!main || !activeUnitForModal) return;
+            QE.cur = Math.max(0, Math.min(QE.cur, tempQuestions.length - 1));
+            document.getElementById('qmodal-unit-title').innerText = activeUnitForModal.title;
+            document.getElementById('qe-count').textContent = tempQuestions.length;
+            document.querySelectorAll('#modal-manage-questions .qe-tabs [data-tab]').forEach(b => { b.classList.toggle('on', b.dataset.tab === QE.tab); b.setAttribute('aria-selected', b.dataset.tab === QE.tab); });
+            document.getElementById('modal-manage-questions').dataset.tab = QE.tab;
+            const none = !tempQuestions.length;
+            document.getElementById('qe-dup').disabled = none; document.getElementById('qe-del').disabled = none;
+            main.innerHTML = QE.tab === 'list' ? qeListTabHTML() : QE.tab === 'preview' ? qePreviewHTML() : qeEditHTML();
+            document.getElementById('qe-settings').innerHTML = QE.tab === 'edit' ? qeSettingsHTML() : '';
+            qeRefreshSide();
         }
+        function qeRefreshSide() {
+            if (!activeUnitForModal) return;
+            const v = qeValidate();
+            document.getElementById('qe-list').innerHTML = tempQuestions.length ? tempQuestions.map((q, i) => `
+                <div class="qe-item ${i === QE.cur ? 'on' : ''} ${v.bad.has(i) ? 'bad' : ''}" data-i="${i}" draggable="true" onclick="qeGo(${i})"
+                    ondragstart="qeDragStart(event,${i})" ondragover="qeDragOver(event)" ondragleave="this.classList.remove('drop-a','drop-b')" ondrop="qeDrop(event,${i})" ondragend="qeDragEnd()">
+                    <span class="qe-grip" aria-hidden="true"><i class="fa-solid fa-grip-vertical"></i></span>
+                    <span class="qe-radio" aria-hidden="true"></span>
+                    <span class="qe-item-t"><b>ข้อที่ ${i + 1} <i class="fa-solid ${QE_TYPES[q.type || 'choice'] ? QE_TYPES[q.type || 'choice'][1] : 'fa-circle'} qe-ti" title="${esc((QE_TYPES[q.type || 'choice'] || [''])[0])}"></i></b><small><i class="qe-dd ${qeDiffOf(q)}" title="${QE_DIFF[qeDiffOf(q)][0]} · ${qeNum(qePtsOf(q))} คะแนน"></i>${esc(qePlain(q.text).slice(0, 42)) || 'ยังไม่มีโจทย์'}</small></span>
+                    ${v.bad.has(i) ? '<span class="qe-dot" title="ยังตั้งค่าไม่ครบ">!</span>' : ''}
+                    <button type="button" class="qe-more" onclick="event.stopPropagation();qeMenu(event,${i})" aria-label="ตัวเลือกของข้อที่ ${i + 1}"><i class="fa-solid fa-ellipsis-vertical"></i></button>
+                </div>`).join('') : '<div class="qe-empty">ยังไม่มีข้อสอบ<br>กด <b>+</b> เพื่อเพิ่มข้อแรก</div>';
+            const n = tempQuestions.length, c = t => tempQuestions.filter(q => (q.type || 'choice') === t).length;
+            document.getElementById('qe-summary').innerHTML = `<div class="qe-card-h"><b><i class="fa-solid fa-chart-simple"></i> สรุปหน่วยนี้</b></div>
+                <dl class="qe-dl"><div><dt>จำนวนข้อสอบ</dt><dd>${n} ข้อ</dd></div><div><dt>ปรนัย (ตัวเลือก)</dt><dd>${c('choice')} ข้อ</dd></div>
+                <div><dt>อัตนัย (เติมคำ)</dt><dd>${c('subjective')} ข้อ</dd></div><div><dt>เขียนโค้ด Python</dt><dd>${c('coding')} ข้อ</dd></div>
+                <div class="qe-dl-sep"><dt>คะแนนรวม</dt><dd>${qeNum(tempQuestions.reduce((s, q) => s + qePtsOf(q), 0))} คะแนน</dd></div>
+                <div class="qe-dl-diff">${Object.entries(QE_DIFF).map(([k, v]) => `<span class="${k}">${v[0]} ${tempQuestions.filter(q => qeDiffOf(q) === k).length}</span>`).join('')}</div>
+                <div class="${v.bad.size ? 'bad' : 'good'}"><dt>${v.bad.size ? '⚠️ ยังตั้งค่าไม่ครบ' : '✅ ตั้งค่าครบ'}</dt><dd>${v.bad.size ? v.bad.size + ' ข้อ' : 'ทุกข้อ'}</dd></div></dl>`;
+            const chk = document.getElementById('qe-check');
+            if (chk && tempQuestions[QE.cur]) chk.innerHTML = qeCheckHTML(tempQuestions[QE.cur]);
+            const cnt = document.getElementById('qe-count'); if (cnt) cnt.textContent = n;
+            qeStatus();
+        }
+        function qeCheckHTML(q) {
+            const r = qeIssues(q);
+            if (!r.E.length && !r.W.length) return '<div class="qe-ok"><i class="fa-solid fa-circle-check"></i> ข้อนี้ตั้งค่าครบแล้ว</div>';
+            return r.E.map(m => `<div class="qe-err"><i class="fa-solid fa-circle-xmark"></i> ${esc(m)}</div>`).join('') + r.W.map(m => `<div class="qe-warn"><i class="fa-solid fa-circle-exclamation"></i> ${esc(m)}</div>`).join('');
+        }
+        function qeEditHTML() {
+            const n = tempQuestions.length;
+            if (!n) return `<div class="qe-card qe-blank"><div class="text-5xl">📝</div><b>ยังไม่มีข้อสอบในหน่วยนี้</b><p>เลือกประเภทข้อสอบเพื่อสร้างข้อแรก</p>
+                <div class="flex flex-wrap gap-2 justify-center">${Object.entries(QE_TYPES).map(([k, v]) => `<button type="button" class="qe-btn ghost" onclick="addQuestionField('${k}')"><i class="fa-solid ${v[1]}"></i> ${v[0]}</button>`).join('')}</div></div>`;
+            const i = QE.cur, q = tempQuestions[i], t = q.type || 'choice';
+            const tb = (cmd, html, title, val) => `<button type="button" onmousedown="event.preventDefault()" onclick="formatQuestionText(${i}, '${cmd}'${val ? `, '${val}'` : ''})" title="${title}">${html}</button>`;
+            let ans = '';
+            if (t === 'choice') {
+                const o = Array.isArray(q.options) ? q.options : (q.options = ['', '', '', '']);
+                ans = `<div class="qe-lbl">ตัวเลือกคำตอบ <em>*</em> <small>คลิกวงกลมเพื่อเลือกคำตอบที่ถูกต้อง</small></div>
+                    <div class="qe-opts">${o.map((opt, k) => `<div class="qe-opt ${q.correctIndex === k ? 'right' : ''}">
+                        <label class="qe-pick" title="ตั้งเป็นคำตอบที่ถูกต้อง"><input type="radio" name="qe_correct" ${q.correctIndex === k ? 'checked' : ''} onchange="qeSetCorrect(${k})" aria-label="ตัวเลือก ${QE_TH[k] || k + 1} เป็นคำตอบที่ถูกต้อง"><span></span></label>
+                        <span class="qe-opt-l">${QE_TH[k] || k + 1}.</span>
+                        <input type="text" value="${esc(opt)}" oninput="updateTempOption(${i}, ${k}, this.value)" placeholder="ตัวเลือกที่ ${k + 1}" class="qe-opt-in">
+                        ${q.correctIndex === k ? '<span class="qe-okbadge"><i class="fa-solid fa-check"></i> คำตอบที่ถูกต้อง</span>' : ''}
+                        <button type="button" class="qe-trash" onclick="qeRemoveOption(${k})" ${o.length <= 2 ? 'disabled' : ''} title="ลบตัวเลือกนี้" aria-label="ลบตัวเลือก ${k + 1}"><i class="fa-regular fa-trash-can"></i></button>
+                    </div>`).join('')}</div>
+                    <div class="flex flex-wrap gap-2 mt-3"><button type="button" class="qe-btn ghost sm" onclick="qeAddOption()" ${o.length >= 6 ? 'disabled' : ''}><i class="fa-solid fa-plus"></i> เพิ่มตัวเลือก</button>
+                    <button type="button" class="qe-btn ghost sm" onclick="qeShuffleOptions()"><i class="fa-solid fa-shuffle"></i> สลับลำดับตัวเลือก</button></div>`;
+            } else if (t === 'subjective') {
+                ans = `<div class="qe-lbl">เฉลยคำตอบที่ถูกต้อง <em>*</em></div>
+                    <input type="text" class="qe-in" value="${esc(q.correctAnswer || '')}" oninput="tempQuestions[${i}].correctAnswer = this.value; qeChanged()" placeholder="พิมพ์คำตอบเฉลย...">`;
+            } else {
+                ans = `<div class="qe-lbl">โค้ดเริ่มต้นสำหรับนักเรียน <small>(ไม่บังคับ · แสดงเป็นตัวอย่างจาง ๆ ในช่องเขียนโค้ด)</small></div>
+                    <textarea rows="3" class="qe-in qe-code" spellcheck="false" oninput="tempQuestions[${i}].starterCode = this.value; qeChanged()" placeholder="# เขียนโค้ดไพทอนตรงนี้...">${esc(q.starterCode || '')}</textarea>
+                    <div class="qe-lbl">โค้ดเฉลย <em>*</em> <small>รันได้จริง ใช้แสดงเฉลยและทดสอบ Test Case</small></div>
+                    <textarea rows="6" class="qe-in qe-code" spellcheck="false" oninput="tempQuestions[${i}].correctAnswer = this.value; qeChanged()" placeholder="โค้ดเฉลยตัวอย่าง">${esc(q.correctAnswer || '')}</textarea>
+                    <div class="qe-lbl"><i class="fa-solid fa-flask"></i> ชุดทดสอบ (Test Case) <small>สำหรับตรวจอัตโนมัติ</small></div>
+                    <textarea rows="8" class="qe-in qe-code" spellcheck="false" oninput="tempQuestions[${i}].testText = this.value; qeChanged()" placeholder="5&#10;3&#10;&gt;&gt;&gt;&#10;8&#10;===&#10;@hidden&#10;10&#10;20&#10;&gt;&gt;&gt;&#10;30">${esc(q.testText || '')}</textarea>
+                    <div class="qe-help">แต่ละเคสคั่นด้วยบรรทัด <b>===</b> · บรรทัดบน = Input (ถ้ามี) · บรรทัด <b>&gt;&gt;&gt;</b> · บรรทัดล่าง = Output ที่ถูกต้อง · ขึ้นต้นเคสด้วย <b>@hidden</b> เพื่อซ่อนจากนักเรียน · เทียบ Output โดยไม่สนช่องว่างท้ายบรรทัด · ข้อความใน input("...") นับเป็น Output ด้วย · คะแนน = สัดส่วนเคสที่ผ่าน · ถ้าไม่ใส่ Test Case ระบบจะเทียบข้อความโค้ดกับเฉลยแทน</div>
+                    <button type="button" class="qe-btn primary sm mt-2" onclick="teacherCheckTests(${i})"><i class="fa-solid fa-play"></i> ทดสอบโค้ดเฉลยกับ Test Case</button>`;
+            }
+            return `<div class="qe-card qe-edit">
+                <div class="qe-edit-h"><h4>ข้อที่ ${i + 1} <span>/ ${n}</span></h4>
+                    <span class="qe-type"><i class="fa-solid ${QE_TYPES[t] ? QE_TYPES[t][1] : 'fa-circle'}"></i> ${esc((QE_TYPES[t] || [t])[0])}</span>
+                    <span class="flex-1"></span>
+                    <button type="button" class="qe-nav" onclick="qeGo(${i - 1})" ${i === 0 ? 'disabled' : ''} title="ข้อก่อนหน้า" aria-label="ข้อก่อนหน้า"><i class="fa-solid fa-chevron-left"></i></button>
+                    <button type="button" class="qe-nav" onclick="qeGo(${i + 1})" ${i === n - 1 ? 'disabled' : ''} title="ข้อถัดไป" aria-label="ข้อถัดไป"><i class="fa-solid fa-chevron-right"></i></button></div>
+                <div class="qe-lbl">โจทย์คำถาม <em>*</em></div>
+                <div class="qe-rich-wrap">
+                    <div class="qe-tool">${tb('bold', '<b>B</b>', 'ตัวหนา')}${tb('italic', '<i>I</i>', 'ตัวเอียง')}${tb('underline', '<u>U</u>', 'ขีดเส้นใต้')}${tb('code', '<i class="fa-solid fa-code"></i>', 'โค้ด')}<span class="qe-sep"></span>${tb('insertUnorderedList', '<i class="fa-solid fa-list-ul"></i>', 'รายการแบบจุด')}${tb('insertOrderedList', '<i class="fa-solid fa-list-ol"></i>', 'รายการแบบตัวเลข')}<span class="qe-sep"></span>
+                        <label title="สีตัวอักษร"><i class="fa-solid fa-font"></i><input type="color" value="#1e293b" onchange="formatQuestionText(${i}, 'foreColor', this.value)"></label>
+                        <label title="ไฮไลท์"><i class="fa-solid fa-highlighter"></i><input type="color" value="#fff176" onchange="formatQuestionText(${i}, 'hiliteColor', this.value)"></label>
+                        ${tb('removeFormat', '<i class="fa-solid fa-eraser"></i>', 'ล้างรูปแบบ')}</div>
+                    <div id="question-editor-${i}" contenteditable="true" oninput="updateQuestionRichText(${i}); qeChanged()" class="question-rich-editor qe-rich" data-placeholder="${t === 'coding' ? 'พิมพ์โจทย์การเขียนโปรแกรม เช่น สถานการณ์ เงื่อนไข และตัวอย่างผลลัพธ์...' : 'พิมพ์โจทย์คำถาม...'}">${questionEditorHtml(q.text || '')}</div>
+                </div>
+                ${ans}
+            </div>`;
+        }
+        function qeSettingsHTML() {
+            if (!tempQuestions.length) return '<div class="qe-card qe-muted"><i class="fa-solid fa-gear"></i> เพิ่มข้อสอบเพื่อเริ่มตั้งค่า</div>';
+            const i = QE.cur, q = tempQuestions[i];
+            const tags = [...new Set(unitsData.flatMap(u => (u.questions || []).map(x => x.tag)).concat(tempQuestions.map(x => x.tag)).filter(x => x && x !== 'ทั่วไป'))].sort();
+            return `<div class="qe-card"><div class="qe-card-h"><b><i class="fa-solid fa-gear"></i> ตั้งค่าข้อสอบ</b></div>
+                <label class="qe-lbl" for="qe-type"><i class="fa-solid fa-layer-group"></i> ประเภทข้อสอบ</label>
+                <select id="qe-type" class="qe-in" onchange="qeSetType(this.value)">${Object.entries(QE_TYPES).map(([k, v]) => `<option value="${k}" ${(q.type || 'choice') === k ? 'selected' : ''}>${v[0]}</option>`).join('')}</select>
+                <label class="qe-lbl" for="qe-tag"><i class="fa-solid fa-tag"></i> หัวข้อย่อย <small>(วิเคราะห์จุดเด่น/ด้อย)</small></label>
+                <input id="qe-tag" class="qe-in" list="qe-tags" value="${esc(q.tag && q.tag !== 'ทั่วไป' ? q.tag : '')}" oninput="tempQuestions[${i}].tag = this.value.trim() || 'ทั่วไป'; qeChanged()" placeholder="เช่น Data Types">
+                <datalist id="qe-tags">${tags.map(t => `<option value="${esc(t)}">`).join('')}</datalist>
+                <div class="qe-lbl"><i class="fa-solid fa-signal"></i> ระดับความยาก</div>
+                <div class="qe-diff" role="radiogroup" aria-label="ระดับความยาก">${Object.entries(QE_DIFF).map(([k, v]) => `<button type="button" role="radio" aria-checked="${qeDiffOf(q) === k}" class="${k} ${qeDiffOf(q) === k ? 'on' : ''}" onclick="qeSetDiff('${k}')">${v[0]}</button>`).join('')}</div>
+                <label class="qe-lbl" for="qe-pts"><i class="fa-solid fa-award"></i> คะแนน</label>
+                <div class="qe-pts"><button type="button" onclick="qeStepPoints(-0.5)" aria-label="ลดคะแนน"><i class="fa-solid fa-minus"></i></button>
+                    <input id="qe-pts" type="number" inputmode="decimal" min="0.5" max="100" step="0.5" value="${q.points === '' ? '' : qeNum(qePtsOf(q))}" oninput="qeSetPoints(this.value, this)">
+                    <button type="button" onclick="qeStepPoints(0.5)" aria-label="เพิ่มคะแนน"><i class="fa-solid fa-plus"></i></button><span>คะแนน</span></div>
+                <label class="qe-lbl" for="qe-exp"><i class="fa-regular fa-comment-dots"></i> คำอธิบายเฉลย <small>(ไม่บังคับ)</small></label>
+                <textarea id="qe-exp" rows="4" class="qe-in" oninput="tempQuestions[${i}].explanation = this.value; qeChanged()" placeholder="อธิบายเหตุผลของคำตอบ...">${esc(q.explanation || '')}</textarea>
+                <div class="qe-lbl"><i class="fa-solid fa-clipboard-check"></i> ตรวจความพร้อมของข้อนี้</div>
+                <div id="qe-check" class="qe-check">${qeCheckHTML(q)}</div>
+                <button type="button" class="qe-btn ghost sm w-full mt-3" onclick="qeTab('preview')"><i class="fa-solid fa-eye"></i> ดูมุมมองนักเรียน</button>
+            </div>`;
+        }
+        function qeListTabHTML() {
+            if (!tempQuestions.length) return qeEditHTML();
+            const v = qeValidate();
+            return `<div class="qe-card"><div class="qe-card-h"><b><i class="fa-solid fa-list-ul"></i> รายการข้อสอบทั้งหมด</b><small>ลากแถวเพื่อจัดลำดับ · คลิกเพื่อแก้ไข</small></div>
+                <div class="qe-rows">${tempQuestions.map((q, i) => { const r = qeIssues(q); return `<div class="qe-row ${i === QE.cur ? 'on' : ''}" draggable="true" onclick="qeGo(${i})"
+                    ondragstart="qeDragStart(event,${i})" ondragover="qeDragOver(event)" ondragleave="this.classList.remove('drop-a','drop-b')" ondrop="qeDrop(event,${i})" ondragend="qeDragEnd()">
+                    <span class="qe-grip"><i class="fa-solid fa-grip-vertical"></i></span><b class="qe-no">${i + 1}</b>
+                    <span class="qe-row-t">${esc(qePlain(q.text).slice(0, 110)) || '<em>ยังไม่มีโจทย์</em>'}</span>
+                    <span class="qe-chip"><i class="fa-solid ${(QE_TYPES[q.type || 'choice'] || ['', 'fa-circle'])[1]}"></i> ${esc((QE_TYPES[q.type || 'choice'] || [q.type])[0])}</span>
+                    <span class="qe-chip tag">${esc(q.tag && q.tag !== 'ทั่วไป' ? q.tag : '—')}</span>
+                    <span class="qe-chip d-${qeDiffOf(q)}">${QE_DIFF[qeDiffOf(q)][0]}</span>
+                    <span class="qe-chip pts">${qeNum(qePtsOf(q))} คะแนน</span>
+                    ${v.bad.has(i) ? `<span class="qe-chip bad" title="${esc(r.E.join(' · '))}">⚠️ ยังไม่ครบ</span>` : '<span class="qe-chip good">✅ พร้อม</span>'}
+                    <button type="button" class="qe-more" onclick="event.stopPropagation();qeMenu(event,${i})" aria-label="ตัวเลือกของข้อที่ ${i + 1}"><i class="fa-solid fa-ellipsis-vertical"></i></button></div>`; }).join('')}</div>
+                <button type="button" class="qe-btn ghost sm mt-3" onclick="addQuestionField()"><i class="fa-solid fa-plus"></i> เพิ่มข้อสอบ</button></div>`;
+        }
+        function qePreviewHTML() {
+            const n = tempQuestions.length; if (!n) return qeEditHTML();
+            const i = QE.cur, q = tempQuestions[i], t = q.type || 'choice';
+            let body = '';
+            if (t === 'choice') body = `<div class="ex-opts" role="radiogroup">${(q.options || []).map((o, k) => `<label class="ex-opt"><input type="radio" name="qe_pv" ${QE.pv[i] === k ? 'checked' : ''} onchange="QE.pv[${i}] = ${k}"><span class="ex-dot" aria-hidden="true"></span><b class="ex-letter">${QE_TH[k] || k + 1}.</b><span class="ex-opt-t">${esc(o) || '<span class="text-slate-400">(ว่าง)</span>'}</span></label>`).join('')}</div>`;
+            else if (t === 'subjective') body = `<label class="block text-xs font-semibold text-slate-600 mb-2">กรอกคำตอบข้อความสั้น:</label><input type="text" class="qe-in" placeholder="พิมพ์คำตอบของคุณ...">`;
+            else body = `<label class="block text-xs font-semibold text-slate-600 mb-2">ช่องสำหรับเขียนโค้ดภาษา Python:</label><textarea rows="8" spellcheck="false" placeholder="${esc(q.starterCode || '# เขียนโค้ดไพทอนตรงนี้...')}" class="w-full p-3 font-mono text-xs bg-slate-900 text-amber-300 rounded-xl border border-slate-700"></textarea>`;
+            const key = t === 'choice' ? (q.options && q.options[q.correctIndex] != null ? `${QE_TH[q.correctIndex] || q.correctIndex + 1}. ${esc(q.options[q.correctIndex])}` : '(ยังไม่ได้เลือก)') : `<pre class="whitespace-pre-wrap font-mono text-xs">${esc(q.correctAnswer || '(ยังไม่มีเฉลย)')}</pre>`;
+            return `<div class="qe-card qe-pv">
+                <div class="qe-pv-note"><i class="fa-solid fa-eye"></i> มุมมองนักเรียน · ทดลองเลือกคำตอบได้ ไม่มีการบันทึก</div>
+                <div class="ex-main-h"><span class="ex-step"><span aria-hidden="true">🗒️</span>ข้อที่ ${i + 1} จาก ${n}</span>${q.tag && q.tag !== 'ทั่วไป' ? `<span class="ex-tag">หมวด: ${esc(q.tag)}</span>` : ''}<span class="ex-tag">${qeNum(qePtsOf(q))} คะแนน · ${QE_DIFF[qeDiffOf(q)][0]}</span>
+                    <div class="ex-bar"><div style="width:${(i + 1) / n * 100}%"></div></div></div>
+                <div class="ex-q"><h3 class="ex-q-text">${sanitizeQuestionHtml(q.text || '') || '<span class="text-slate-400">(ยังไม่มีโจทย์)</span>'}</h3>${body}</div>
+                <div class="ex-foot">
+                    <button type="button" class="ex-btn ghost" onclick="qeGo(${i - 1})" ${i === 0 ? 'disabled' : ''}><i class="fa-solid fa-chevron-left"></i> ข้อก่อนหน้า</button>
+                    <label class="qe-pv-key"><input type="checkbox" ${QE.pvKey ? 'checked' : ''} onchange="QE.pvKey = this.checked; renderQuestionFields()"> แสดงเฉลย</label>
+                    <button type="button" class="ex-btn primary" onclick="qeGo(${i + 1})" ${i === n - 1 ? 'disabled' : ''}>ข้อต่อไป <i class="fa-solid fa-chevron-right"></i></button></div>
+                ${QE.pvKey ? `<div class="qe-pv-ans"><b>เฉลย:</b> ${key}${q.explanation ? `<div class="mt-1"><b>คำอธิบาย:</b> ${esc(q.explanation)}</div>` : ''}</div>` : ''}
+                <div class="text-center mt-3"><button type="button" class="qe-btn ghost sm" onclick="qeTab('edit')"><i class="fa-solid fa-pen"></i> แก้ไขข้อนี้</button></div>
+            </div>`;
+        }
+        // คีย์ลัด: Ctrl+S บันทึก · Esc ปิด · Alt+←/→ เปลี่ยนข้อ
+        document.addEventListener('keydown', e => {
+            const m = document.getElementById('modal-manage-questions');
+            if (!m || m.classList.contains('hidden')) return;
+            if (document.getElementById('pyx-dlg')) { if (e.key === 'Escape') closeDlg(); return; }
+            if (!document.getElementById('modal-add-unit').classList.contains('hidden')) return;
+            if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') { e.preventDefault(); saveManageQuestions(); }
+            else if (e.key === 'Escape') { e.preventDefault(); closeManageQuestionsModal(); }
+            else if (e.altKey && e.key === 'ArrowLeft') { e.preventDefault(); qeGo(QE.cur - 1); }
+            else if (e.altKey && e.key === 'ArrowRight') { e.preventDefault(); qeGo(QE.cur + 1); }
+        });
 
         // Export Excel Functionality
         function exportToExcel() {
