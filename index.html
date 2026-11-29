@@ -413,6 +413,7 @@
         body.auth-locked .auth-screen{display:block}
         .auth-bg{position:fixed;inset:0;pointer-events:none;overflow:hidden}
         .auth-bg-blur{display:none}
+        .auth-bg-fill{display:none}
         /* จอคอม: ภาพรุ่นกว้าง 21:9 (auth-bg-wide.jpg) เต็มจอ ยึดมุมซ้ายบน · มือถือ/แนวตั้ง: ภาพ 16:9 (auth-bg.jpg) */
         .auth-bg-main{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:0% 15%}
         .auth-logo-fallback{display:none;position:absolute;left:5vw;top:6vh;font-family:'Mitr';font-size:clamp(28px,5vw,56px);line-height:1.05;color:#fde047;text-shadow:0 4px 0 #7c2d12,0 8px 18px rgba(0,0,0,.35)}
@@ -456,14 +457,35 @@
         #avatar-preset-container button{width:100%!important;height:auto!important;aspect-ratio:1}
         /* จอแคบ/แนวตั้ง: ภาพเต็มความกว้างอยู่ด้านบน ฟอร์มต่อด้านล่าง */
         @media (max-width:767px), (max-aspect-ratio:1/1){
-            .auth-bg{position:absolute;inset:0 0 auto 0;height:auto;aspect-ratio:1672/941}
-            .auth-bg-blur{display:none}
-            .auth-bg-main{object-fit:cover;object-position:center top}
-            .auth-wrap{align-items:flex-start;justify-content:center;padding:calc(56.25vw - 6px) 12px 24px}
+            /* แนวตั้ง: ภาพแนวตั้ง (auth-bg-portrait.webp) เต็มจอแบบ fixed — โลโก้+ตัวละครอยู่ครึ่งบน การ์ดฟอร์มลอยบนทะเลครึ่งล่าง */
+            .auth-screen{background:#38bdf8}
+            .auth-bg{position:fixed;inset:0;height:auto}
+            .auth-bg-main{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:28% top}
+            .auth-wrap{min-height:100%;align-items:flex-start;justify-content:center;margin-top:0;
+                padding:max(250px,44svh) 14px calc(24px + env(safe-area-inset-bottom))}
+            .auth-card{background:rgba(255,255,255,.9);border-radius:30px;padding:40px 18px 20px;
+                box-shadow:0 0 0 3px rgba(147,197,253,.55),0 18px 50px rgba(8,47,73,.35)}
+            .auth-tagline{font-size:clamp(11.5px,3.3vw,14px);white-space:nowrap;letter-spacing:-.1px}
+            .auth-divider{margin:4px 0 10px}
+            .auth-seg button{padding:6px}
+            .auth-field input{height:44px}
+            .auth-primary{height:50px}
+            .auth-secondary{height:46px}
+            #auth-form-login.space-y-3>:not([hidden])~:not([hidden]){margin-top:.6rem}
         }
         @media (max-width:767px){
-            .auth-card{padding:42px 16px 18px;border-radius:24px}
             .reg-hero{padding-right:12px}.reg-hero-guide{display:none}
+        }
+        /* โทรศัพท์จอเตี้ย (เช่น iPhone SE): ดันการ์ดขึ้นเล็กน้อยให้ปุ่มเข้าสู่ระบบอยู่ในจอ */
+        @media (max-aspect-ratio:1/1) and (max-height:700px){
+            .auth-wrap{padding-top:max(230px,40svh)}
+            .auth-card{padding-top:36px}
+            .auth-divider{margin:2px 0 8px}
+        }
+        /* แท็บเล็ตแนวตั้ง (iPad): การ์ดใหญ่ขึ้นเล็กน้อย */
+        @media (min-width:768px) and (max-aspect-ratio:1/1){
+            .auth-card{width:min(520px,100%)}
+            .auth-bg-main{object-position:center top}
         }
         .av-bust{display:block;width:100%;height:100%;object-fit:cover;transform:scale(1.8);transform-origin:50% 11%}
         .av-full{display:block;width:100%;height:100%;object-fit:contain;padding:2px 2px 10px}
@@ -715,8 +737,9 @@
     <div class="adv-waves" aria-hidden="true"></div>
     <!-- ===================== หน้าเข้าสู่ระบบ / สมัครสมาชิก (ต้องเข้าสู่ระบบก่อนใช้งาน) ===================== -->
     <div id="auth-screen" class="auth-screen" aria-label="เข้าสู่ระบบ PKW Python Adventure">
+        <div class="auth-bg-fill" aria-hidden="true"></div>
         <div class="auth-bg"><picture>
-            <source media="(max-width:767px), (max-aspect-ratio:1/1)" srcset="auth-bg.jpg">
+            <source media="(max-width:767px), (max-aspect-ratio:1/1)" srcset="auth-bg-portrait.webp">
             <img src="auth-bg-wide.jpg" alt="PKW Python Adventure" class="auth-bg-main" onerror="if(!this.dataset.f){this.dataset.f='1';this.src='auth-bg.jpg'}else{this.remove();document.getElementById('auth-screen').classList.add('no-bg')}">
         </picture></div>
         <div class="auth-logo-fallback"><span>🐍</span> PKW<br>Python Adventure</div>
