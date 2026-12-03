@@ -139,6 +139,9 @@
         .mi-banner:hover{transform:translate(-50%,-50%) scale(1.06)}
         .mi-banner b{display:block;font-size:clamp(9px,1.3cqw,13px);font-weight:500;color:#0f172a}
         .mi-banner small{display:block;font-size:clamp(8px,1.1cqw,11px);color:#64748b}
+        /* กันเอฟเฟกต์กดปุ่มทั่วไป (translateY 2px) ไปทับ translate(-50%,-50%) จนปุ่มกระโดดหนีตอนกด แล้วคลิกไม่ติด */
+        body.adv-game main button.mi-spot:not(:disabled):active{transform:translate(-50%,-50%)}
+        body.adv-game main button.mi-banner:not(:disabled):active{transform:translate(-50%,calc(-50% + 2px)) scale(1.03)}
         .mi-fallback{position:absolute;transform:translate(-50%,-50%);display:none;place-items:center;pointer-events:none;border-radius:50%;
           background:radial-gradient(closest-side,#4ade80 0 58%,#fde68a 60% 82%,rgba(255,255,255,.55) 84% 90%,transparent 92%)}
         .mi-fallback span{font-size:clamp(26px,4vw,54px)}
@@ -803,6 +806,12 @@
         .reg-hero{position:relative;display:flex;align-items:center;gap:12px;background:linear-gradient(120deg,#0284c7,#2563eb 55%,#7c3aed);color:#fff;border-radius:16px;padding:12px 90px 12px 12px;overflow:hidden;box-shadow:inset 0 0 0 2px rgba(255,255,255,.3)}
         .reg-hero-guide{position:absolute;right:-6px;bottom:-14px;height:112px;filter:drop-shadow(0 4px 6px rgba(0,0,0,.3))}
         .auth-screen .hidden{display:none!important}
+        /* เครดิตผู้พัฒนา: ชิดล่างของหน้าเข้าสู่ระบบ (เว้นที่ด้านล่างของ auth-wrap ไว้ให้) */
+        .auth-wrap{padding-bottom:calc(64px + env(safe-area-inset-bottom))!important}
+        .auth-credit{position:absolute;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);width:max-content;max-width:calc(100% - 28px);
+            text-align:center;font-family:'Mitr',sans-serif;font-size:13px;line-height:1.45;color:#fff;background:rgba(15,23,42,.55);
+            -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:6px 16px;text-shadow:0 1px 2px rgba(0,0,0,.35)}
+        @media (max-width:767px){ .auth-credit{font-size:11.5px;border-radius:14px;padding:6px 12px} .auth-wrap{padding-bottom:calc(78px + env(safe-area-inset-bottom))!important} }
         #avatar-preset-container{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:6px}
         
         #avatar-preset-container button{width:100%!important;height:auto!important;aspect-ratio:1}
@@ -1082,6 +1091,63 @@
         .adv-btn:disabled{opacity:.5;cursor:not-allowed}
         .adv-confetti{position:fixed;top:-40px;font-size:26px;z-index:100;pointer-events:none;animation:advFall 2.2s ease-in forwards}
         @keyframes advFall{to{transform:translateY(110vh) rotate(720deg);opacity:.2}}
+        /* ===== ฉากฉลองชนะบอส (เล่นก่อนหน้าสรุปผล) ===== */
+        .bv{position:fixed;inset:0;z-index:95;display:grid;place-items:center;overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent;
+            background:radial-gradient(circle at 50% 45%,#4c1d95 0%,#1e1b4b 45%,#020617 100%);animation:bvIn .35s ease-out both}
+        .bv.out{animation:bvOut .45s ease-in forwards}
+        .bv-rays{position:absolute;left:50%;top:45%;width:220vmax;height:220vmax;transform:translate(-50%,-50%);opacity:.5;
+            background:repeating-conic-gradient(from 0deg,rgba(253,224,71,.5) 0deg 6deg,transparent 6deg 18deg);
+            -webkit-mask:radial-gradient(circle,#000 0,rgba(0,0,0,.8) 6%,transparent 32%);mask:radial-gradient(circle,#000 0,rgba(0,0,0,.8) 6%,transparent 32%);animation:bvSpin 14s linear infinite,bvRaysIn 1.4s .9s ease-out both}
+        .bv-glow{position:absolute;left:50%;top:45%;width:70vmin;height:70vmin;transform:translate(-50%,-50%);border-radius:50%;
+            background:radial-gradient(circle,rgba(253,224,71,.85),rgba(249,115,22,.35) 40%,transparent 70%);filter:blur(6px);animation:bvPulse 1.6s 1s ease-in-out infinite both}
+        .bv-flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;animation:bvFlash .7s .85s ease-out both}
+        .bv-stage{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 16px;max-width:100%}
+        .bv-boss{position:absolute;top:0;left:50%;font-size:min(30vmin,190px);line-height:1;transform:translateX(-50%);filter:drop-shadow(0 0 24px rgba(244,63,94,.9));
+            animation:bvShake .12s linear 6 both,bvBoom .45s .75s ease-in forwards}
+        .bv-trophy{font-size:min(30vmin,190px);line-height:1;filter:drop-shadow(0 0 30px rgba(253,224,71,.95));animation:bvTrophy 1s 1.05s cubic-bezier(.2,1.5,.4,1) both,bvFloat 2.4s 2.1s ease-in-out infinite}
+        .bv-title{margin-top:.1em;font:700 min(15vmin,96px)/1 'Mitr',sans-serif;letter-spacing:.04em;background:linear-gradient(180deg,#fff7ae 0%,#fde047 35%,#f59e0b 70%,#b45309 100%);
+            -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:2px rgba(120,53,15,.35);filter:drop-shadow(0 6px 0 #7c2d12) drop-shadow(0 0 22px rgba(253,224,71,.7));
+            animation:bvTitle .8s 1.3s cubic-bezier(.2,1.6,.4,1) both}
+        .bv-sub{margin-top:.55em;font:500 min(5.2vmin,30px)/1.3 'Mitr',sans-serif;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.6);animation:bvUp .6s 1.8s ease-out both}
+        .bv-badge{margin-top:.8em;display:inline-flex;align-items:center;gap:.4em;padding:.4em 1.1em;border-radius:999px;font:600 min(4.4vmin,22px)/1.2 'Mitr',sans-serif;color:#7c2d12;
+            background:linear-gradient(180deg,#fef08a,#f59e0b);border:3px solid #fff;box-shadow:0 0 0 4px rgba(253,224,71,.35),0 8px 24px rgba(0,0,0,.4);animation:bvUp .6s 2.15s ease-out both}
+        .bv-skip{position:absolute;left:0;right:0;bottom:calc(22px + env(safe-area-inset-bottom));text-align:center;font:400 13px 'Mitr',sans-serif;color:rgba(255,255,255,.7);animation:bvUp .5s 2.6s both}
+        .bv-fw{position:absolute;width:0;height:0;pointer-events:none}
+        .bv-fw i{position:absolute;left:-3px;top:-3px;width:6px;height:6px;border-radius:50%;background:var(--c);box-shadow:0 0 8px 2px var(--c);opacity:0;
+            animation:bvSpark 1.1s var(--d) cubic-bezier(.15,.7,.3,1) forwards}
+        .bv-ring{position:absolute;left:50%;top:45%;width:20vmin;height:20vmin;transform:translate(-50%,-50%) scale(0);border-radius:50%;border:6px solid #fde047;opacity:0;animation:bvRing .9s .85s ease-out both}
+        @keyframes bvIn{from{opacity:0}to{opacity:1}}
+        @keyframes bvOut{to{opacity:0;transform:scale(1.06)}}
+        @keyframes bvSpin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+        @keyframes bvRaysIn{from{opacity:0}to{opacity:.5}}
+        @keyframes bvPulse{0%,100%{opacity:.75;transform:translate(-50%,-50%) scale(.92)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.06)}}
+        @keyframes bvFlash{0%{opacity:0}15%{opacity:.95}100%{opacity:0}}
+        @keyframes bvShake{0%,100%{transform:translateX(-50%)}25%{transform:translateX(calc(-50% - 10px)) rotate(-6deg)}75%{transform:translateX(calc(-50% + 10px)) rotate(6deg)}}
+        @keyframes bvBoom{to{transform:translateX(-50%) scale(2.2) rotate(25deg);opacity:0;filter:brightness(3) blur(6px)}}
+        @keyframes bvTrophy{from{transform:scale(0) rotate(-30deg);opacity:0}to{transform:scale(1) rotate(0);opacity:1}}
+        @keyframes bvFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+        @keyframes bvTitle{from{transform:scale(2.6);opacity:0}to{transform:scale(1);opacity:1}}
+        @keyframes bvUp{from{transform:translateY(18px);opacity:0}to{transform:none;opacity:1}}
+        @keyframes bvSpark{0%{transform:translate(0,0) scale(1.3);opacity:1}80%{opacity:1}100%{transform:translate(var(--x),var(--y)) scale(.3);opacity:0}}
+        @keyframes bvRing{0%{transform:translate(-50%,-50%) scale(0);opacity:1}100%{transform:translate(-50%,-50%) scale(6);opacity:0;border-width:1px}}
+        /* หน้าสรุปหลังชนะบอส: กรอบเรืองแสงทอง */
+        #adv-screen-complete.bv-won .adv-trophy{filter:drop-shadow(0 0 18px rgba(250,204,21,.9))}
+        @media (prefers-reduced-motion:reduce){
+            .bv-rays,.bv-glow,.bv-trophy,.bv-boss,.bv-fw i{animation-duration:.01s!important;animation-iteration-count:1!important}
+            .bv-flash,.bv-ring{display:none}
+        }
+        /* หน้าส่งออก Excel */
+        .ex-step-h{display:flex;align-items:center;gap:.5rem;font-size:.8rem;font-weight:700;color:#1e293b;margin-bottom:.5rem}
+        .ex-step-h>span:first-child{width:1.4rem;height:1.4rem;border-radius:999px;background:#059669;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:.72rem}
+        .ex-opt{display:flex;gap:.6rem;align-items:flex-start;padding:.6rem .75rem;border:2px solid #e2e8f0;border-radius:.8rem;background:#fff;cursor:pointer;transition:border-color .15s,background .15s}
+        .ex-opt:hover{border-color:#a7f3d0}
+        .ex-opt:has(input:checked){border-color:#10b981;background:#ecfdf5}
+        .ex-opt input{margin-top:.15rem;accent-color:#059669;width:1rem;height:1rem;flex-shrink:0}
+        .ex-opt b{display:block;font-size:.78rem;color:#1e293b}
+        .ex-opt small{display:block;font-size:.68rem;color:#64748b;line-height:1.35}
+        .ex-sheet{display:flex;align-items:center;gap:.45rem;padding:.25rem 0;border-bottom:1px dashed #e2e8f0}
+        .ex-sheet:last-child{border-bottom:0}
+        .ex-sheet i{font-style:normal;font-size:.65rem;padding:.05rem .45rem;border-radius:999px;background:#d1fae5;color:#047857;font-weight:700}
     </style>
 </head>
 <body class="auth-locked adv-game h-full flex flex-col text-slate-800 antialiased selection:bg-sky-500 selection:text-white">
@@ -1154,7 +1220,7 @@
                             <label class="reg-l">เลขที่<input type="number" id="reg-number" required min="1" max="60" placeholder="1" class="reg-in" oninput="updateRegPreview()" inputmode="numeric"></label>
                         </div>
                         <label class="reg-l mt-2">รหัสเข้าร่วมวิชา <span class="text-[10px] text-slate-400 font-normal">(ถ้ามี · สำหรับวิชาเลือกที่ครูให้รหัส · ไม่ต้องกรอกถ้าเรียนตามห้อง)</span><input type="text" id="reg-joincode" maxlength="16" placeholder="เช่น PY-4K7Q9M" class="reg-in uppercase font-mono tracking-wider" autocomplete="off" autocapitalize="characters" spellcheck="false"></label>
-                        <label class="reg-l mt-2">รหัสนักเรียน <span class="text-[10px] text-slate-400 font-normal">(ใช้เข้าสู่ระบบ · a-z 0-9 _ - ยาว 3–20 ตัว)</span><input type="text" id="reg-studentid" required placeholder="12345" class="reg-in" autocomplete="username" autocapitalize="off" spellcheck="false"></label>
+                        <label class="reg-l mt-2">รหัสนักเรียน <span class="text-[10px] text-slate-400 font-normal">(ใช้เข้าสู่ระบบ · ตัวเลข 5 หลัก)</span><input type="text" id="reg-studentid" required placeholder="กรอกรหัสนักเรียน 5 หลัก เช่น 45999" class="reg-in" autocomplete="username" autocapitalize="off" spellcheck="false" inputmode="numeric" maxlength="5" pattern="[0-9]{5}" title="รหัสนักเรียนเป็นตัวเลข 5 หลัก เช่น 45999" oninput="this.value = this.value.replace(/[^0-9]/g, '').slice(0, 5)"></label>
                     </section>
 
                     <!-- 3. ข้อมูลติดต่อ -->
@@ -1182,11 +1248,12 @@
                     <button type="button" class="auth-secondary" onclick="switchAuthTab('login')">← มีบัญชีแล้ว? เข้าสู่ระบบ</button>
                 </form>
             </div>
+            <div class="auth-credit" role="contentinfo">ระบบคลังข้อสอบภาษาไพทอน &amp; PKW Coding Adventure · พัฒนาโดย ครูคณิศร เสมพืช โรงเรียนภูเก็ตวิทยาลัย</div>
         </div>
     </div>
 
     <!-- Toast Notification System Container -->
-    <div id="toast-container" class="fixed top-20 right-4 z-50 flex flex-col space-y-2 pointer-events-none"></div>
+    <div id="toast-container" class="fixed top-20 right-4 z-[90] flex flex-col space-y-2 pointer-events-none"></div>
 
     <!-- Navigation Header -->
     <header class="bg-gradient-to-r from-slate-900 via-blue-900 to-indigo-900 text-white shadow-lg sticky top-0 z-40">
@@ -1438,6 +1505,7 @@
                 <button onclick="switchTeacherTab('adventure')" id="teacher-tab-btn-adventure" class="tp-tile" style="--c1:#f59e0b;--c2:#d97706;--sh:#92400e"><span>🗺️</span>ด่านฝึกเขียนโค้ด</button>
                 <button onclick="switchTeacherTab('students')" id="teacher-tab-btn-students" class="tp-tile" style="--c1:#8b5cf6;--c2:#6d28d9;--sh:#4c1d95"><span>👥</span>นักเรียน</button>
                 <button onclick="switchTeacherTab('analytics')" id="teacher-tab-btn-analytics" class="tp-tile" style="--c1:#22c55e;--c2:#15803d;--sh:#14532d"><span>📊</span>รายงานผล</button>
+                <button onclick="switchTeacherTab('items')" id="teacher-tab-btn-items" class="tp-tile" style="--c1:#06b6d4;--c2:#0e7490;--sh:#164e63"><span>🔬</span>วิเคราะห์ข้อสอบ</button>
                 <button onclick="switchTeacherTab('export')" id="teacher-tab-btn-export" class="tp-tile" style="--c1:#fb923c;--c2:#ea580c;--sh:#9a3412"><span>📗</span>ส่งออก Excel</button>
             </div>
 
@@ -1614,6 +1682,43 @@
                 <div id="teacher-adv-list" class="space-y-4"></div>
             </div>
 
+            <!-- TAB: ITEM ANALYSIS (วิเคราะห์คุณภาพข้อสอบหลังเรียน) -->
+            <div id="teacher-tab-items" class="hidden space-y-4">
+                <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 space-y-4">
+                    <div class="flex flex-wrap items-start gap-2">
+                        <div class="min-w-0">
+                            <h3 class="text-lg font-bold text-slate-800">🔬 วิเคราะห์คุณภาพข้อสอบหลังเรียน (Item Analysis)</h3>
+                            <p class="text-xs text-slate-500 mt-0.5">วิเคราะห์คุณภาพ<b>ข้อสอบ</b> — แยกจากรายงาน N-Gain ซึ่งวิเคราะห์<b>พัฒนาการผู้เรียน</b></p>
+                        </div>
+                        <span class="ml-auto text-xs font-bold px-3 py-1 rounded-full bg-emerald-100 text-emerald-700">Post-test Only</span>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-slate-50 p-3 rounded-xl border border-slate-200">
+                        <div><label for="ia-unit" class="block text-xs font-semibold text-slate-700 mb-1">หน่วยการเรียนรู้</label>
+                            <select id="ia-unit" onchange="iaRender()" class="w-full bg-white border border-slate-300 text-slate-800 text-xs rounded-lg p-2.5"></select></div>
+                        <div><label for="ia-room" class="block text-xs font-semibold text-slate-700 mb-1">ห้องเรียน</label>
+                            <select id="ia-room" onchange="iaRender()" class="w-full bg-white border border-slate-300 text-slate-800 text-xs rounded-lg p-2.5"></select></div>
+                        <div><label for="ia-pick" class="block text-xs font-semibold text-slate-700 mb-1">ผลสอบที่ใช้ (1 คน = 1 ผลสอบ)</label>
+                            <select id="ia-pick" onchange="iaRender()" class="w-full bg-white border border-slate-300 text-slate-800 text-xs rounded-lg p-2.5">
+                                <option value="first">ครั้งแรก (แนะนำ)</option><option value="last">ครั้งล่าสุด</option></select></div>
+                    </div>
+                    <div id="ia-warn" class="space-y-2"></div>
+                    <div id="ia-kpis" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-2"></div>
+                    <div id="ia-types" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+                    <div>
+                        <div class="flex flex-wrap items-center gap-2 mb-2">
+                            <h4 class="font-bold text-slate-800 text-sm">ผลการวิเคราะห์รายข้อ</h4>
+                            <span class="text-[11px] text-slate-400">คลิกแต่ละข้อเพื่อดูรายละเอียด ตัวลวง และข้อเสนอแนะ</span>
+                            <select id="ia-filter" onchange="iaRenderTable()" class="ml-auto bg-white border border-slate-300 text-xs rounded-lg p-1.5">
+                                <option value="all">ทุกข้อ</option><option value="fix">เฉพาะข้อที่ควรปรับปรุง/ตรวจสอบ</option><option value="dich">ปรนัย/อัตนัย</option><option value="coding">เขียนโปรแกรม</option></select>
+                        </div>
+                        <div id="ia-table" class="overflow-x-auto border border-slate-200 rounded-xl"></div>
+                    </div>
+                    <div id="ia-criteria" class="text-[11px] text-slate-500 bg-slate-50 border border-slate-200 rounded-xl p-3 leading-relaxed"></div>
+                    <button id="ia-btn" onclick="iaExport()" class="w-full bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50 text-white font-bold py-3 rounded-full text-sm shadow flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-table"></i> ส่งออกรายงาน Item Analysis Excel</button>
+                </div>
+            </div>
+
             <!-- TAB 3: EXCEL EXPORT SECTION -->
             <div id="teacher-tab-export" class="hidden space-y-6">
                 <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 space-y-6">
@@ -1621,26 +1726,52 @@
                         <h3 class="text-lg font-bold text-slate-800 flex items-center">
                             <i class="fa-solid fa-file-excel text-emerald-600 mr-2 text-xl"></i> ส่งออกรายงานสรุปคะแนนสอบเป็นไฟล์ Excel (.xlsx)
                         </h3>
-                        <p class="text-xs text-slate-500 mt-1">สามารถเลือกกรองตามรายวิชา และ ห้องเรียน เพื่อดาวน์โหลดรายงานสำหรับครูผู้สอน</p>
+                        <p class="text-xs text-slate-500 mt-1">สร้างไฟล์เดียวหลายชีต: สรุปภาพรวม · สรุปรายหน่วย · รายละเอียดแต่ละหน่วย · พัฒนาการรายบุคคล · ข้อมูลดิบ — ใช้ตรวจคะแนน วิเคราะห์พัฒนาการ และจัดทำรายงานผลการเรียนรู้</p>
                     </div>
 
-                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 bg-slate-50 p-4 rounded-xl border border-slate-200">
-                        <div>
-                            <label class="block text-xs font-semibold text-slate-700 mb-1">เลือกรายวิชา</label>
-                            <select id="export-course-select" class="w-full bg-white border border-slate-300 text-slate-800 text-xs rounded-lg p-2.5 focus:ring-indigo-500">
-                                <option value="ALL">-- ทุกรายวิชา --</option>
-                            </select>
+                    <!-- ขั้นที่ 1: รายวิชา / ห้อง -->
+                    <div>
+                        <div class="ex-step-h"><span>1</span>เลือกรายวิชาและห้องเรียน</div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-slate-50 p-4 rounded-xl border border-slate-200">
+                            <div>
+                                <label for="export-course-select" class="block text-xs font-semibold text-slate-700 mb-1">รายวิชา</label>
+                                <select id="export-course-select" onchange="exRender(true)" class="w-full bg-white border border-slate-300 text-slate-800 text-xs rounded-lg p-2.5 focus:ring-indigo-500"></select>
+                            </div>
+                            <div>
+                                <label for="export-room-select" class="block text-xs font-semibold text-slate-700 mb-1">ห้องเรียน</label>
+                                <select id="export-room-select" onchange="exRender()" class="w-full bg-white border border-slate-300 text-slate-800 text-xs rounded-lg p-2.5 focus:ring-indigo-500">
+                                    <option value="ALL">-- ทุกห้องเรียน --</option>
+                                </select>
+                            </div>
                         </div>
-                        <div>
-                            <label class="block text-xs font-semibold text-slate-700 mb-1">เลือกห้องเรียน</label>
-                            <select id="export-room-select" class="w-full bg-white border border-slate-300 text-slate-800 text-xs rounded-lg p-2.5 focus:ring-indigo-500">
-                                <option value="ALL">-- ทุกห้องเรียน --</option>
-                            </select>
+                    </div>
+
+                    <!-- ขั้นที่ 2: หน่วยการเรียนรู้ -->
+                    <div>
+                        <div class="ex-step-h"><span>2</span>หน่วยการเรียนรู้ที่ต้องการส่งออก
+                            <span class="ml-auto flex gap-2 text-[11px] font-normal"><button type="button" onclick="exSelAll('units',true)" class="text-indigo-600 hover:underline">เลือกทั้งหมด</button><span class="text-slate-300">|</span><button type="button" onclick="exSelAll('units',false)" class="text-slate-500 hover:underline">ล้าง</button></span></div>
+                        <div id="ex-units" class="grid grid-cols-1 md:grid-cols-2 gap-2"></div>
+                    </div>
+
+                    <!-- ขั้นที่ 3: ประเภทข้อมูล -->
+                    <div>
+                        <div class="ex-step-h"><span>3</span>ข้อมูลที่ต้องการในไฟล์ (แต่ละรายการ = ชีต)
+                            <span class="ml-auto flex gap-2 text-[11px] font-normal"><button type="button" onclick="exSelAll('types',true)" class="text-indigo-600 hover:underline">เลือกทั้งหมด</button><span class="text-slate-300">|</span><button type="button" onclick="exPreset()" class="text-slate-500 hover:underline">ค่ามาตรฐาน</button></span></div>
+                        <div id="ex-types" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2"></div>
+                    </div>
+
+                    <!-- ตัวอย่างไฟล์ + ดาวน์โหลด -->
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+                        <div class="lg:col-span-2 bg-slate-50 rounded-xl border border-slate-200 p-4">
+                            <div class="text-xs font-bold text-slate-700 mb-2"><i class="fa-regular fa-file-excel text-emerald-600 mr-1"></i>ไฟล์ที่จะได้</div>
+                            <div id="ex-preview" class="text-xs text-slate-600"></div>
                         </div>
-                        <div class="flex items-end">
-                            <button onclick="exportToExcel()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2.5 px-4 rounded-lg text-xs shadow transition flex items-center justify-center">
+                        <div class="flex flex-col gap-2 justify-end">
+                            <div id="ex-kpis" class="grid grid-cols-3 gap-2 text-center"></div>
+                            <button id="ex-btn" onclick="exportToExcel()" class="w-full bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50 disabled:cursor-not-allowed text-white font-bold py-3 px-4 rounded-xl text-sm shadow transition flex items-center justify-center">
                                 <i class="fa-solid fa-download mr-2"></i> ดาวน์โหลดไฟล์ Excel (.xlsx)
                             </button>
+                            <div class="text-[10px] text-slate-400 text-center">N-Gain คำนวณเฉพาะผู้เรียนที่มีคะแนนก่อน–หลังเรียนครบคู่ · ก่อนเรียนใช้ครั้งแรก หลังเรียนใช้ครั้งล่าสุด</div>
                         </div>
                     </div>
                 </div>
@@ -1867,7 +1998,7 @@
 
     <!-- FOOTER -->
     <footer class="bg-white/80 border-t-4 border-amber-300 py-5 text-center text-sm text-slate-500 font-game">
-        ระบบคลังข้อสอบภาษาไพทอน & PKW Coding Adventure · พัฒนาโดย ครูคณิศร เสมพืช
+        ระบบคลังข้อสอบภาษาไพทอน &amp; PKW Coding Adventure · พัฒนาโดย ครูคณิศร เสมพืช โรงเรียนภูเก็ตวิทยาลัย
     </footer>
 
     <!-- แถบแท็บล่างบนมือถือ -->
@@ -2214,7 +2345,7 @@
                 rid: a.id, uid: a.user_id, studentId: p.student_id || '', studentName: ((p.firstname || '') + ' ' + (p.lastname || '')).trim(),
                 studentClass: (p.class || '') + '/' + (p.room || ''), studentNumber: p.number || '', avatarType: p.avatar_type, avatarIcon: p.avatar_icon, avatarBg: p.avatar_bg,
                 unitId: a.unit_id, examType: a.exam_type, score: Number(a.score), total: a.total, timeTaken: a.duration_sec || 0, tabSwitchCount: a.tab_switches || 0, timestamp: a.created_at,
-                answers: (a.attempt_answers || []).slice().sort((x, y) => x.position - y.position).map(x => ({ questionId: x.question_id, type: x.question_type, questionText: x.question_text, tag: x.tag, userChoice: x.user_answer, isCorrect: x.is_correct, grade: x.grade, correctAnswer: '', explanation: '' }))
+                answers: (a.attempt_answers || []).slice().sort((x, y) => x.position - y.position).map(x => ({ questionId: x.question_id, type: x.question_type, questionText: x.question_text, tag: x.tag, userChoice: x.user_answer, isCorrect: x.is_correct, points: x.score == null ? null : Number(x.score), grade: x.grade, correctAnswer: '', explanation: '' }))
             });
         }
         function downscaleAvatar() { const im = new Image(); im.onload = () => { const c = document.createElement('canvas'), m = Math.min(1, 128 / Math.max(im.width, im.height)); c.width = Math.round(im.width * m); c.height = Math.round(im.height * m); c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); uploadedAvatarBase64 = c.toDataURL('image/jpeg', .8); const p = document.querySelector('#reg-avatar-preview img'); if (p) p.src = uploadedAvatarBase64; }; im.src = uploadedAvatarBase64; }
@@ -2362,7 +2493,7 @@
             e.preventDefault(); if (!sbReady()) return;
             const g = id => document.getElementById(id).value.trim();
             const pw = document.getElementById('reg-password').value, sid = g('reg-studentid');
-            if (!/^[A-Za-z0-9_-]{3,20}$/.test(sid)) { showToast('รหัสนักเรียนใช้ได้เฉพาะ a-z 0-9 _ - ความยาว 3-20 ตัว', 'warning'); return; }
+            if (!/^[0-9]{5}$/.test(sid)) { showToast('รหัสนักเรียนต้องเป็นตัวเลข 5 หลัก เช่น 45999', 'warning'); document.getElementById('reg-studentid').focus(); return; }
             if (pw.length < 6) { showToast('รหัสผ่านต้องมีอย่างน้อย 6 ตัวอักษร', 'warning'); return; }
             if (!document.getElementById('reg-consent').checked) { showToast('กรุณาติ๊กยินยอมการเก็บข้อมูลส่วนบุคคล', 'warning'); return; }
             const meta = { student_id: sid, firstname: g('reg-firstname'), lastname: g('reg-lastname'), class: document.getElementById('reg-class').value, room: document.getElementById('reg-room').value, number: document.getElementById('reg-number').value, dob: g('reg-dob'), phone: g('reg-phone'), email: g('reg-email'), line_id: g('reg-line'), avatar_type: selectedAvatarType, avatar_icon: selectedAvatarIcon, avatar_bg: selectedAvatarBg, avatar_src: uploadedAvatarBase64 || (isAv(selectedAvatarIcon) ? avStorageUrl(selectedAvatarIcon) : null) };
@@ -2592,12 +2723,34 @@
             }
             box.textContent = out.join('\n') + '\n(คะแนนจริงตรวจรวมกับเคสที่ซ่อนไว้ตอนส่งข้อสอบ)';
         }
-        async function teacherCheckTests(idx) {
+        // แสดงผลใต้ปุ่มโดยตรง (เดิมใช้แค่ toast ซึ่งถูกหน้าต่างแก้ไขข้อสอบบังจนดูเหมือนกดแล้วไม่เกิดอะไร)
+        async function teacherCheckTests(idx, btn) {
             const q = tempQuestions[idx];
-            if (!q.testText || !q.correctAnswer) { showToast('ใส่เฉลยโค้ดและ Test Case ก่อนทดสอบ', 'warning'); return; }
-            showToast('กำลังรันโค้ดเฉลยกับ Test Case...', 'info');
-            const g = await gradeCode(q, q.correctAnswer);
-            showToast(`โค้ดเฉลยผ่าน ${g.passed}/${g.total} เคส` + (g.passed < g.total ? ' — ตรวจ Test Case หรือโค้ดเฉลยอีกครั้ง' : ''), g.passed === g.total ? 'success' : 'warning');
+            const box = btn && btn.nextElementSibling && btn.nextElementSibling.classList.contains('qe-test-out') ? btn.nextElementSibling : null;
+            const say = (html, cls) => { if (box) box.innerHTML = `<div class="mt-2 p-2.5 rounded-lg border text-xs leading-relaxed ${cls}">${html}</div>`; };
+            const code = String(q.correctAnswer || ''), tests = parseTests(q.testText);
+            if (!code.trim() || !tests.length) {
+                const msg = !code.trim() ? 'ใส่โค้ดเฉลยก่อนทดสอบ' : 'ใส่ Test Case อย่างน้อย 1 เคสก่อนทดสอบ';
+                say('⚠️ ' + msg, 'bg-amber-50 border-amber-300 text-amber-800'); showToast(msg, 'warning'); return;
+            }
+            if (btn) btn.disabled = true;
+            say('<i class="fa-solid fa-spinner fa-spin mr-1"></i> กำลังรันโค้ดเฉลยกับ Test Case ' + tests.length + ' เคส...', 'bg-slate-50 border-slate-200 text-slate-600');
+            try {
+                // รันเองทีละเคส (เกณฑ์เดียวกับ gradeCode) เพื่อให้ครูเห็นผลของเคสที่ซ่อนด้วย
+                const res = [];
+                for (const t of tests) { const r = await runPy(code, t.input); res.push({ ok: !r.err && normOut(r.out) === normOut(t.expected), err: r.err ? String(r.err).slice(0, 300) : '', got: String(r.out || '').slice(0, 500) }); }
+                const g = { passed: res.filter(x => x.ok).length, total: res.length, results: res }, all = g.passed === g.total;
+                const rows = g.results.map((r, k) => {
+                    const t = tests[k];
+                    return `<div class="${r.ok ? 'text-emerald-700' : 'text-rose-700'}">${r.ok ? '✅' : '❌'} เคส ${k + 1}${t.hidden ? ' (ซ่อน)' : ''}${r.ok ? ' ผ่าน' : ' ไม่ผ่าน'}${!r.ok ? (r.err ? `<div class="ml-5 text-rose-600">ข้อผิดพลาด: ${esc(r.err)}</div>`
+                        : `<div class="ml-5 grid grid-cols-[auto,1fr] gap-x-2 font-mono text-[11px] text-slate-700"><span class="text-slate-500">ผลที่ได้</span><pre class="whitespace-pre-wrap m-0">${esc(String(r.got || '(ไม่มีผลลัพธ์)'))}</pre><span class="text-slate-500">ที่ควรได้</span><pre class="whitespace-pre-wrap m-0">${esc(t.expected)}</pre></div>`) : ''}</div>`;
+                }).join('');
+                say(`<div class="font-bold mb-1">${all ? '🎉' : '⚠️'} โค้ดเฉลยผ่าน ${g.passed}/${g.total} เคส${all ? '' : ' — ตรวจ Test Case หรือโค้ดเฉลยอีกครั้ง'}</div>${rows}`,
+                    all ? 'bg-emerald-50 border-emerald-300 text-emerald-800' : 'bg-rose-50 border-rose-300 text-rose-800');
+                showToast(`โค้ดเฉลยผ่าน ${g.passed}/${g.total} เคส`, all ? 'success' : 'warning');
+            } catch (e) {
+                say('❌ รันโค้ดไม่สำเร็จ: ' + esc(String(e && e.message || e)), 'bg-rose-50 border-rose-300 text-rose-800');
+            } finally { if (btn) btn.disabled = false; }
         }
         const shw = v => esc(String(v).replace(/\n/g, '⏎'));
         function gradeHTML(g) {
@@ -3056,14 +3209,18 @@
             if (unitsSelect) unitsSelect.innerHTML = stuLock ? lockHTML : CAN_EDIT ? optionsHTML : mineHTML;
             [homeSelect, unitsSelect].forEach(el => { if (!el) return; el.disabled = stuLock; el.classList.toggle('course-locked', stuLock); el.title = stuLock ? 'รายวิชาของฉัน (กำหนดตามห้องเรียนที่ลงทะเบียน)' : ''; });
             if (teacherSelect) teacherSelect.innerHTML = optionsHTML;
-            if (exportSelect) exportSelect.innerHTML = `<option value="ALL">-- ทุกรายวิชา --</option>` + optionsHTML;
+            if (exportSelect) { const v = exportSelect.value; exportSelect.innerHTML = optionsHTML; if ([...exportSelect.options].some(o => o.value === v)) exportSelect.value = v; }
         }
 
         function populateExportRoomDropdown() {
             const exportRoomSelect = document.getElementById('export-room-select');
             if (!exportRoomSelect) return;
-            const rooms = Array.from(new Set(studentsData.map(s => `${s.class}/${s.room}`))).sort();
-            exportRoomSelect.innerHTML = `<option value="ALL">-- ทุกห้องเรียน --</option>` + rooms.map(r => `<option value="${r}">${r}</option>`).join('');
+            const cid = document.getElementById('export-course-select')?.value;
+            const pool = cid && courseConfigured(cid) ? courseStudents(cid) : studentsData;
+            const v = exportRoomSelect.value;
+            const rooms = Array.from(new Set(pool.map(s => `${s.class}/${s.room}`))).sort((a, b) => a.localeCompare(b, 'th', { numeric: true }));
+            exportRoomSelect.innerHTML = `<option value="ALL">-- ทุกห้องเรียน --</option>` + rooms.map(r => `<option value="${esc(r)}">${esc(r)}</option>`).join('');
+            if ([...exportRoomSelect.options].some(o => o.value === v)) exportRoomSelect.value = v;
         }
 
         function onHomeCourseChange() {
@@ -4143,7 +4300,7 @@
 
         // Teacher Admin Section & Excel Export
         function switchTeacherTab(tab) {
-            const T = ['units', 'students', 'export', 'adventure', 'analytics'];
+            const T = ['units', 'students', 'export', 'adventure', 'analytics', 'items'];
             if (!T.includes(tab)) tab = 'units';
             T.forEach(k => {
                 const btn = document.getElementById('teacher-tab-btn-' + k), pane = document.getElementById('teacher-tab-' + k);
@@ -4155,12 +4312,15 @@
                 adventure: ['ด่านฝึกเขียนโค้ด', 'สร้างและแก้ไขโจทย์บนแผนที่ผจญภัย กำหนดดาว เหรียญ และบอส', '🗺️'],
                 students: ['รายชื่อนักเรียน', 'ข้อมูลนักเรียน ผู้เรียนในรายวิชา ประวัติการสอบ และรีเซ็ตรหัสผ่าน', '👥'],
                 analytics: ['รายงานผลการเรียนรู้', 'เปรียบเทียบก่อน–หลังเรียน ทักษะ จุดที่ควรพัฒนา และนักเรียนที่ควรติดตาม', '📊'],
+                items: ['วิเคราะห์คุณภาพข้อสอบ', 'Item Analysis ข้อสอบหลังเรียน: ความยาก อำนาจจำแนก ตัวลวง และความเชื่อมั่น', '🔬'],
                 export: ['ส่งออกรายงาน Excel', 'ดาวน์โหลดคะแนนและผลการเรียนเป็นไฟล์ Excel', '📗'] }[tab];
             if (SIGN) { const t = document.getElementById('tp-sign-title'), sb2 = document.getElementById('tp-sign-sub'), ic = document.getElementById('tp-sign-ic'); if (t) t.textContent = SIGN[0]; if (sb2) sb2.innerHTML = SIGN[1]; if (ic) ic.textContent = SIGN[2]; }
             tpSyncCourse();
             if (tab === 'adventure') renderAdvTeacher();
             else if (tab === 'analytics') renderTeacherAnalytics();
             else if (tab === 'students') { try { filterStudentList(); } catch (_) { } }
+            else if (tab === 'export') exRender();
+            else if (tab === 'items') iaRender();
         }
         // รายวิชาที่เลือกในแถบด้านบน ใช้ร่วมกันทุกหมวด (ไม่ต้องเลือกซ้ำในแต่ละแท็บ)
         async function tpSetTime(uid) {
@@ -4231,6 +4391,8 @@
             const vis = k => !document.getElementById('teacher-tab-' + k)?.classList.contains('hidden');
             if (vis('analytics')) renderTeacherAnalytics();
             if (vis('students')) { try { filterStudentList(); } catch (_) { } }
+            if (vis('export')) exRender();
+            if (vis('items')) iaRender();
         }
         function tpRenderStats() {
             const el = document.getElementById('tp-stats'); if (!el) return;
@@ -4420,7 +4582,8 @@
                     <div class="qe-lbl"><i class="fa-solid fa-flask"></i> ชุดทดสอบ (Test Case) <small>สำหรับตรวจอัตโนมัติ</small></div>
                     <textarea rows="8" class="qe-in qe-code" spellcheck="false" oninput="tempQuestions[${i}].testText = this.value; qeChanged()" placeholder="5&#10;3&#10;&gt;&gt;&gt;&#10;8&#10;===&#10;@hidden&#10;10&#10;20&#10;&gt;&gt;&gt;&#10;30">${esc(q.testText || '')}</textarea>
                     <div class="qe-help">แต่ละเคสคั่นด้วยบรรทัด <b>===</b> · บรรทัดบน = Input (ถ้ามี) · บรรทัด <b>&gt;&gt;&gt;</b> · บรรทัดล่าง = Output ที่ถูกต้อง · ขึ้นต้นเคสด้วย <b>@hidden</b> เพื่อซ่อนจากนักเรียน · เทียบ Output โดยไม่สนช่องว่างท้ายบรรทัด · ข้อความใน input("...") นับเป็น Output ด้วย · คะแนน = สัดส่วนเคสที่ผ่าน · ถ้าไม่ใส่ Test Case ระบบจะเทียบข้อความโค้ดกับเฉลยแทน</div>
-                    <button type="button" class="qe-btn primary sm mt-2" onclick="teacherCheckTests(${i})"><i class="fa-solid fa-play"></i> ทดสอบโค้ดเฉลยกับ Test Case</button>`;
+                    <button type="button" class="qe-btn primary sm mt-2" onclick="teacherCheckTests(${i}, this)"><i class="fa-solid fa-play"></i> ทดสอบโค้ดเฉลยกับ Test Case</button>
+                    <div class="qe-test-out" aria-live="polite"></div>`;
             }
             return `<div class="qe-card qe-edit">
                 <div class="qe-edit-h"><h4>ข้อที่ ${i + 1} <span>/ ${n}</span></h4>
@@ -4511,61 +4674,727 @@
             else if (e.altKey && e.key === 'ArrowRight') { e.preventDefault(); qeGo(QE.cur + 1); }
         });
 
-        // Export Excel Functionality
-        function exportToExcel() {
-            if (typeof XLSX === 'undefined') {
-                showToast('ไม่สามารถโหลดไลบรารีสร้างไฟล์ Excel ได้', 'error');
-                return;
-            }
+        // ===================== ส่งออก Excel: ไฟล์เดียว หลายชีต =====================
+        // [key, ไอคอน, ชื่อ, คำอธิบาย, เลือกไว้เป็นค่ามาตรฐาน]
+        const EX_TYPES = [
+            ['overview', '📊', 'สรุปภาพรวม + กราฟ', 'จำนวนนักเรียน คะแนนเฉลี่ยก่อน–หลังเรียน N-Gain และกราฟเปรียบเทียบ', true],
+            ['units', '📋', 'สรุปคะแนนรายหน่วย', 'ก่อน–หลังเรียน N-Gain และจำนวนผู้เรียนที่ใช้คำนวณ ของทุกหน่วย', true],
+            ['detail', '📑', 'รายละเอียดรายหน่วย', '1 ชีตต่อหน่วย: คะแนนรายคน เวลา วันที่สอบ และวิเคราะห์รายหัวข้อ', true],
+            ['people', '👥', 'เปรียบเทียบพัฒนาการรายบุคคล', 'Pre/Post และ N-Gain ของนักเรียนแต่ละคน แยกทุกหน่วย', true],
+            ['raw', '🗃️', 'ข้อมูลผลสอบทั้งหมด (Raw Data)', 'ทุกครั้งที่สอบ ครบทุกคอลัมน์ ไม่ตัดข้อมูลต้นฉบับ', true],
+            ['answers', '🧾', 'คำตอบรายข้อ (Raw Data)', 'คำตอบของนักเรียนทุกข้อ ทุกครั้งที่สอบ (ไฟล์จะใหญ่ขึ้น)', false]];
+        const EX = { course: null, units: null, types: null, busy: false };
+        const exUn = v => String(v ?? '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&');
+        const exPlain = html => { try { return (new DOMParser().parseFromString(String(html || ''), 'text/html').body.textContent || '').replace(/\s+/g, ' ').trim(); } catch (_) { return String(html || ''); } };
+        const exLevel = g => g == null ? '' : g >= 0.7 ? 'สูง' : g >= 0.3 ? 'ปานกลาง' : 'ต่ำ';
+        const exTs = (a, b) => String(a.timestamp).localeCompare(String(b.timestamp));
+        const exUnitName = u => { const t = exUn(u.title).trim(); return t.replace(/^หน่วย(?:การเรียนรู้)?\s*ที่\s*\d+\s*[:.\-–]?\s*/, '').trim() || t; };
+        const exSheetName = x => `หน่วย${x.no} ${x.name}`.replace(/[\[\]:*?\/\\]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 31).trim();
+        const exPctTxt = v => v == null ? '–' : (v * 100).toFixed(2) + '%';
 
-            const courseFilter = document.getElementById('export-course-select').value;
-            const roomFilter = document.getElementById('export-room-select').value;
+        function exRender(reset) {
+            const box = document.getElementById('ex-units'); if (!box) return;
+            const cid = document.getElementById('export-course-select').value;
+            populateExportRoomDropdown();
+            const units = unitsData.filter(u => u.courseId === cid);
+            if (reset || EX.course !== cid || !EX.units) { EX.course = cid; EX.units = new Set(units.map(u => u.id)); }
+            if (!EX.types) EX.types = new Set(EX_TYPES.filter(t => t[4]).map(t => t[0]));
+            const cnt = (uid, t) => new Set(examResultsData.filter(r => r.unitId === uid && r.examType === t).map(r => r.uid)).size;
+            box.innerHTML = units.length ? units.map((u, i) => `<label class="ex-opt"><input type="checkbox" ${EX.units.has(u.id) ? 'checked' : ''} onchange="exToggle('units','${esc(u.id)}',this.checked)">
+                    <span class="min-w-0"><b class="truncate">หน่วยที่ ${i + 1} · ${esc(exUnitName(u))}</b><small>สอบก่อนเรียน ${cnt(u.id, 'pre')} คน · สอบหลังเรียน ${cnt(u.id, 'post')} คน</small></span></label>`).join('')
+                : '<div class="col-span-full text-center text-xs text-slate-400 py-4 bg-slate-50 rounded-xl">รายวิชานี้ยังไม่มีหน่วยการเรียนรู้</div>';
+            document.getElementById('ex-types').innerHTML = EX_TYPES.map(([k, ic, t, d]) => `<label class="ex-opt"><input type="checkbox" ${EX.types.has(k) ? 'checked' : ''} onchange="exToggle('types','${k}',this.checked)"><span><b>${ic} ${t}</b><small>${d}</small></span></label>`).join('');
+            exPreview();
+        }
+        function exToggle(kind, id, on) { if (!EX[kind]) return; EX[kind][on ? 'add' : 'delete'](id); exPreview(); }
+        function exSelAll(kind, on) {
+            if (kind === 'units') { const cid = document.getElementById('export-course-select').value; EX.units = new Set(on ? unitsData.filter(u => u.courseId === cid).map(u => u.id) : []); }
+            else EX.types = new Set(on ? EX_TYPES.map(t => t[0]) : []);
+            exRender(false);
+        }
+        function exPreset() { EX.types = new Set(EX_TYPES.filter(t => t[4]).map(t => t[0])); exRender(false); }
 
-            let filteredResults = [...examResultsData];
-
-            if (courseFilter !== 'ALL') {
-                const targetUnitIds = unitsData.filter(u => u.courseId === courseFilter).map(u => u.id);
-                filteredResults = filteredResults.filter(r => targetUnitIds.includes(r.unitId));
-            }
-
-            if (roomFilter !== 'ALL') {
-                filteredResults = filteredResults.filter(r => r.studentClass === roomFilter);
-            }
-
-            if (filteredResults.length === 0) {
-                showToast('ไม่พบข้อมูลการสอบตามเงื่อนไขที่เลือก', 'warning');
-                return;
-            }
-
-            const exportRows = filteredResults.map((r, idx) => {
-                const unit = unitsData.find(u => u.id === r.unitId);
-                const course = unit ? coursesData.find(c => c.id === unit.courseId) : null;
-                return {
-                    'ลำดับ': idx + 1,
-                    'รหัสนักเรียน': r.studentId,
-                    'ชื่อ-นามสกุล': r.studentName,
-                    'ชั้น/ห้อง': r.studentClass,
-                    'เลขที่': r.studentNumber,
-                    'รายวิชา': course ? courseLabel(course) : '-',
-                    'หน่วยการเรียนรู้': unit ? unit.title : r.unitId,
-                    'ประเภทการสอบ': r.examType === 'pre' ? 'ก่อนเรียน (Pre-test)' : 'หลังเรียน (Post-test)',
-                    'คะแนนที่ได้': r.score,
-                    'คะแนนเต็ม': r.total,
-                    'คิดเป็นร้อยละ (%)': Math.round((r.score / r.total) * 100),
-                    'เวลาที่ใช้ (วินาที)': r.timeTaken,
-                    'จำนวนครั้งสลับหน้าจอ': r.tabSwitchCount || 0,
-                    'วันที่สอบ': new Date(r.timestamp).toLocaleString('th-TH')
-                };
+        // รวบรวมข้อมูลตามตัวกรอง → นักเรียน × หน่วย (ก่อนเรียน = ครั้งแรก, หลังเรียน = ครั้งล่าสุด)
+        function exCtx() {
+            const courseId = document.getElementById('export-course-select').value, room = document.getElementById('export-room-select').value;
+            const course = coursesData.find(c => c.id === courseId);
+            const units = unitsData.filter(u => u.courseId === courseId).map((u, i) => ({ u, no: i + 1, name: exUnitName(u) })).filter(x => EX.units && EX.units.has(x.u.id));
+            const unitIds = new Set(units.map(x => x.u.id));
+            const roomOf = s => `${s.class}/${s.room}`;
+            const stu = new Map(studentsData.map(s => [s.uid, s]));
+            const resRoom = r => { const s = stu.get(r.uid); return s ? roomOf(s) : r.studentClass; };
+            const results = examResultsData.filter(r => unitIds.has(r.unitId) && (room === 'ALL' || resRoom(r) === room)).sort(exTs);
+            const cfg = courseConfigured(courseId);
+            const roster = studentsData.filter(s => (!cfg || inCourse(s, courseId)) && (room === 'ALL' || roomOf(s) === room));
+            const P = new Map();
+            const addP = (uid, s, r, inRoster) => P.set(uid, { uid, inRoster, id: exUn(s ? s.studentId : r.studentId), no: exUn(s ? s.number : r.studentNumber),
+                name: exUn(s ? `${s.firstname || ''} ${s.lastname || ''}`.trim() : r.studentName), room: exUn(s ? roomOf(s) : r.studentClass) });
+            roster.forEach(s => addP(s.uid, s, null, true));
+            results.forEach(r => { if (!P.has(r.uid)) addP(r.uid, stu.get(r.uid), r, false); }); // มีผลสอบแต่ไม่อยู่ในรายชื่อ → ยังรวมไว้
+            const byU = {}; results.forEach(r => (byU[r.uid] = byU[r.uid] || []).push(r));
+            const pct = r => r && r.total ? Number(r.score) / Number(r.total) : null;
+            const people = [...P.values()].sort((a, b) => String(a.room).localeCompare(String(b.room), 'th', { numeric: true }) || (parseInt(a.no, 10) || 0) - (parseInt(b.no, 10) || 0) || String(a.id).localeCompare(String(b.id)));
+            people.forEach(p => {
+                const mine = byU[p.uid] || []; p.n = mine.length; p.u = {};
+                units.forEach(({ u }) => {
+                    const pre = mine.filter(r => r.unitId === u.id && r.examType === 'pre'), post = mine.filter(r => r.unitId === u.id && r.examType === 'post');
+                    const a = pre[0] || null, b = post[post.length - 1] || null, x = pct(a), y = pct(b);
+                    p.u[u.id] = { a, b, preN: pre.length, postN: post.length, pre: x, post: y, gain: x != null && y != null && x < 1 ? (y - x) / (1 - x) : null, full: x != null && x >= 1 && y != null };
+                });
+                const v = Object.values(p.u);
+                p.pre = taAvg(v.map(z => z.pre)); p.post = taAvg(v.map(z => z.post)); p.gain = taAvg(v.map(z => z.gain)); p.pairs = v.filter(z => z.gain != null).length;
             });
+            const stat = list => { const pr = list.filter(z => z.gain != null); return { preN: list.filter(z => z.pre != null).length, postN: list.filter(z => z.post != null).length,
+                pre: taAvg(list.map(z => z.pre)), post: taAvg(list.map(z => z.post)), pairN: pr.length, pairPre: taAvg(pr.map(z => z.pre)), pairPost: taAvg(pr.map(z => z.post)),
+                gain: taAvg(pr.map(z => z.gain)), full: list.filter(z => z.full).length, hi: pr.filter(z => z.gain >= .7).length, mid: pr.filter(z => z.gain >= .3 && z.gain < .7).length, lo: pr.filter(z => z.gain < .3).length }; };
+            units.forEach(x => x.st = stat(people.map(p => p.u[x.u.id])));
+            const all = stat(people.flatMap(p => Object.values(p.u)));
+            return { courseId, course, room, units, results, roster, people, all, stat };
+        }
+        function exPlan(c) {
+            const T = EX.types, s = [];
+            if (T.has('overview')) s.push(['สรุปภาพรวม', 'KPI · ระดับ N-Gain · กราฟ']);
+            if (T.has('units')) s.push(['สรุปรายหน่วย', `${c.units.length} หน่วย`]);
+            if (T.has('detail')) c.units.forEach(x => s.push([exSheetName(x), `สอบก่อน ${x.st.preN} · หลัง ${x.st.postN} · ครบคู่ ${x.st.pairN} คน`]));
+            if (T.has('people')) s.push(['พัฒนาการรายบุคคล', `${c.people.length} คน`]);
+            if (T.has('raw')) s.push(['ข้อมูลผลสอบทั้งหมด', `${c.results.length} รายการ`]);
+            if (T.has('answers')) s.push(['คำตอบรายข้อ', `${c.results.reduce((t, r) => t + (r.answers || []).length, 0)} แถว`]);
+            return s;
+        }
+        function exPreview() {
+            const pv = document.getElementById('ex-preview'); if (!pv) return;
+            const c = exCtx(), plan = exPlan(c), btn = document.getElementById('ex-btn');
+            const kpi = (v, l, cls) => `<div class="bg-white rounded-xl border border-slate-200 p-2"><div class="font-game text-lg ${cls}">${v}</div><div class="text-[10px] text-slate-500">${l}</div></div>`;
+            document.getElementById('ex-kpis').innerHTML = kpi(c.people.length, 'นักเรียน', 'text-slate-800') + kpi(c.results.length, 'ผลสอบ (ครั้ง)', 'text-sky-700') + kpi(c.all.pairN, 'คู่คะแนนครบ', 'text-emerald-700');
+            const why = !c.units.length ? 'กรุณาเลือกหน่วยการเรียนรู้อย่างน้อย 1 หน่วย' : !plan.length ? 'กรุณาเลือกข้อมูลที่ต้องการอย่างน้อย 1 รายการ' : '';
+            pv.innerHTML = why ? `<div class="text-amber-700 bg-amber-50 border border-amber-200 rounded-lg p-2">⚠️ ${why}</div>`
+                : plan.map(([n, d], i) => `<div class="ex-sheet"><i>Sheet ${i + 1}</i><b class="text-slate-800">${esc(n)}</b><span class="text-slate-400 ml-auto text-[11px]">${esc(d)}</span></div>`).join('')
+                + (c.results.length ? '' : '<div class="mt-2 text-amber-700">⚠️ ยังไม่มีผลสอบตามเงื่อนไขที่เลือก (ไฟล์จะมีเฉพาะรายชื่อนักเรียน)</div>');
+            if (btn) btn.disabled = !!why || EX.busy;
+        }
 
-            const worksheet = XLSX.utils.json_to_sheet(exportRows);
-            const workbook = XLSX.utils.book_new();
-            XLSX.utils.book_append_sheet(workbook, worksheet, 'รายงานผลสอบ');
+        // ---------- ไลบรารีและสไตล์ Excel ----------
+        let _exLib = null;
+        function exLoadLib() {
+            if (window.ExcelJS) return Promise.resolve(window.ExcelJS);
+            return _exLib = _exLib || new Promise((ok, no) => {
+                const s = document.createElement('script'); s.src = 'https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js';
+                s.onload = () => window.ExcelJS ? ok(window.ExcelJS) : no(new Error('ExcelJS'));
+                s.onerror = () => { _exLib = null; s.remove(); no(new Error('โหลด ExcelJS ไม่สำเร็จ')); };
+                document.head.appendChild(s);
+            });
+        }
+        const EXF = 'Tahoma', EXC = { head: 'FF047857', group: 'FF065F46', pre: 'FFB45309', post: 'FF047857', gain: 'FF4338CA', zebra: 'FFF8FAFC', sum: 'FFECFDF5', line: 'FFCBD5E1', title: 'FF065F46', muted: 'FF64748B' };
+        const exFill = c => ({ type: 'pattern', pattern: 'solid', fgColor: { argb: c } });
+        const exLine = { style: 'thin', color: { argb: EXC.line } };
+        const exBorder = { top: exLine, left: exLine, bottom: exLine, right: exLine };
+        const exDate = t => { if (!t) return null; const d = new Date(t); return isNaN(d) ? null : new Date(d.getTime() - d.getTimezoneOffset() * 60000); };
+        const exF = (formula, result) => ({ formula, result: result == null ? '' : result });
+        const exCol = n => { let s = ''; for (; n > 0; n = Math.floor((n - 1) / 26)) s = String.fromCharCode(65 + (n - 1) % 26) + s; return s; };
+        const exClip = v => typeof v === 'string' && v.length > 32000 ? v.slice(0, 32000) + '…' : v;
+        function exTitle(ws, title, sub, ncol) {
+            ws.mergeCells(1, 1, 1, ncol); const t = ws.getCell(1, 1); t.value = title; t.font = { name: EXF, size: 14, bold: true, color: { argb: EXC.title } }; ws.getRow(1).height = 26;
+            if (sub) { ws.mergeCells(2, 1, 2, ncol); const d = ws.getCell(2, 1); d.value = sub; d.font = { name: EXF, size: 9, color: { argb: EXC.muted } }; d.alignment = { wrapText: true, vertical: 'top' }; ws.getRow(2).height = 30; }
+        }
+        // ตาราง: cols = [{ h, w, fmt, al, wrap, hf }] · rows = [[ค่า | {formula,result}]] · คืนค่าแถวสุดท้าย
+        function exTable(ws, r0, cols, rows, opt = {}) {
+            const c0 = opt.c0 || 1, hr = ws.getRow(r0);
+            cols.forEach((c, i) => {
+                const cell = hr.getCell(c0 + i); cell.value = c.h; cell.font = { name: EXF, bold: true, size: 10, color: { argb: 'FFFFFFFF' } };
+                cell.fill = exFill(c.hf || EXC.head); cell.alignment = { vertical: 'middle', horizontal: 'center', wrapText: true }; cell.border = exBorder;
+                if (c.w) { const col = ws.getColumn(c0 + i); col.width = Math.max(col.width || 0, c.w); }
+            });
+            hr.height = opt.hh || 32;
+            rows.forEach((row, k) => {
+                const rr = ws.getRow(r0 + 1 + k), last = opt.sumRows && k >= rows.length - opt.sumRows;
+                row.forEach((v, i) => {
+                    const c = cols[i] || {}, cell = rr.getCell(c0 + i); cell.value = v == null || v === '' ? null : exClip(v);
+                    if (c.fmt) cell.numFmt = c.fmt;
+                    cell.font = { name: EXF, size: 10, bold: !!last };
+                    cell.border = exBorder;
+                    cell.alignment = { vertical: 'middle', horizontal: c.al || (typeof v === 'string' && !/^[–-]$/.test(v) ? 'left' : 'center'), wrapText: !!c.wrap };
+                    if (last) cell.fill = exFill(EXC.sum); else if (k % 2) cell.fill = exFill(EXC.zebra);
+                });
+            });
+            if (opt.filter && rows.length) ws.autoFilter = { from: { row: r0, column: c0 }, to: { row: r0 + rows.length - (opt.sumRows || 0), column: c0 + cols.length - 1 } };
+            return r0 + rows.length;
+        }
+        function exGroupRow(ws, r, groups) { // groups = [[จากคอลัมน์, ถึงคอลัมน์, ข้อความ, สี]]
+            groups.forEach(([a, b, txt, color]) => { if (b > a) ws.mergeCells(r, a, r, b); const c = ws.getCell(r, a); c.value = txt; c.font = { name: EXF, bold: true, size: 10, color: { argb: 'FFFFFFFF' } };
+                c.fill = exFill(color || EXC.group); c.alignment = { horizontal: 'center', vertical: 'middle' }; for (let k = a; k <= b; k++) ws.getCell(r, k).border = exBorder; });
+            ws.getRow(r).height = 22;
+        }
+        function exNote(ws, r, lines, ncol) {
+            lines.forEach((t, i) => { ws.mergeCells(r + i, 1, r + i, ncol); const c = ws.getCell(r + i, 1); c.value = t; c.font = { name: EXF, size: 9, color: { argb: EXC.muted }, bold: i === 0 }; c.alignment = { wrapText: true, vertical: 'top' }; });
+            return r + lines.length;
+        }
 
-            const fileName = `รายงานผลสอบ_ครูคณิศร_${new Date().toISOString().slice(0, 10)}.xlsx`;
-            XLSX.writeFile(workbook, fileName);
+        // ---------- กราฟ (วาดด้วย Chart.js แล้วฝังเป็นรูปภาพ) ----------
+        const exChartBg = { id: 'exBg', beforeDraw(ch) { const x = ch.ctx; x.save(); x.fillStyle = '#ffffff'; x.fillRect(0, 0, ch.width, ch.height); x.restore(); } };
+        // ป้ายค่าบนแท่ง: options.plugins.exLbl = { show, suffix, digits } (ค่าเริ่มต้น: แสดง, '%', 1 ตำแหน่ง)
+        const exChartLbl = { id: 'exLbl', afterDatasetsDraw(ch, _a, o) {
+            if (o && o.show === false) return;
+            const suf = o && o.suffix != null ? o.suffix : '%', dg = o && o.digits != null ? o.digits : 1, hor = ch.options.indexAxis === 'y';
+            const x = ch.ctx; x.save(); x.font = 'bold 11px Tahoma, sans-serif'; x.fillStyle = '#334155'; x.textAlign = hor ? 'left' : 'center';
+            ch.data.datasets.forEach((ds, i) => { if (ch.getDatasetMeta(i).hidden) return; ch.getDatasetMeta(i).data.forEach((el, k) => { const v = ds.data[k]; if (v == null) return; const t = v.toFixed(dg) + suf;
+                if (hor) x.fillText(t, el.x + 5, el.y + 4); else x.fillText(t, el.x, v < 0 ? el.y + 14 : el.y - 5); }); });
+            x.restore(); } };
+        function exChartPng(cfg, w = 760, h = 360) {
+            if (typeof Chart === 'undefined') return null;
+            const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+            cv.style.cssText = `position:fixed;left:-10000px;top:0;width:${w}px;height:${h}px;pointer-events:none`;
+            document.body.appendChild(cv);
+            try {
+                const ch = new Chart(cv, { ...cfg, plugins: [exChartBg, exChartLbl], options: { ...cfg.options, responsive: false, animation: false, devicePixelRatio: 2 } });
+                const url = ch.toBase64Image('image/png', 1); ch.destroy(); return url;
+            } catch (e) { console.warn('chart', e); return null; } finally { cv.remove(); }
+        }
+        function exCharts(c) {
+            const labels = c.units.map(x => `หน่วย ${x.no}`), r1 = v => v == null ? null : +(v * 100).toFixed(1);
+            const title = t => ({ display: true, text: t, font: { size: 15, weight: 'bold', family: 'Tahoma' }, color: '#0f172a', padding: { bottom: 12 } });
+            const pp = exChartPng({ type: 'bar', data: { labels, datasets: [
+                    { label: 'ก่อนเรียน (Pre-test)', data: c.units.map(x => r1(x.st.pre)), backgroundColor: '#f59e0b', borderRadius: 4 },
+                    { label: 'หลังเรียน (Post-test)', data: c.units.map(x => r1(x.st.post)), backgroundColor: '#10b981', borderRadius: 4 }] },
+                options: { plugins: { title: title('คะแนนเฉลี่ยก่อนเรียน–หลังเรียน รายหน่วย (%)'), legend: { position: 'bottom' } }, scales: { y: { min: 0, max: 110, ticks: { callback: v => v <= 100 ? v + '%' : '' } } } } });
+            const gains = c.units.map(x => r1(x.st.gain));
+            const gn = exChartPng({ type: 'bar', data: { labels: c.units.map(x => `หน่วย ${x.no} (n=${x.st.pairN})`), datasets: [{ label: 'N-Gain (%)', data: gains,
+                    backgroundColor: gains.map(g => g == null ? '#cbd5e1' : g >= 70 ? '#10b981' : g >= 30 ? '#6366f1' : '#f43f5e'), borderRadius: 4 }] },
+                options: { plugins: { title: title('พัฒนาการรายหน่วย (N-Gain) · สูง ≥70% · ปานกลาง 30–70% · ต่ำ <30%'), legend: { display: false } },
+                    scales: { y: { min: Math.min(0, ...gains.filter(g => g != null).map(g => Math.floor(g / 10) * 10 - 10)), max: 110, ticks: { callback: v => v <= 100 ? v + '%' : '' } } } } });
+            return { pp, gn };
+        }
 
-            showToast('ส่งออกไฟล์ Excel เรียบร้อยแล้ว!', 'success');
+        // ---------- ชีต: สรุปภาพรวม ----------
+        function exSheetOverview(wb, c, info) {
+            const ws = wb.addWorksheet('สรุปภาพรวม', { views: [{ showGridLines: false }], properties: { tabColor: { argb: 'FF059669' } } });
+            exTitle(ws, 'รายงานสรุปผลการเรียนรู้ (ภาพรวมรายวิชา)', info, 4);
+            const a = c.all, P = '0.00%';
+            const preP = c.people.filter(p => Object.values(p.u).some(z => z.pre != null)).length, postP = c.people.filter(p => Object.values(p.u).some(z => z.post != null)).length;
+            const pairP = c.people.filter(p => p.pairs).length, extra = c.people.filter(p => !p.inRoster).length;
+            let r = exTable(ws, 4, [{ h: 'ตัวชี้วัด', w: 40, al: 'left' }, { h: 'ค่า', w: 14, fmt: P }, { h: 'หมายเหตุ', w: 46, al: 'left', wrap: true }], [
+                ['จำนวนนักเรียนในรายงาน (คน)', c.people.length, extra ? `ตามรายชื่อ ${c.roster.length} คน + มีผลสอบแต่ไม่อยู่ในรายชื่อ ${extra} คน` : 'ตามรายชื่อผู้เรียนของรายวิชา/ห้องที่เลือก'],
+                ['จำนวนหน่วยการเรียนรู้ในรายงาน', c.units.length, c.units.map(x => `หน่วย ${x.no}`).join(', ')],
+                ['จำนวนผลสอบทั้งหมด (ครั้ง)', c.results.length, 'รวมการสอบซ้ำทุกครั้ง (ดูชีตข้อมูลผลสอบทั้งหมด)'],
+                ['นักเรียนที่สอบก่อนเรียนอย่างน้อย 1 หน่วย (คน)', preP, `ยังไม่สอบเลย ${c.people.length - preP} คน`],
+                ['นักเรียนที่สอบหลังเรียนอย่างน้อย 1 หน่วย (คน)', postP, `ยังไม่สอบเลย ${c.people.length - postP} คน`],
+                ['คะแนนเฉลี่ยก่อนเรียน', a.pre ?? '–', `จาก ${a.preN} ผลสอบ (นักเรียน × หน่วย)`],
+                ['คะแนนเฉลี่ยหลังเรียน', a.post ?? '–', `จาก ${a.postN} ผลสอบ (นักเรียน × หน่วย)`],
+                ['คะแนนเฉลี่ยก่อนเรียน (เฉพาะผู้มีคะแนนครบคู่)', a.pairPre ?? '–', 'ใช้เทียบกับหลังเรียนแบบคนเดียวกัน'],
+                ['คะแนนเฉลี่ยหลังเรียน (เฉพาะผู้มีคะแนนครบคู่)', a.pairPost ?? '–', a.pairPre != null ? `เพิ่มขึ้น ${((a.pairPost - a.pairPre) * 100).toFixed(2)} จุดร้อยละ` : ''],
+                ['N-Gain เฉลี่ย', a.gain ?? '–', a.gain == null ? 'ยังไม่มีผู้เรียนที่มีคะแนนครบคู่' : `ระดับ${exLevel(a.gain)} · คำนวณจาก ${a.pairN} คู่คะแนน (นักเรียน ${pairP} คน)`],
+                ['จำนวนคู่คะแนนที่ใช้คำนวณ N-Gain', a.pairN, a.full ? `ไม่นำมาคำนวณ ${a.full} คู่ เพราะก่อนเรียนได้เต็ม 100%` : 'นับเฉพาะผู้ที่มีทั้งคะแนนก่อนเรียนและหลังเรียนในหน่วยเดียวกัน']]);
+            [5, 6, 7, 8, 9, 15].forEach(k => ws.getCell(k, 2).numFmt = '#,##0'); // แถวที่เป็นจำนวน (ไม่ใช่ร้อยละ)
+            r = exTable(ws, r + 2, [{ h: 'ระดับพัฒนาการ (N-Gain)' }, { h: 'จำนวนคู่คะแนน', fmt: '#,##0' }, { h: 'ร้อยละ' }], [
+                ['สูง (g ≥ 0.70)', a.hi, a.pairN ? a.hi / a.pairN : '–'], ['ปานกลาง (0.30 ≤ g < 0.70)', a.mid, a.pairN ? a.mid / a.pairN : '–'],
+                ['ต่ำ (g < 0.30)', a.lo, a.pairN ? a.lo / a.pairN : '–'], ['รวม', a.pairN, a.pairN ? 1 : '–']], { sumRows: 1 });
+            for (let k = r - 3; k <= r; k++) ws.getCell(k, 3).numFmt = P;
+            const rooms = [...new Set(c.people.map(p => p.room))];
+            if (rooms.length > 1) {
+                const rows = rooms.map(rm => { const ps = c.people.filter(p => p.room === rm), s = c.stat(ps.flatMap(p => Object.values(p.u))); return [rm, ps.length, s.pre ?? '–', s.post ?? '–', s.pairN, s.gain ?? '–', exLevel(s.gain) || '–']; });
+                rows.push(['รวมทุกห้อง', c.people.length, a.pre ?? '–', a.post ?? '–', a.pairN, a.gain ?? '–', exLevel(a.gain) || '–']);
+                r = exTable(ws, r + 2, [{ h: 'เปรียบเทียบรายห้อง' }, { h: 'นักเรียน (คน)', fmt: '#,##0' }, { h: 'ก่อนเรียนเฉลี่ย', fmt: P }, { h: 'หลังเรียนเฉลี่ย', fmt: P }, { h: 'คู่ครบ (ใช้คำนวณ)', fmt: '#,##0', w: 14 }, { h: 'N-Gain เฉลี่ย', fmt: P, w: 14 }, { h: 'ระดับ', w: 12 }], rows, { sumRows: 1 });
+            }
+            r = exNote(ws, r + 2, ['วิธีคำนวณ',
+                '• คะแนนร้อยละ = คะแนนที่ได้ ÷ คะแนนเต็ม · ก่อนเรียนใช้ผลสอบครั้งแรก หลังเรียนใช้ผลสอบครั้งล่าสุดของแต่ละหน่วย',
+                '• N-Gain (Hake, 1998) = (หลังเรียน − ก่อนเรียน) ÷ (100% − ก่อนเรียน) คำนวณรายคนรายหน่วย แล้วหาค่าเฉลี่ย',
+                '• คำนวณเฉพาะผู้เรียนที่มีคะแนนก่อนเรียนและหลังเรียนครบคู่ในหน่วยเดียวกันเท่านั้น (ผู้ที่ก่อนเรียนได้ 100% หารไม่ได้ จึงไม่นำมาคำนวณ)',
+                '• เกณฑ์: สูง ≥ 0.70 · ปานกลาง 0.30–0.69 · ต่ำ < 0.30'], 3);
+            // กราฟอยู่ด้านขวาของตาราง (ถัดจากตารางรายห้องถ้ามี)
+            if (c.units.length) { const imgs = exCharts(c); let row = 3;
+                [imgs.pp, imgs.gn].filter(Boolean).forEach(url => { const id = wb.addImage({ base64: url, extension: 'png' }); ws.addImage(id, { tl: { col: rooms.length > 1 ? 7.3 : 3.3, row }, ext: { width: 640, height: 303 } }); row += 16; }); }
+            return ws;
+        }
+
+        // ---------- ชีต: สรุปรายหน่วย ----------
+        function exSheetUnits(wb, c, info) {
+            const ws = wb.addWorksheet('สรุปรายหน่วย', { views: [{ state: 'frozen', ySplit: 4, showGridLines: false }], properties: { tabColor: { argb: 'FF0EA5E9' } } });
+            exTitle(ws, 'สรุปคะแนนสอบรายหน่วยการเรียนรู้', info, 16);
+            const P = '0.00%', N = '#,##0', d = v => v ?? '–';
+            const row = (lbl, name, s) => [lbl, name, s.preN, d(s.pre), s.postN, d(s.post), s.pairN, d(s.pairPre), d(s.pairPost), s.pairPre != null ? s.pairPost - s.pairPre : '–', d(s.gain), exLevel(s.gain) || '–', s.hi, s.mid, s.lo, s.full];
+            const rows = c.units.map(x => row(`หน่วยที่ ${x.no}`, x.name, x.st));
+            rows.push(row('รวมทุกหน่วย', `${c.units.length} หน่วย`, c.all));
+            exTable(ws, 4, [{ h: 'หน่วย', w: 12 }, { h: 'ชื่อหน่วยการเรียนรู้', w: 38, wrap: true }, { h: 'สอบก่อนเรียน (คน)', w: 11, fmt: N, hf: EXC.pre }, { h: 'ก่อนเรียน เฉลี่ย', w: 11, fmt: P, hf: EXC.pre },
+                { h: 'สอบหลังเรียน (คน)', w: 11, fmt: N, hf: EXC.post }, { h: 'หลังเรียน เฉลี่ย', w: 11, fmt: P, hf: EXC.post }, { h: 'คะแนนครบคู่ (คน) ที่ใช้คำนวณ', w: 13, fmt: N, hf: EXC.gain },
+                { h: 'ก่อนเรียน (เฉพาะคู่)', w: 11, fmt: P, hf: EXC.gain }, { h: 'หลังเรียน (เฉพาะคู่)', w: 11, fmt: P, hf: EXC.gain }, { h: 'ผลต่าง (จุด%)', w: 10, fmt: '+0.00%;-0.00%;0.00%', hf: EXC.gain },
+                { h: 'N-Gain เฉลี่ย', w: 11, fmt: P, hf: EXC.gain }, { h: 'ระดับ', w: 10, hf: EXC.gain }, { h: 'สูง (คน)', w: 8, fmt: N }, { h: 'ปานกลาง (คน)', w: 9, fmt: N }, { h: 'ต่ำ (คน)', w: 8, fmt: N },
+                { h: 'ไม่นำมาคำนวณ (ก่อนเรียน 100%)', w: 13, fmt: N }], rows, { sumRows: 1, hh: 44 });
+            exNote(ws, rows.length + 6, ['หมายเหตุ', '• "–" = ยังไม่มีข้อมูล · ค่าเฉลี่ยก่อน/หลังเรียนคิดจากทุกคนที่สอบ ส่วน N-Gain และผลต่างคิดเฉพาะผู้ที่มีคะแนนครบคู่',
+                '• แถว "รวมทุกหน่วย" เฉลี่ยจากทุกคู่ (นักเรียน × หน่วย) · รายละเอียดรายคนอยู่ในชีตของแต่ละหน่วย'], 12);
+            return ws;
+        }
+
+        // ---------- ชีต: รายละเอียดรายหน่วย ----------
+        function exSheetUnitDetail(wb, c, x, info) {
+            const ws = wb.addWorksheet(exSheetName(x), { views: [{ state: 'frozen', xSplit: 3, ySplit: 5 }], properties: { tabColor: { argb: 'FFF59E0B' } } });
+            const s = x.st, nq = (x.u.questions && x.u.questions.length) || x.u.questionCount || 0;
+            exTitle(ws, `หน่วยที่ ${x.no}: ${x.name}`, `${info} · ข้อสอบ ${nq} ข้อ · เวลา ${x.u.timeLimitMinutes || 20} นาที\nสอบก่อนเรียน ${s.preN} คน (เฉลี่ย ${exPctTxt(s.pre)}) · สอบหลังเรียน ${s.postN} คน (เฉลี่ย ${exPctTxt(s.post)}) · คะแนนครบคู่ ${s.pairN} คน · N-Gain เฉลี่ย ${exPctTxt(s.gain)}${s.gain != null ? ` (${exLevel(s.gain)})` : ''}`, 21);
+            ws.getRow(2).height = 34;
+            exGroupRow(ws, 4, [[1, 5, 'ข้อมูลนักเรียน'], [6, 11, 'สอบก่อนเรียน (Pre-test) · ครั้งแรก', EXC.pre], [12, 17, 'สอบหลังเรียน (Post-test) · ครั้งล่าสุด', EXC.post], [18, 21, 'พัฒนาการ', EXC.gain]]);
+            const P = '0.00%', DT = 'dd/mm/yyyy hh:mm', M = '0.0', r0 = 5;
+            const rows = c.people.map((p, i) => {
+                const z = p.u[x.u.id], R = r0 + 1 + i, a = z.a, b = z.b;
+                const note = [!a && !b ? 'ยังไม่ได้สอบ' : !a ? 'ยังไม่สอบก่อนเรียน' : !b ? 'ยังไม่สอบหลังเรียน' : '', z.full ? 'ก่อนเรียนได้เต็ม จึงไม่คำนวณ N-Gain' : '', z.preN > 1 ? `สอบก่อนเรียน ${z.preN} ครั้ง` : '', z.postN > 1 ? `สอบหลังเรียน ${z.postN} ครั้ง` : '', p.inRoster ? '' : 'ไม่อยู่ในรายชื่อรายวิชา'].filter(Boolean).join(' · ');
+                return [i + 1, p.id, p.name, p.room, p.no,
+                    a ? Number(a.score) : null, a ? Number(a.total) : null, exF(`IF(AND(ISNUMBER(F${R}),ISNUMBER(G${R}),N(G${R})>0),F${R}/G${R},"")`, z.pre), a ? +(a.timeTaken / 60).toFixed(1) : null, a ? exDate(a.timestamp) : null, z.preN || null,
+                    b ? Number(b.score) : null, b ? Number(b.total) : null, exF(`IF(AND(ISNUMBER(L${R}),ISNUMBER(M${R}),N(M${R})>0),L${R}/M${R},"")`, z.post), b ? +(b.timeTaken / 60).toFixed(1) : null, b ? exDate(b.timestamp) : null, z.postN || null,
+                    exF(`IF(AND(ISNUMBER(H${R}),ISNUMBER(N${R})),N${R}-H${R},"")`, z.pre != null && z.post != null ? z.post - z.pre : null),
+                    exF(`IF(AND(ISNUMBER(H${R}),ISNUMBER(N${R})),IF(H${R}<1,(N${R}-H${R})/(1-H${R}),""),"")`, z.gain),
+                    exF(`IF(ISNUMBER(S${R}),IF(S${R}>=0.7,"สูง",IF(S${R}>=0.3,"ปานกลาง","ต่ำ")),"")`, exLevel(z.gain)), note];
+            });
+            const last = r0 + rows.length, rg = k => `${k}${r0 + 1}:${k}${Math.max(last, r0 + 1)}`;
+            const avg = (k, v) => exF(`IFERROR(AVERAGE(${rg(k)}),"–")`, v ?? '–'), cnt = (k, v) => exF(`COUNT(${rg(k)})`, v);
+            rows.push(['', '', 'ค่าเฉลี่ย', '', '', exF(`IFERROR(AVERAGE(${rg('F')}),"–")`, taAvg(c.people.map(p => p.u[x.u.id].a ? Number(p.u[x.u.id].a.score) : null)) ?? '–'), '', avg('H', s.pre), '', '', '',
+                exF(`IFERROR(AVERAGE(${rg('L')}),"–")`, taAvg(c.people.map(p => p.u[x.u.id].b ? Number(p.u[x.u.id].b.score) : null)) ?? '–'), '', avg('N', s.post), '', '', '',
+                avg('R', s.pairPre != null ? s.pairPost - s.pairPre : null), avg('S', s.gain), exLevel(s.gain) || '', '']);
+            rows.push(['', '', 'จำนวนที่ใช้คำนวณ (คน)', '', '', '', '', cnt('H', s.preN), '', '', '', '', '', cnt('N', s.postN), '', '', '', cnt('R', s.pairN), cnt('S', s.pairN), '', s.full ? `ไม่คำนวณ ${s.full} คน (ก่อนเรียน 100%)` : '']);
+            exTable(ws, r0, [{ h: 'ลำดับ', w: 6 }, { h: 'รหัสนักเรียน', w: 13 }, { h: 'ชื่อ-นามสกุล', w: 26, al: 'left' }, { h: 'ชั้น/ห้อง', w: 9 }, { h: 'เลขที่', w: 6 },
+                { h: 'คะแนน', w: 8, hf: EXC.pre }, { h: 'เต็ม', w: 7, hf: EXC.pre }, { h: 'ร้อยละ', w: 9, fmt: P, hf: EXC.pre }, { h: 'เวลา (นาที)', w: 8, fmt: M, hf: EXC.pre }, { h: 'วันที่สอบ', w: 16, fmt: DT, hf: EXC.pre }, { h: 'สอบ (ครั้ง)', w: 7, hf: EXC.pre },
+                { h: 'คะแนน', w: 8, hf: EXC.post }, { h: 'เต็ม', w: 7, hf: EXC.post }, { h: 'ร้อยละ', w: 9, fmt: P, hf: EXC.post }, { h: 'เวลา (นาที)', w: 8, fmt: M, hf: EXC.post }, { h: 'วันที่สอบ', w: 16, fmt: DT, hf: EXC.post }, { h: 'สอบ (ครั้ง)', w: 7, hf: EXC.post },
+                { h: 'ผลต่าง (จุด%)', w: 10, fmt: '+0.00%;-0.00%;0.00%', hf: EXC.gain }, { h: 'N-Gain', w: 9, fmt: P, hf: EXC.gain }, { h: 'ระดับ', w: 9, hf: EXC.gain }, { h: 'หมายเหตุ', w: 34, al: 'left', wrap: true, hf: EXC.gain }],
+                rows, { filter: true, sumRows: 2 });
+            ws.getCell(last + 1, 6).numFmt = '0.00'; ws.getCell(last + 1, 12).numFmt = '0.00';
+            // วิเคราะห์รายหัวข้อ (จากผลสอบที่ใช้ในรายงาน)
+            const tag = {};
+            c.people.forEach(p => { const z = p.u[x.u.id]; [['pre', z.a], ['post', z.b]].forEach(([t, r]) => r && (r.answers || []).forEach(an => { const k = exUn(an.tag) || 'ทั่วไป', g = tag[k] = tag[k] || { pre: [0, 0], post: [0, 0] }; g[t][0] += an.isCorrect ? 1 : 0; g[t][1]++; })); });
+            const tags = Object.entries(tag);
+            if (tags.length) {
+                const t0 = last + 5, rows2 = tags.map(([k, g]) => { const a = g.pre[1] ? g.pre[0] / g.pre[1] : null, b = g.post[1] ? g.post[0] / g.post[1] : null;
+                    return [k, g.pre[0], g.pre[1], a ?? '–', g.post[0], g.post[1], b ?? '–', a != null && b != null ? b - a : '–', b == null ? '' : b < .6 ? 'ควรสอนซ่อมเสริม' : b >= .8 ? 'ดี' : 'พอใช้']; })
+                    .sort((p, q) => (typeof p[6] === 'number' ? p[6] : 2) - (typeof q[6] === 'number' ? q[6] : 2));
+                const tc = ws.getCell(t0 - 1, 3); tc.value = 'วิเคราะห์ผลรายหัวข้อ (ข้อสอบที่ตั้ง "หัวข้อย่อย" ไว้)'; tc.font = { name: EXF, bold: true, size: 11, color: { argb: EXC.title } };
+                exTable(ws, t0, [{ h: 'หัวข้อ', al: 'left' }, { h: 'ก่อน: ตอบถูก (ข้อ)', hf: EXC.pre }, { h: 'ก่อน: ทั้งหมด (ข้อ)', hf: EXC.pre }, { h: 'ก่อน: ร้อยละ', fmt: P, hf: EXC.pre },
+                    { h: 'หลัง: ตอบถูก (ข้อ)', hf: EXC.post }, { h: 'หลัง: ทั้งหมด (ข้อ)', hf: EXC.post }, { h: 'หลัง: ร้อยละ', fmt: P, hf: EXC.post }, { h: 'เปลี่ยนแปลง', fmt: '+0.00%;-0.00%;0.00%', hf: EXC.gain }, { h: 'ข้อเสนอแนะ', hf: EXC.gain }], rows2, { c0: 3, hh: 36 });
+            }
+            ws.pageSetup = { orientation: 'landscape', fitToPage: true, fitToWidth: 1, fitToHeight: 0, paperSize: 9 };
+            ws.pageSetup.printTitlesRow = '4:5';
+            return ws;
+        }
+
+        // ---------- ชีต: เปรียบเทียบพัฒนาการรายบุคคล ----------
+        function exSheetPeople(wb, c, info) {
+            const ws = wb.addWorksheet('พัฒนาการรายบุคคล', { views: [{ state: 'frozen', xSplit: 3, ySplit: 5 }], properties: { tabColor: { argb: 'FF6366F1' } } });
+            const base = 10, nU = c.units.length, ncol = base + nU * 3;
+            exTitle(ws, 'เปรียบเทียบพัฒนาการรายบุคคล (Pre-test / Post-test)', `${info} · ค่าเฉลี่ยของนักเรียนแต่ละคนคิดจากหน่วยที่มีคะแนน · N-Gain รวมเฉพาะหน่วยที่มีคะแนนครบคู่`, Math.max(ncol, 10));
+            exGroupRow(ws, 4, [[1, 5, 'ข้อมูลนักเรียน'], [6, 10, 'ภาพรวมทุกหน่วย', EXC.gain], ...c.units.map((x, i) => [base + 1 + i * 3, base + 3 + i * 3, `หน่วยที่ ${x.no}`, i % 2 ? EXC.group : EXC.head])]);
+            const P = '0.00%', r0 = 5;
+            const cols = [{ h: 'ลำดับ', w: 6 }, { h: 'รหัสนักเรียน', w: 13 }, { h: 'ชื่อ-นามสกุล', w: 26, al: 'left' }, { h: 'ชั้น/ห้อง', w: 9 }, { h: 'เลขที่', w: 6 },
+                { h: 'ก่อนเรียน (เฉลี่ย)', w: 10, fmt: P, hf: EXC.pre }, { h: 'หลังเรียน (เฉลี่ย)', w: 10, fmt: P, hf: EXC.post }, { h: 'N-Gain (เฉลี่ย)', w: 10, fmt: P, hf: EXC.gain }, { h: 'ระดับ', w: 9, hf: EXC.gain }, { h: 'หน่วยที่ครบคู่', w: 9, hf: EXC.gain }];
+            c.units.forEach(x => cols.push({ h: 'ก่อน', w: 9, fmt: P, hf: EXC.pre }, { h: 'หลัง', w: 9, fmt: P, hf: EXC.post }, { h: 'N-Gain', w: 9, fmt: P, hf: EXC.gain }));
+            const L = i => exCol(base + 1 + i * 3), Lp = i => exCol(base + 2 + i * 3), Lg = i => exCol(base + 3 + i * 3);
+            const list = f => c.units.map((_, i) => `${f(i)}#`).join(',');
+            const rows = c.people.map((p, k) => {
+                const R = r0 + 1 + k, refs = f => list(f).replace(/#/g, R);
+                const row = [k + 1, p.id, p.name, p.room, p.no,
+                    nU ? exF(`IFERROR(AVERAGE(${refs(L)}),"")`, p.pre) : null, nU ? exF(`IFERROR(AVERAGE(${refs(Lp)}),"")`, p.post) : null, nU ? exF(`IFERROR(AVERAGE(${refs(Lg)}),"")`, p.gain) : null,
+                    exF(`IF(ISNUMBER(H${R}),IF(H${R}>=0.7,"สูง",IF(H${R}>=0.3,"ปานกลาง","ต่ำ")),"")`, exLevel(p.gain)), nU ? exF(`COUNT(${refs(Lg)})`, p.pairs) : 0];
+                c.units.forEach((x, i) => { const z = p.u[x.u.id]; row.push(z.pre, z.post, exF(`IF(AND(ISNUMBER(${L(i)}${R}),ISNUMBER(${Lp(i)}${R})),IF(${L(i)}${R}<1,(${Lp(i)}${R}-${L(i)}${R})/(1-${L(i)}${R}),""),"")`, z.gain)); });
+                return row;
+            });
+            const last = r0 + rows.length, rg = k => `${k}${r0 + 1}:${k}${Math.max(last, r0 + 1)}`;
+            const avgRow = ['', '', 'ค่าเฉลี่ย', '', ''], cntRow = ['', '', 'จำนวนที่ใช้คำนวณ (คน)', '', ''];
+            const body = rows.slice();
+            const colVals = idx => body.map(row => { const v = row[idx]; return v && typeof v === 'object' ? (v.result === '' ? null : v.result) : v; });
+            for (let i = 5; i < ncol; i++) {
+                const k = exCol(i + 1);
+                if (i === 8) { avgRow.push(''); cntRow.push(''); continue; }
+                if (i === 9) { avgRow.push(exF(`IFERROR(AVERAGE(${rg(k)}),"–")`, taAvg(colVals(i)) ?? '–')); cntRow.push(''); continue; }
+                const vs = colVals(i).filter(v => typeof v === 'number');
+                avgRow.push(exF(`IFERROR(AVERAGE(${rg(k)}),"–")`, vs.length ? taAvg(vs) : '–')); cntRow.push(exF(`COUNT(${rg(k)})`, vs.length));
+            }
+            avgRow[8] = exLevel(taAvg(colVals(7).filter(v => typeof v === 'number'))) || '';
+            rows.push(avgRow, cntRow);
+            exTable(ws, r0, cols, rows, { filter: true, sumRows: 2, hh: 36 });
+            ws.getCell(last + 1, 10).numFmt = '0.0';
+            exNote(ws, last + 4, ['คำอธิบาย', ...c.units.map(x => `หน่วยที่ ${x.no} = ${x.name}`), '• ช่องว่าง = ยังไม่มีคะแนน · N-Gain = (หลัง − ก่อน) ÷ (1 − ก่อน) คิดเฉพาะเมื่อมีคะแนนครบคู่และก่อนเรียนไม่เต็ม 100%'], 10);
+            ws.pageSetup = { orientation: 'landscape', fitToPage: true, fitToWidth: 1, fitToHeight: 0, paperSize: 9 };
+            return ws;
+        }
+
+        // ---------- ชีต: Raw Data ----------
+        function exSheetRaw(wb, c) {
+            const ws = wb.addWorksheet('ข้อมูลผลสอบทั้งหมด', { views: [{ state: 'frozen', ySplit: 1 }], properties: { tabColor: { argb: 'FF64748B' } } });
+            const unitOf = new Map(c.units.map(x => [x.u.id, x])), seq = {}, used = new Set();
+            c.people.forEach(p => Object.values(p.u).forEach(z => { if (z.a) used.add(z.a); if (z.b) used.add(z.b); }));
+            const courseTxt = c.course ? exUn(courseLabel(c.course)) : '';
+            const rows = c.results.map((r, i) => {
+                const x = unitOf.get(r.unitId), k = `${r.uid}|${r.unitId}|${r.examType}`; seq[k] = (seq[k] || 0) + 1;
+                const ans = r.answers || [], d = new Date(r.timestamp);
+                return [i + 1, r.rid ?? '', exUn(r.studentId), exUn(r.studentName), exUn(r.studentClass), exUn(r.studentNumber), courseTxt, x ? x.no : '', x ? x.name : r.unitId,
+                    r.examType === 'pre' ? 'ก่อนเรียน (Pre-test)' : r.examType === 'post' ? 'หลังเรียน (Post-test)' : String(r.examType ?? ''), seq[k], used.has(r) ? (r.examType === 'pre' ? 'ใช้ (ครั้งแรก)' : 'ใช้ (ครั้งล่าสุด)') : '',
+                    Number(r.score), Number(r.total), r.total ? Number(r.score) / Number(r.total) : null, Number(r.timeTaken) || 0, (Number(r.timeTaken) || 0) / 86400, r.tabSwitchCount || 0,
+                    ans.length, ans.filter(a => a.isCorrect).length, exDate(r.timestamp), isNaN(d) ? '' : d.toLocaleString('th-TH'), String(r.timestamp ?? ''), r.uid ?? ''];
+            });
+            exTable(ws, 1, [{ h: 'ลำดับ', w: 7 }, { h: 'รหัสผลสอบ', w: 12 }, { h: 'รหัสนักเรียน', w: 13 }, { h: 'ชื่อ-นามสกุล', w: 26, al: 'left' }, { h: 'ชั้น/ห้อง', w: 9 }, { h: 'เลขที่', w: 7 },
+                { h: 'รายวิชา', w: 30, al: 'left' }, { h: 'หน่วยที่', w: 7 }, { h: 'หน่วยการเรียนรู้', w: 30, al: 'left' }, { h: 'ประเภทการสอบ', w: 18 }, { h: 'ครั้งที่สอบ', w: 8 }, { h: 'ใช้ในรายงาน', w: 15 },
+                { h: 'คะแนนที่ได้', w: 9 }, { h: 'คะแนนเต็ม', w: 9 }, { h: 'ร้อยละ', w: 9, fmt: '0.00%' }, { h: 'เวลาที่ใช้ (วินาที)', w: 10, fmt: '#,##0' }, { h: 'เวลาที่ใช้ (นาที:วินาที)', w: 11, fmt: '[m]:ss' },
+                { h: 'สลับหน้าจอ (ครั้ง)', w: 9 }, { h: 'จำนวนข้อที่ตอบ', w: 9 }, { h: 'ตอบถูก (ข้อ)', w: 9 }, { h: 'วันเวลาที่สอบ', w: 17, fmt: 'dd/mm/yyyy hh:mm:ss' }, { h: 'วันที่สอบ (พ.ศ.)', w: 22 },
+                { h: 'Timestamp ต้นฉบับ', w: 26 }, { h: 'User ID', w: 38 }], rows, { filter: true, hh: 36 });
+            return ws;
+        }
+        function exSheetAnswers(wb, c) {
+            const ws = wb.addWorksheet('คำตอบรายข้อ', { views: [{ state: 'frozen', ySplit: 1 }], properties: { tabColor: { argb: 'FF94A3B8' } } });
+            const unitOf = new Map(c.units.map(x => [x.u.id, x])), seq = {}, rows = [];
+            const TYPE = { choice: 'ปรนัย', subjective: 'อัตนัย', coding: 'เขียนโค้ด' };
+            c.results.forEach(r => {
+                const x = unitOf.get(r.unitId), k = `${r.uid}|${r.unitId}|${r.examType}`; seq[k] = (seq[k] || 0) + 1;
+                (r.answers || []).forEach((an, i) => {
+                    const g = an.grade && Array.isArray(an.grade.results) ? an.grade.results : null;
+                    rows.push([rows.length + 1, r.rid ?? '', exUn(r.studentId), exUn(r.studentName), exUn(r.studentClass), x ? x.no : '', r.examType === 'pre' ? 'ก่อนเรียน' : 'หลังเรียน', seq[k], i + 1,
+                        an.questionId ?? '', TYPE[an.type] || exUn(an.type || ''), exUn(an.tag || ''), exPlain(an.questionText), exUn(an.userChoice ?? ''), an.isCorrect ? 'ถูก' : 'ผิด',
+                        g ? `${g.filter(t => t.ok).length}/${g.length}` : '', exDate(r.timestamp)]);
+                });
+            });
+            exTable(ws, 1, [{ h: 'ลำดับ', w: 7 }, { h: 'รหัสผลสอบ', w: 12 }, { h: 'รหัสนักเรียน', w: 13 }, { h: 'ชื่อ-นามสกุล', w: 24, al: 'left' }, { h: 'ชั้น/ห้อง', w: 9 }, { h: 'หน่วยที่', w: 7 },
+                { h: 'ประเภทการสอบ', w: 11 }, { h: 'ครั้งที่สอบ', w: 8 }, { h: 'ข้อที่', w: 6 }, { h: 'รหัสข้อสอบ', w: 14 }, { h: 'ประเภทข้อ', w: 10 }, { h: 'หัวข้อย่อย', w: 16, al: 'left' },
+                { h: 'โจทย์', w: 50, al: 'left' }, { h: 'คำตอบของนักเรียน', w: 40, al: 'left' }, { h: 'ผล', w: 6 }, { h: 'Test Case ผ่าน', w: 10 }, { h: 'วันเวลาที่สอบ', w: 17, fmt: 'dd/mm/yyyy hh:mm' }], rows, { filter: true, hh: 36 });
+            return ws;
+        }
+
+        // ---------- ปุ่มดาวน์โหลด ----------
+        async function exportToExcel() {
+            if (EX.busy) return;
+            if (!EX.types) exRender(false);
+            const c = exCtx(), T = EX.types;
+            if (!c.course) { showToast('กรุณาเลือกรายวิชา', 'warning'); return; }
+            if (!c.units.length) { showToast('กรุณาเลือกหน่วยการเรียนรู้อย่างน้อย 1 หน่วย', 'warning'); return; }
+            if (!T.size) { showToast('กรุณาเลือกข้อมูลที่ต้องการส่งออกอย่างน้อย 1 รายการ', 'warning'); return; }
+            if (!c.people.length && !c.results.length) { showToast('ไม่พบนักเรียนหรือผลสอบตามเงื่อนไขที่เลือก', 'warning'); return; }
+            const btn = document.getElementById('ex-btn'), html = btn ? btn.innerHTML : '';
+            EX.busy = true; if (btn) { btn.disabled = true; btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-2"></i> กำลังสร้างไฟล์...'; }
+            try {
+                const ExcelJS = await exLoadLib();
+                const wb = new ExcelJS.Workbook();
+                wb.creator = 'PKW Python Adventure'; wb.created = new Date(); wb.calcProperties.fullCalcOnLoad = true;
+                const roomTxt = c.room === 'ALL' ? 'ทุกห้องเรียน' : `ห้อง ${c.room}`;
+                const info = `${exUn(courseLabel(c.course))} · ${roomTxt} · ส่งออกเมื่อ ${new Date().toLocaleString('th-TH')}`;
+                if (T.has('overview')) exSheetOverview(wb, c, info);
+                if (T.has('units')) exSheetUnits(wb, c, info);
+                if (T.has('detail')) c.units.forEach(x => exSheetUnitDetail(wb, c, x, info));
+                if (T.has('people')) exSheetPeople(wb, c, info);
+                if (T.has('raw')) exSheetRaw(wb, c);
+                if (T.has('answers')) exSheetAnswers(wb, c);
+                const buf = await wb.xlsx.writeBuffer();
+                const blob = new Blob([buf], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+                const safe = s => String(s || '').replace(/[\\\/:*?"<>|]/g, '-').replace(/\s+/g, '');
+                const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+                a.download = `รายงานผลการเรียนรู้_${safe(c.course.code || c.course.title)}_${c.room === 'ALL' ? 'ทุกห้อง' : safe(c.room)}_${new Date().toISOString().slice(0, 10)}.xlsx`;
+                document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+                showToast(`ส่งออกไฟล์ Excel เรียบร้อย (${wb.worksheets.length} ชีต)`, 'success');
+            } catch (e) {
+                console.error(e); showToast('สร้างไฟล์ Excel ไม่สำเร็จ: ' + (e && e.message || e), 'error');
+            } finally {
+                EX.busy = false; if (btn) btn.innerHTML = html; exPreview();
+            }
+        }
+
+        // ===================== Item Analysis: วิเคราะห์คุณภาพข้อสอบหลังเรียน (Post-test only) =====================
+        // กติกา: ใช้เฉพาะ Post-test ที่ส่งแล้ว · 1 คน = 1 ผลสอบ · ปรนัย/อัตนัย = คะแนน 0/1 (p, r, r_pb, KR-20, ตัวลวงเฉพาะปรนัย)
+        //        เขียนโปรแกรม = คะแนนหลายระดับ 0–1 (ค่าเฉลี่ย, ผลต่างกลุ่มสูง-ต่ำ, item-total r, Cronbach α) ไม่รวมใน KR-20/ตัวลวง
+        const IA = { ctx: null };
+        const IA_TYPE = { choice: 'ปรนัย', subjective: 'อัตนัย (เติมคำ)', coding: 'เขียนโปรแกรม' };
+        const IA_LET = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'];
+        const IA_CLS = { emerald: 'bg-emerald-100 text-emerald-700', amber: 'bg-amber-100 text-amber-700', orange: 'bg-orange-100 text-orange-700', rose: 'bg-rose-100 text-rose-700', slate: 'bg-slate-100 text-slate-500' };
+        const iaN = (v, d = 2) => v == null || !isFinite(v) ? '–' : Number(v).toFixed(d);
+        const iaMean = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : null;
+        const iaVar = a => { const m = iaMean(a); return a.length ? a.reduce((t, x) => t + (x - m) ** 2, 0) / a.length : null; }; // ความแปรปรวนประชากร
+        function iaCorr(x, y) {
+            const n = x.length; if (n < 3) return null;
+            const mx = iaMean(x), my = iaMean(y); let sxy = 0, sx = 0, sy = 0;
+            for (let i = 0; i < n; i++) { const a = x[i] - mx, b = y[i] - my; sxy += a * b; sx += a * a; sy += b * b; }
+            return sx > 0 && sy > 0 ? sxy / Math.sqrt(sx * sy) : null;
+        }
+        const iaNorm = s => exUn(s).replace(/\s+/g, ' ').trim();
+        const iaPTxt = p => p == null ? '–' : p > .8 ? 'ง่ายมาก' : p > .6 ? 'ค่อนข้างง่าย' : p >= .4 ? 'ปานกลาง' : p >= .2 ? 'ค่อนข้างยาก' : 'ยากมาก';
+        const iaRTxt = r => r == null ? '–' : r < 0 ? 'ติดลบ (ใช้ไม่ได้)' : r >= .4 ? 'ดีมาก' : r >= .3 ? 'ดี' : r >= .2 ? 'พอใช้' : 'ต่ำ';
+        const iaRelTxt = a => a == null ? '–' : a >= .9 ? 'สูงมาก' : a >= .8 ? 'สูง' : a >= .7 ? 'ยอมรับได้' : a >= .6 ? 'ค่อนข้างต่ำ' : 'ต่ำ';
+        // ข้อสรุปคุณภาพ: เกณฑ์ p 0.20–0.80 · r ≥ 0.20
+        function iaJudge(it) {
+            const { p, r } = it;
+            if (!it.n) return { q: 'ไม่มีข้อมูล', c: 'slate', act: '–', why: 'ยังไม่มีผู้ตอบข้อนี้' };
+            if (r == null) return { q: 'ข้อมูลไม่พอ', c: 'slate', act: 'รอข้อมูลเพิ่ม', why: 'ผู้สอบน้อยเกินกว่าจะแบ่งกลุ่มสูง–ต่ำ' };
+            if (r < 0) return { q: 'ตรวจสอบ', c: 'rose', act: 'ตรวจเฉลย / ตัดทิ้ง', why: 'กลุ่มอ่อนทำได้ดีกว่ากลุ่มเก่ง — อาจเฉลยผิด โจทย์กำกวม หรือมีตัวเลือกถูกมากกว่า 1 ข้อ' };
+            const hard = p < .2, easy = p > .8;
+            if (r < .2) return { q: 'ปรับปรุง', c: 'orange', act: hard || easy ? 'ปรับปรุงหรือตัดทิ้ง' : 'ปรับปรุง', why: `${easy ? 'ง่ายเกินไป (p > 0.80) และ' : hard ? 'ยากเกินไป (p < 0.20) และ' : ''}จำแนกนักเรียนเก่ง–อ่อนได้น้อย (r < 0.20)` };
+            if (hard || easy) return { q: 'พอใช้', c: 'amber', act: 'ปรับปรุง', why: easy ? 'ง่ายเกินไป (p > 0.80) — เพิ่มความซับซ้อนหรือปรับตัวลวงให้ดึงดูดขึ้น' : 'ยากเกินไป (p < 0.20) — ตรวจความชัดเจนของโจทย์และสิ่งที่สอน' };
+            if (r >= .4) return { q: 'ดีมาก', c: 'emerald', act: 'เก็บไว้ใช้', why: 'ความยากเหมาะสม และจำแนกนักเรียนเก่ง–อ่อนได้ดีมาก' };
+            if (r >= .3) return { q: 'ดี', c: 'emerald', act: 'เก็บไว้ใช้', why: 'ความยากเหมาะสม และจำแนกได้ดี' };
+            return { q: 'พอใช้', c: 'amber', act: 'เก็บไว้ (ปรับเล็กน้อย)', why: 'จำแนกได้พอใช้ (r 0.20–0.29) — ปรับตัวลวง/ถ้อยคำให้ชัดขึ้น' };
+        }
+        // เฉลยครบหรือไม่ (ข้อที่ไม่มีเฉลยจะไม่นำมาวิเคราะห์)
+        function iaKeyIssue(q) {
+            const t = q.type || 'choice';
+            if (t === 'choice') return Array.isArray(q.options) && q.options.length >= 2 && Number.isInteger(q.correctIndex) && q.correctIndex >= 0 && q.correctIndex < q.options.length ? '' : 'ไม่มีเฉลยหรือตัวเลือกไม่ครบ';
+            if (t === 'coding') return String(q.testText || '').trim() || String(q.correctAnswer || '').trim() ? '' : 'ไม่มี Test Case/โค้ดเฉลย';
+            return String(q.correctAnswer || '').trim() ? '' : 'ไม่มีคำตอบเฉลย';
+        }
+        function iaErrType(a) {
+            const raw = iaNorm(a.userChoice);
+            if (!raw || raw === 'ไม่ได้ตอบ') return 'ไม่ได้ส่งโค้ด';
+            const g = a.grade && Array.isArray(a.grade.results) ? a.grade.results : null, bad = g && g.find(x => !x.ok);
+            if (!bad) return g ? 'ผ่านทุกเคส' : 'ไม่มีผลตรวจ Test Case';
+            let t = 'WrongOutput';
+            try { if (bad.err && typeof pyExplain === 'function') t = pyExplain(bad.err).type || t; } catch (_) { }
+            try { return typeof advErrLabel === 'function' ? advErrLabel(t) : t; } catch (_) { return t; }
+        }
+
+        function iaCompute(unit, room, pick) {
+            const stu = new Map(studentsData.map(s => [s.uid, s])), roomOf = s => `${s.class}/${s.room}`;
+            const resRoom = r => { const s = stu.get(r.uid); return s ? roomOf(s) : r.studentClass; };
+            const all = examResultsData.filter(r => r.unitId === unit.id && r.examType === 'post' && (room === 'ALL' || resRoom(r) === room)).sort(exTs);
+            const submitted = all.filter(r => (r.answers || []).length); // ต้องมีคำตอบรายข้อ (ส่งข้อสอบสมบูรณ์)
+            const by = {}; submitted.forEach(r => (by[r.uid] = by[r.uid] || []).push(r));
+            const chosen = Object.values(by).map(l => pick === 'last' ? l[l.length - 1] : l[0]);
+            const qs = unit.questions || [];
+            const noKey = [], items = [];
+            qs.forEach((q, i) => { const why = iaKeyIssue(q); if (why) noKey.push({ no: i + 1, why }); else items.push({ q, no: i + 1, id: String(q.id), type: q.type || 'choice', poly: (q.type || 'choice') === 'coding' }); });
+            const known = new Set(qs.map(q => String(q.id))); let orphan = 0;
+            const takers = chosen.map(r => {
+                const s = stu.get(r.uid), m = {};
+                (r.answers || []).forEach(a => { const k = String(a.questionId); if (known.has(k)) m[k] = a; else orphan++; });
+                return { r, uid: r.uid, id: exUn(s ? s.studentId : r.studentId), name: exUn(s ? `${s.firstname || ''} ${s.lastname || ''}`.trim() : r.studentName), room: exUn(s ? roomOf(s) : r.studentClass), no: exUn(s ? s.number : r.studentNumber), ans: m };
+            });
+            const scoreOf = (it, a) => { if (!a) return null; if (it.poly) { const v = a.points != null && isFinite(a.points) ? a.points : (a.isCorrect ? 1 : 0); return Math.max(0, Math.min(1, v)); } return a.isCorrect ? 1 : 0; };
+            takers.forEach(t => { t.sc = items.map(it => scoreOf(it, t.ans[it.id])); t.total = t.sc.reduce((a, v) => a + (v || 0), 0); t.complete = t.sc.every(v => v != null); });
+            const N = takers.length, g = N >= 4 ? Math.max(1, Math.round(N * .27)) : N >= 2 ? Math.floor(N / 2) : 0;
+            const sorted = takers.slice().sort((a, b) => b.total - a.total || String(a.id).localeCompare(String(b.id)));
+            const upper = new Set(sorted.slice(0, g)), lower = new Set(g ? sorted.slice(N - g) : []);
+            takers.forEach(t => t.grp = upper.has(t) ? 'สูง' : lower.has(t) ? 'ต่ำ' : '');
+            items.forEach((it, k) => {
+                const resp = takers.filter(t => t.sc[k] != null), xs = resp.map(t => t.sc[k]);
+                it.n = resp.length; it.p = it.n ? iaMean(xs) : null;
+                const U = resp.filter(t => upper.has(t)), L = resp.filter(t => lower.has(t));
+                it.U = { n: U.length, ok: U.filter(t => t.sc[k] >= 1).length, mean: iaMean(U.map(t => t.sc[k])) };
+                it.L = { n: L.length, ok: L.filter(t => t.sc[k] >= 1).length, mean: iaMean(L.map(t => t.sc[k])) };
+                it.r = U.length && L.length ? it.U.mean - it.L.mean : null; // 0/1: (RU−RL)/n · หลายระดับ: ผลต่างค่าเฉลี่ย ÷ คะแนนเต็ม(1)
+                it.rpb = iaCorr(xs, resp.map(t => t.total - t.sc[k])); // point-biserial / item-total แบบตัดข้อนั้นออก (corrected)
+                it.full = xs.filter(v => v >= 1).length; it.zero = xs.filter(v => v <= 0).length; it.part = it.n - it.full - it.zero;
+                it.blank = resp.filter(t => { const v = iaNorm(t.ans[it.id].userChoice); return !v || v === 'ไม่ได้ตอบ'; }).length;
+                it.var = iaVar(xs);
+                if (it.type === 'choice') {
+                    const idx = new Map(); it.q.options.forEach((o, j) => { const key = iaNorm(o); if (!idx.has(key)) idx.set(key, j); });
+                    it.opts = it.q.options.map((o, j) => ({ j, let: IA_LET[j] || String(j + 1), text: String(o ?? ''), key: j === it.q.correctIndex, n: 0, u: 0, l: 0 }));
+                    it.blankO = { let: '—', text: 'ไม่ได้ตอบ', n: 0, u: 0, l: 0 }; it.other = { let: '?', text: 'ตัวเลือกที่ถูกแก้ไขภายหลัง', n: 0, u: 0, l: 0 };
+                    resp.forEach(t => { const v = iaNorm(t.ans[it.id].userChoice), o = !v || v === 'ไม่ได้ตอบ' ? it.blankO : idx.has(v) ? it.opts[idx.get(v)] : it.other; o.n++; if (upper.has(t)) o.u++; if (lower.has(t)) o.l++; });
+                    it.opts.forEach(o => {
+                        o.pct = it.n ? o.n / it.n : 0; o.d = g ? (o.u - o.l) / g : null;
+                        if (o.key) o.eval = o.u > o.l ? 'เฉลยจำแนกได้' : o.u === o.l ? 'เฉลยจำแนกไม่ได้' : 'กลุ่มต่ำเลือกมากกว่า — ตรวจเฉลย';
+                        else o.eval = o.n === 0 ? 'ไม่มีผู้เลือก — ควรปรับ' : o.pct < .05 ? 'ผู้เลือกน้อย (< 5%) — ควรปรับ' : o.u > o.l ? 'ดึงดูดกลุ่มเก่ง — ตรวจสอบ' : o.l > o.u ? 'ใช้ได้ดี' : 'พอใช้';
+                        o.good = o.key ? o.u > o.l : o.pct >= .05 && o.l > o.u;
+                    });
+                    const wrong = it.opts.filter(o => !o.key && o.n).sort((a, b) => b.n - a.n);
+                    it.miscon = wrong[0] ? `${wrong[0].let}. ${wrong[0].text} (${wrong[0].n} คน, ${(wrong[0].pct * 100).toFixed(0)}%)` : '';
+                    it.distr = { total: it.opts.filter(o => !o.key).length, good: it.opts.filter(o => !o.key && o.good).length };
+                    const key = it.opts.find(o => o.key), rival = it.opts.find(o => !o.key && key && o.u > key.u);
+                    it.keyWarn = rival ? `กลุ่มสูงเลือก ${rival.let} มากกว่าเฉลย (${key.let}) — ควรตรวจเฉลย` : '';
+                } else if (it.type === 'subjective') {
+                    const f = {}; resp.forEach(t => { const a = t.ans[it.id]; if (a.isCorrect) return; const v = iaNorm(a.userChoice) || 'ไม่ได้ตอบ'; f[v] = (f[v] || 0) + 1; });
+                    it.wrongs = Object.entries(f).sort((a, b) => b[1] - a[1]).slice(0, 5);
+                    it.miscon = it.wrongs[0] ? `"${it.wrongs[0][0].slice(0, 80)}" (${it.wrongs[0][1]} คน)` : '';
+                } else {
+                    const f = {}; resp.forEach(t => { if (t.sc[k] >= 1) return; const e = iaErrType(t.ans[it.id]); f[e] = (f[e] || 0) + 1; });
+                    it.errs = Object.entries(f).sort((a, b) => b[1] - a[1]).slice(0, 5);
+                    it.miscon = it.errs[0] ? `${it.errs[0][0]} (${it.errs[0][1]} คน)` : '';
+                }
+                it.j = iaJudge(it);
+                if (it.keyWarn && it.j.c !== 'rose') it.j = { q: 'ตรวจสอบ', c: 'rose', act: 'ตรวจเฉลย', why: it.j.why };
+            });
+            // ความเชื่อมั่น — ใช้ผู้สอบที่มีคะแนนครบทุกข้อในกลุ่มนั้น
+            const rel = (sub, kr) => {
+                const ks = sub.map(it => items.indexOf(it)); if (ks.length < 2) return { v: null, n: 0, k: ks.length };
+                const rows = takers.filter(t => ks.every(k => t.sc[k] != null)); if (rows.length < 2) return { v: null, n: rows.length, k: ks.length };
+                const tot = rows.map(t => ks.reduce((a, k) => a + t.sc[k], 0)), vt = iaVar(tot);
+                const sumI = ks.reduce((a, k) => { const xs = rows.map(t => t.sc[k]); if (kr) { const p = iaMean(xs); return a + p * (1 - p); } return a + iaVar(xs); }, 0);
+                return { v: vt > 0 ? ks.length / (ks.length - 1) * (1 - sumI / vt) : null, n: rows.length, k: ks.length };
+            };
+            const dich = items.filter(it => !it.poly), cod = items.filter(it => it.poly);
+            const sum = list => ({ k: list.length, p: iaMean(list.filter(i => i.p != null).map(i => i.p)), r: iaMean(list.filter(i => i.r != null).map(i => i.r)),
+                good: list.filter(i => ['ดีมาก', 'ดี'].includes(i.j.q)).length, ok: list.filter(i => i.j.q === 'พอใช้').length, fix: list.filter(i => ['ปรับปรุง', 'ตรวจสอบ'].includes(i.j.q)).length });
+            const totals = takers.map(t => t.total);
+            return { unit, room, pick, N, g, takers, items, dich, cod, noKey, orphan, retakes: submitted.length - chosen.length, unsubmitted: all.length - submitted.length,
+                incomplete: takers.filter(t => !t.complete).length, kr20: rel(dich, true), alpha: rel(items, false), alphaCod: rel(cod, false),
+                sDich: sum(dich), sCod: sum(cod), sAll: sum(items), mean: iaMean(totals), sd: totals.length ? Math.sqrt(iaVar(totals)) : null };
+        }
+
+        // ---------- หน้าจอ ----------
+        function iaFill() {
+            const cid = document.getElementById('teacher-course-select')?.value, us = document.getElementById('ia-unit'), rs = document.getElementById('ia-room'); if (!us) return;
+            const units = unitsData.filter(u => u.courseId === cid), uv = us.value, rv = rs.value;
+            const postN = u => new Set(examResultsData.filter(r => r.unitId === u.id && r.examType === 'post').map(r => r.uid)).size;
+            us.innerHTML = units.length ? units.map((u, i) => `<option value="${esc(u.id)}">หน่วยที่ ${i + 1}: ${esc(exUnitName(u))} (สอบหลังเรียน ${postN(u)} คน)</option>`).join('') : '<option value="">— ยังไม่มีหน่วยการเรียนรู้ —</option>';
+            if ([...us.options].some(o => o.value === uv)) us.value = uv; else { const f = units.find(u => postN(u)); if (f) us.value = f.id; }
+            const pool = cid && courseConfigured(cid) ? courseStudents(cid) : studentsData;
+            const rooms = [...new Set(pool.map(s => `${s.class}/${s.room}`))].sort((a, b) => a.localeCompare(b, 'th', { numeric: true }));
+            rs.innerHTML = '<option value="ALL">ทุกห้องเรียน</option>' + rooms.map(r => `<option value="${esc(r)}">${esc(r)}</option>`).join('');
+            if ([...rs.options].some(o => o.value === rv)) rs.value = rv;
+        }
+        function iaRender() {
+            if (!document.getElementById('ia-unit')) return;
+            iaFill();
+            const unit = unitsData.find(u => u.id === document.getElementById('ia-unit').value);
+            const el = id => document.getElementById(id);
+            if (!unit) { IA.ctx = null; ['ia-warn', 'ia-kpis', 'ia-types', 'ia-table'].forEach(k => el(k).innerHTML = ''); el('ia-warn').innerHTML = '<div class="text-center text-xs text-slate-400 py-6">รายวิชานี้ยังไม่มีหน่วยการเรียนรู้</div>'; el('ia-btn').disabled = true; return; }
+            const c = IA.ctx = iaCompute(unit, el('ia-room').value, el('ia-pick').value);
+            const W = (cls, t) => `<div class="p-3 rounded-xl border text-xs ${cls}">${t}</div>`, warn = [];
+            if (!c.N) warn.push(W('bg-slate-50 border-slate-200 text-slate-600', 'ℹ️ ยังไม่มีผลสอบหลังเรียน (Post-test) ของหน่วยนี้ตามเงื่อนไขที่เลือก'));
+            else if (c.N < 10) warn.push(W('bg-rose-50 border-rose-200 text-rose-700', `⚠️ ผู้เข้าสอบเพียง ${c.N} คน — ผลวิเคราะห์ยังไม่น่าเชื่อถือ ใช้ดูแนวโน้มเท่านั้น (ควรมีอย่างน้อย 30 คน)`));
+            else if (c.N < 30) warn.push(W('bg-amber-50 border-amber-200 text-amber-800', `⚠️ ผู้เข้าสอบ ${c.N} คน (น้อยกว่า 30 คน) — ค่า p, r และ KR-20 อาจคลาดเคลื่อน ควรแปลผลอย่างระมัดระวัง`));
+            const info = [];
+            if (c.retakes) info.push(`ไม่นับการสอบซ้ำ ${c.retakes} ครั้ง (ใช้ผลสอบ${c.pick === 'last' ? 'ครั้งล่าสุด' : 'ครั้งแรก'}ของแต่ละคน)`);
+            if (c.unsubmitted) info.push(`ตัดผลสอบที่ไม่มีคำตอบรายข้อ ${c.unsubmitted} รายการ`);
+            if (c.noKey.length) info.push(`ไม่วิเคราะห์ ${c.noKey.length} ข้อที่เฉลยไม่ครบ: ${c.noKey.map(x => `ข้อ ${x.no} (${x.why})`).join(', ')}`);
+            if (c.orphan) info.push(`ข้ามคำตอบ ${c.orphan} รายการของข้อสอบที่ถูกลบไปแล้ว`);
+            if (c.incomplete) info.push(`ผู้สอบ ${c.incomplete} คนไม่มีคำตอบครบทุกข้อ (ชุดข้อสอบถูกแก้ไขหลังสอบ) — ค่าความเชื่อมั่นคิดเฉพาะผู้ที่มีครบ`);
+            if (info.length) warn.push(W('bg-sky-50 border-sky-200 text-sky-800', 'ℹ️ ' + info.join('<br>ℹ️ ')));
+            el('ia-warn').innerHTML = warn.join('');
+            const kpi = (l, v, s, cls) => `<div class="bg-slate-50 rounded-xl border border-slate-200 p-3"><div class="text-[11px] text-slate-500">${l}</div><div class="text-2xl font-bold ${cls || 'text-slate-800'}">${v}</div><div class="text-[10px] text-slate-400">${s}</div></div>`;
+            el('ia-kpis').innerHTML = kpi('จำนวนข้อสอบ', c.items.length, `วิเคราะห์ได้ · ทั้งหมด ${(unit.questions || []).length} ข้อ`)
+                + kpi('ผู้เข้าสอบ', c.N, `กลุ่มสูง/ต่ำ กลุ่มละ ${c.g} คน (27%)`)
+                + kpi('คะแนนเฉลี่ย', c.mean == null ? '–' : iaN(c.mean, 1), c.items.length ? `จาก ${c.items.length} · SD ${iaN(c.sd)}` : '', 'text-sky-700')
+                + kpi('KR-20 (ปรนัย/อัตนัย)', iaN(c.kr20.v), c.kr20.v == null ? 'ต้องมี ≥ 2 ข้อ และผู้สอบ ≥ 2 คน' : `${iaRelTxt(c.kr20.v)} · ${c.kr20.k} ข้อ ${c.kr20.n} คน`, 'text-indigo-700')
+                + kpi('Cronbach α (ทั้งชุด)', iaN(c.alpha.v), c.alpha.v == null ? 'ข้อมูลไม่พอ' : `${iaRelTxt(c.alpha.v)} · รวมข้อเขียนโปรแกรม`, 'text-violet-700')
+                + kpi('ควรปรับปรุง/ตรวจสอบ', c.sAll.fix, `ดี–ดีมาก ${c.sAll.good} · พอใช้ ${c.sAll.ok}`, c.sAll.fix ? 'text-rose-600' : 'text-emerald-600');
+            const card = (title, s, extra) => `<div class="rounded-xl border border-slate-200 p-3"><div class="font-bold text-sm text-slate-800 mb-1">${title}</div>${s.k ? `<div class="grid grid-cols-3 gap-2 text-center text-xs">
+                <div><div class="text-slate-500">จำนวนข้อ</div><b class="text-lg">${s.k}</b></div><div><div class="text-slate-500">p เฉลี่ย</div><b class="text-lg">${iaN(s.p)}</b><div class="text-[10px] text-slate-400">${iaPTxt(s.p)}</div></div><div><div class="text-slate-500">r เฉลี่ย</div><b class="text-lg">${iaN(s.r)}</b><div class="text-[10px] text-slate-400">${iaRTxt(s.r)}</div></div></div>
+                <div class="text-[11px] text-slate-500 mt-2">ดี–ดีมาก ${s.good} ข้อ · พอใช้ ${s.ok} ข้อ · ปรับปรุง/ตรวจสอบ ${s.fix} ข้อ${extra ? ' · ' + extra : ''}</div>` : '<div class="text-xs text-slate-400">ไม่มีข้อสอบประเภทนี้</div>'}</div>`;
+            el('ia-types').innerHTML = card('📝 ปรนัย / อัตนัย (คะแนน 0–1)', c.sDich, `KR-20 = ${iaN(c.kr20.v)}`)
+                + card('💻 เขียนโปรแกรม (คะแนนบางส่วน)', c.sCod, `α = ${iaN(c.alphaCod.v)}${c.sCod.k < 2 ? ' (ต้องมี ≥ 2 ข้อ)' : ''}`);
+            el('ia-criteria').innerHTML = `<b>เกณฑ์การแปลผล</b> · <b>p</b> (ความยากง่าย) = สัดส่วนผู้ตอบถูก (ข้อเขียนโปรแกรมใช้คะแนนเฉลี่ย 0–1) เหมาะสม 0.20–0.80 · <b>r</b> (อำนาจจำแนก) = สัดส่วนถูกกลุ่มสูง − กลุ่มต่ำ (กลุ่มละ 27%) ≥ 0.40 ดีมาก, 0.30–0.39 ดี, 0.20–0.29 พอใช้, &lt; 0.20 ปรับปรุง, ติดลบ = ตรวจเฉลย ·
+                <b>r<sub>pb</sub></b> = Point-Biserial ระหว่างคะแนนข้อกับคะแนนรวมที่ไม่รวมข้อนั้น (≥ 0.20 ใช้ได้) · <b>KR-20</b> คิดเฉพาะข้อแบบถูก/ผิด (ไม่รวมข้อเขียนโปรแกรม) ≥ 0.70 ยอมรับได้ · <b>Cronbach α</b> ใช้กับทั้งชุดที่มีคะแนนหลายระดับ ·
+                <b>ตัวลวงที่ดี</b> มีผู้เลือก ≥ 5% และกลุ่มต่ำเลือกมากกว่ากลุ่มสูง`;
+            el('ia-btn').disabled = !c.N || !c.items.length;
+            iaRenderTable();
+        }
+        function iaRenderTable() {
+            const c = IA.ctx, box = document.getElementById('ia-table'); if (!box || !c) return;
+            const f = document.getElementById('ia-filter').value;
+            const list = c.items.filter(it => f === 'all' || (f === 'fix' && ['ปรับปรุง', 'ตรวจสอบ'].includes(it.j.q)) || (f === 'dich' && !it.poly) || (f === 'coding' && it.poly));
+            const neg = v => v != null && v < 0 ? 'text-rose-600 font-bold' : '';
+            box.innerHTML = list.length ? `<table class="w-full text-xs"><thead class="bg-slate-50 text-slate-600"><tr><th class="p-2">ข้อ</th><th class="p-2 text-left">ประเภท / โจทย์</th><th class="p-2">ผู้ตอบ</th><th class="p-2 text-right">p</th><th class="p-2 text-right">r</th><th class="p-2 text-right" title="Point-Biserial (corrected)">r<sub>pb</sub></th><th class="p-2 text-left">ผลประเมิน</th><th class="p-2 text-left">ข้อเสนอแนะ</th></tr></thead><tbody>`
+                + list.map(it => `<tr class="border-t border-slate-100 hover:bg-cyan-50 cursor-pointer" onclick="iaDetail(${c.items.indexOf(it)})">
+                    <td class="p-2 text-center font-bold">${it.no}</td>
+                    <td class="p-2 max-w-[320px]"><div class="text-[10px] text-slate-400">${IA_TYPE[it.type] || esc(it.type)}${it.q.tag && it.q.tag !== 'ทั่วไป' ? ' · ' + esc(it.q.tag) : ''}</div><div class="truncate text-slate-700">${esc(exPlain(it.q.text).slice(0, 120)) || '—'}</div></td>
+                    <td class="p-2 text-center">${it.n}</td><td class="p-2 text-right">${iaN(it.p)}</td><td class="p-2 text-right ${neg(it.r)}">${iaN(it.r)}</td><td class="p-2 text-right ${neg(it.rpb)}">${iaN(it.rpb)}</td>
+                    <td class="p-2"><span class="px-2 py-0.5 rounded-full font-semibold whitespace-nowrap ${IA_CLS[it.j.c]}">${it.j.q}</span></td><td class="p-2 text-slate-600 whitespace-nowrap">${it.j.act}${it.keyWarn ? ' ⚠️' : ''}</td></tr>`).join('') + '</tbody></table>'
+                : `<div class="text-center text-xs text-slate-400 py-6">${c.items.length ? 'ไม่มีข้อที่ตรงกับตัวกรอง' : 'ไม่มีข้อสอบที่วิเคราะห์ได้'}</div>`;
+        }
+        function iaDetail(k) {
+            const c = IA.ctx, it = c && c.items[k]; if (!it) return;
+            const pc = v => it.n ? (v / it.n * 100).toFixed(0) + '%' : '–';
+            const bar = (v, cls) => `<div class="h-2 bg-slate-100 rounded-full overflow-hidden min-w-[50px]"><div class="h-full ${cls}" style="width:${Math.max(0, Math.min(100, v * 100))}%"></div></div>`;
+            const stat = (l, v, s) => `<div class="rounded-xl bg-slate-50 border border-slate-200 p-2 text-center"><div class="text-[10px] text-slate-500">${l}</div><div class="text-lg font-bold">${v}</div><div class="text-[10px] text-slate-400">${s}</div></div>`;
+            let body = '';
+            if (it.type === 'choice') {
+                const rows = [...it.opts, ...(it.blankO.n ? [it.blankO] : []), ...(it.other.n ? [it.other] : [])];
+                body = `<div class="font-semibold text-sm text-slate-800">สัดส่วนผู้เลือกแต่ละตัวเลือก (ตัวลวง)</div>
+                    <table class="w-full text-xs border border-slate-200 rounded-lg overflow-hidden"><thead class="bg-slate-50 text-slate-600"><tr><th class="p-1.5">ตัวเลือก</th><th class="p-1.5 text-left">ข้อความ</th><th class="p-1.5">ผู้เลือก</th><th class="p-1.5">สูง</th><th class="p-1.5">ต่ำ</th><th class="p-1.5 text-left">ประเมิน</th></tr></thead><tbody>`
+                    + rows.map(o => `<tr class="border-t border-slate-100 ${o.key ? 'bg-emerald-50' : ''}"><td class="p-1.5 text-center font-bold">${esc(o.let)}${o.key ? ' ✓' : ''}</td><td class="p-1.5 max-w-[200px] truncate" title="${esc(o.text)}">${esc(o.text)}</td>
+                        <td class="p-1.5"><div class="flex items-center gap-1">${bar(it.n ? o.n / it.n : 0, o.key ? 'bg-emerald-500' : 'bg-orange-400')}<span class="whitespace-nowrap">${o.n} (${pc(o.n)})</span></div></td><td class="p-1.5 text-center">${o.u}</td><td class="p-1.5 text-center">${o.l}</td>
+                        <td class="p-1.5 ${o.eval && /ตรวจ|ควรปรับ/.test(o.eval) ? 'text-rose-600' : 'text-slate-600'}">${o.eval || ''}</td></tr>`).join('') + '</tbody></table>'
+                    + `<div class="text-[11px] text-slate-500">ตัวลวงที่ทำงานได้ดี ${it.distr.good} จาก ${it.distr.total} ตัว</div>`;
+            } else if (it.type === 'subjective') {
+                body = `<div class="font-semibold text-sm text-slate-800">คำตอบผิดที่พบบ่อย</div>` + (it.wrongs.length ? `<div class="space-y-1">${it.wrongs.map(([a, n]) => `<div class="flex gap-2 text-xs p-1.5 rounded-lg bg-rose-50"><span class="flex-1 truncate">${esc(a)}</span><b>${n} คน</b></div>`).join('')}</div>` : '<div class="text-xs text-slate-400">ไม่มีคำตอบผิด</div>');
+            } else {
+                body = `<div class="font-semibold text-sm text-slate-800">การกระจายคะแนน (คะแนนบางส่วนตาม Test Case)</div>
+                    <div class="grid grid-cols-3 gap-2">${stat('ได้เต็ม', it.full, pc(it.full))}${stat('ได้บางส่วน', it.part, pc(it.part))}${stat('ได้ 0', it.zero, pc(it.zero))}</div>
+                    <div class="font-semibold text-sm text-slate-800">สาเหตุที่ไม่ได้คะแนนเต็ม</div>` + (it.errs.length ? `<div class="space-y-1">${it.errs.map(([a, n]) => `<div class="flex gap-2 text-xs p-1.5 rounded-lg bg-rose-50"><span class="flex-1">${esc(a)}</span><b>${n} คน</b></div>`).join('')}</div>` : '<div class="text-xs text-slate-400">ทุกคนได้คะแนนเต็ม</div>');
+            }
+            const tips = [it.j.why];
+            if (it.keyWarn) tips.push(it.keyWarn);
+            if (it.rpb != null && it.rpb < .2 && it.r != null && it.r >= 0) tips.push(`ความสัมพันธ์กับคะแนนรวมต่ำ (r_pb = ${iaN(it.rpb)}) — ข้อนี้อาจวัดคนละเรื่องกับข้ออื่น`);
+            if (it.type === 'choice' && it.distr.good < it.distr.total) tips.push(`ปรับตัวลวงที่ "ควรปรับ" ให้เป็นคำตอบที่นักเรียนเข้าใจผิดจริง`);
+            if (it.poly && it.part > it.full) tips.push('นักเรียนส่วนใหญ่ได้คะแนนบางส่วน — ทบทวนกรณีขอบ (edge case) ที่ Test Case ทดสอบ');
+            if (c.N < 30) tips.push(`ผู้สอบ ${c.N} คน — ควรเก็บข้อมูลเพิ่มก่อนตัดสินตัดข้อสอบ`);
+            const grp = (l, x) => `${l}: ${it.poly ? `เฉลี่ย ${iaN(x.mean)}` : `ถูก ${x.ok}/${x.n} คน`}`;
+            showDlg(`<div class="flex items-center gap-2"><div class="font-bold text-lg text-slate-900">ข้อ ${it.no}</div><span class="text-[11px] px-2 py-0.5 rounded-full bg-slate-100">${IA_TYPE[it.type] || esc(it.type)}</span>${it.q.tag && it.q.tag !== 'ทั่วไป' ? `<span class="text-[11px] px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700">${esc(it.q.tag)}</span>` : ''}
+                    <span class="ml-auto px-2 py-0.5 rounded-full text-xs font-bold ${IA_CLS[it.j.c]}">${it.j.q}</span></div>
+                <div class="text-sm text-slate-700 bg-slate-50 rounded-xl p-3 max-h-40 overflow-y-auto custom-scrollbar">${typeof sanitizeQuestionHtml === 'function' ? sanitizeQuestionHtml(it.q.text || '') : esc(exPlain(it.q.text))}</div>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">${stat('ความยากง่าย p', iaN(it.p), iaPTxt(it.p))}${stat('อำนาจจำแนก r', iaN(it.r), iaRTxt(it.r))}${stat('Point-Biserial', iaN(it.rpb), it.rpb == null ? 'ข้อมูลไม่พอ' : it.rpb >= .2 ? 'ใช้ได้' : 'ต่ำ')}${stat('ผู้ตอบ', it.n, `ไม่ได้ตอบ ${it.blank} คน`)}</div>
+                <div class="grid grid-cols-2 gap-2 text-xs">
+                    <div class="p-2 rounded-xl bg-emerald-50 text-emerald-800">✅ ${it.poly ? 'ได้เต็ม' : 'ตอบถูก'} <b>${it.full}</b> คน (${pc(it.full)})</div><div class="p-2 rounded-xl bg-rose-50 text-rose-700">❌ ${it.poly ? 'ไม่เต็ม' : 'ตอบผิด'} <b>${it.n - it.full}</b> คน (${pc(it.n - it.full)})</div>
+                    <div class="p-2 rounded-xl bg-sky-50 text-sky-800">⬆️ ${grp(`กลุ่มคะแนนสูง (${c.g} คน)`, it.U)}</div><div class="p-2 rounded-xl bg-amber-50 text-amber-800">⬇️ ${grp(`กลุ่มคะแนนต่ำ (${c.g} คน)`, it.L)}</div></div>
+                ${body}
+                ${it.miscon ? `<div class="text-xs p-2 rounded-xl bg-orange-50 border border-orange-200"><b>🧩 คำตอบที่เข้าใจผิดมากที่สุด:</b> ${esc(it.miscon)}</div>` : ''}
+                <div class="text-xs p-3 rounded-xl border-2 ${it.j.c === 'emerald' ? 'border-emerald-200 bg-emerald-50' : it.j.c === 'rose' ? 'border-rose-200 bg-rose-50' : 'border-amber-200 bg-amber-50'}"><b>ข้อเสนอแนะ: ${it.j.act}</b><ul class="list-disc ml-4 mt-1 space-y-0.5">${tips.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>
+                <div class="flex gap-2"><button onclick="iaDetail(${k - 1})" ${k ? '' : 'disabled'} class="px-3 py-2 rounded-xl bg-slate-100 text-sm disabled:opacity-40">‹ ข้อก่อน</button><button onclick="closeDlg()" class="flex-1 py-2 rounded-xl bg-slate-800 text-white text-sm font-semibold">ปิด</button><button onclick="iaDetail(${k + 1})" ${k < c.items.length - 1 ? '' : 'disabled'} class="px-3 py-2 rounded-xl bg-slate-100 text-sm disabled:opacity-40">ข้อถัดไป ›</button></div>`);
+            const d = document.querySelector('#pyx-dlg > div'); if (d) { d.classList.replace('max-w-sm', 'max-w-2xl'); d.classList.add('max-h-[92vh]', 'overflow-y-auto', 'custom-scrollbar'); }
+        }
+
+        // ---------- ส่งออก Excel ----------
+        async function iaExport() {
+            const c = IA.ctx; if (!c || !c.N || !c.items.length) { showToast('ยังไม่มีข้อมูลให้ส่งออก', 'warning'); return; }
+            const btn = document.getElementById('ia-btn'), html = btn.innerHTML; btn.disabled = true; btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> กำลังสร้างไฟล์...';
+            try {
+                const ExcelJS = await exLoadLib(), wb = new ExcelJS.Workbook(); wb.creator = 'PKW Python Adventure'; wb.created = new Date();
+                const course = coursesData.find(x => x.id === c.unit.courseId), uNo = unitsData.filter(u => u.courseId === c.unit.courseId).indexOf(c.unit) + 1;
+                const info = `${course ? exUn(courseLabel(course)) : ''} · หน่วยที่ ${uNo}: ${exUnitName(c.unit)} · ${c.room === 'ALL' ? 'ทุกห้องเรียน' : 'ห้อง ' + c.room} · Post-test (ใช้ผลสอบ${c.pick === 'last' ? 'ครั้งล่าสุด' : 'ครั้งแรก'}) · ส่งออกเมื่อ ${new Date().toLocaleString('th-TH')}`;
+                const D = v => v == null || !isFinite(v) ? '–' : v, F = '0.00', P = '0.0%';
+                // 1) สรุป
+                let ws = wb.addWorksheet('สรุป Item Analysis', { views: [{ showGridLines: false }], properties: { tabColor: { argb: 'FF0891B2' } } });
+                exTitle(ws, 'รายงานวิเคราะห์คุณภาพข้อสอบหลังเรียน (Item Analysis)', info, 6);
+                let r = exTable(ws, 4, [{ h: 'รายการ', w: 38, al: 'left' }, { h: 'ค่า', w: 12, fmt: F }, { h: 'แปลผล / หมายเหตุ', w: 58, al: 'left', wrap: true }], [
+                    ['จำนวนผู้เข้าสอบ (คน)', c.N, c.N < 10 ? 'น้อยมาก — ผลยังไม่น่าเชื่อถือ ใช้ดูแนวโน้มเท่านั้น' : c.N < 30 ? 'น้อยกว่า 30 คน — ควรแปลผลอย่างระมัดระวัง' : 'เพียงพอสำหรับการวิเคราะห์เบื้องต้น'],
+                    ['จำนวนข้อสอบที่วิเคราะห์', c.items.length, `ปรนัย/อัตนัย ${c.dich.length} ข้อ · เขียนโปรแกรม ${c.cod.length} ข้อ${c.noKey.length ? ` · ไม่วิเคราะห์ ${c.noKey.length} ข้อ (เฉลยไม่ครบ)` : ''}`],
+                    ['ขนาดกลุ่มสูง / กลุ่มต่ำ (คน)', c.g, 'ใช้ 27% บนและล่างของคะแนนรวม'],
+                    ['คะแนนเฉลี่ย', D(c.mean), `จากคะแนนเต็ม ${c.items.length} · SD = ${iaN(c.sd)}`],
+                    ['ค่าความยากง่ายเฉลี่ย (p)', D(c.sAll.p), iaPTxt(c.sAll.p)],
+                    ['ค่าอำนาจจำแนกเฉลี่ย (r)', D(c.sAll.r), iaRTxt(c.sAll.r)],
+                    ['KR-20 (เฉพาะข้อถูก/ผิด)', D(c.kr20.v), c.kr20.v == null ? 'ข้อมูลไม่พอ' : `${iaRelTxt(c.kr20.v)} · ${c.kr20.k} ข้อ ผู้สอบ ${c.kr20.n} คน`],
+                    ['Cronbach α (ทั้งชุด รวมข้อเขียนโปรแกรม)', D(c.alpha.v), c.alpha.v == null ? 'ข้อมูลไม่พอ' : `${iaRelTxt(c.alpha.v)} · ${c.alpha.k} ข้อ ผู้สอบ ${c.alpha.n} คน`],
+                    ['Cronbach α (เฉพาะข้อเขียนโปรแกรม)', D(c.alphaCod.v), c.cod.length < 2 ? 'ต้องมีอย่างน้อย 2 ข้อ' : iaRelTxt(c.alphaCod.v)],
+                    ['ไม่นับการสอบซ้ำ (ครั้ง)', c.retakes, '1 คนนับ 1 ผลสอบ']]);
+                [5, 6, 7, 14].forEach(k => ws.getCell(k, 2).numFmt = '#,##0');
+                const Q = ['ดีมาก', 'ดี', 'พอใช้', 'ปรับปรุง', 'ตรวจสอบ', 'ข้อมูลไม่พอ'], cnt = (l, q) => l.filter(i => i.j.q === q).length;
+                r = exTable(ws, r + 2, [{ h: 'ผลประเมิน' }, { h: 'ปรนัย/อัตนัย' }, { h: 'เขียนโปรแกรม' }, { h: 'รวม', w: 10 }],
+                    [...Q.map(q => [q, cnt(c.dich, q), cnt(c.cod, q), cnt(c.items, q)]), ['รวม', c.dich.length, c.cod.length, c.items.length]], { sumRows: 1 });
+                exNote(ws, r + 2, ['เกณฑ์และวิธีคำนวณ',
+                    '• ใช้เฉพาะผลสอบหลังเรียน (Post-test) ที่ส่งแล้วและมีคำตอบรายข้อ · นักเรียน 1 คนนับ 1 ผลสอบ',
+                    '• p = สัดส่วนผู้ตอบถูก (ข้อเขียนโปรแกรม = คะแนนเฉลี่ย 0–1) · เหมาะสม 0.20–0.80',
+                    '• r = (ถูกในกลุ่มสูง ÷ n) − (ถูกในกลุ่มต่ำ ÷ n) โดยกลุ่มสูง/ต่ำ = 27% · ≥0.40 ดีมาก · 0.30–0.39 ดี · 0.20–0.29 พอใช้ · <0.20 ปรับปรุง · ติดลบ = ตรวจเฉลย',
+                    '• r_pb = Point-Biserial ระหว่างคะแนนข้อกับคะแนนรวมที่ไม่รวมข้อนั้น (corrected item-total) · ≥0.20 ใช้ได้',
+                    '• KR-20 = k/(k−1) × (1 − Σpq/σ²) คิดเฉพาะข้อแบบถูก/ผิด ไม่รวมข้อเขียนโปรแกรม · Cronbach α ใช้กับคะแนนหลายระดับ · ≥0.70 ยอมรับได้',
+                    '• ตัวลวงที่ดี: มีผู้เลือก ≥ 5% และกลุ่มต่ำเลือกมากกว่ากลุ่มสูง (วิเคราะห์เฉพาะข้อปรนัย)',
+                    ...(c.noKey.length ? [`• ไม่วิเคราะห์: ${c.noKey.map(x => `ข้อ ${x.no} (${x.why})`).join(', ')}`] : [])], 6);
+                // 2) รายข้อ
+                ws = wb.addWorksheet('รายข้อ', { views: [{ state: 'frozen', xSplit: 1, ySplit: 4 }], properties: { tabColor: { argb: 'FF06B6D4' } } });
+                exTitle(ws, 'ผลการวิเคราะห์รายข้อ', info, 22);
+                exTable(ws, 4, [{ h: 'ข้อ', w: 6 }, { h: 'รหัสข้อ', w: 14 }, { h: 'ประเภท', w: 13 }, { h: 'หัวข้อย่อย', w: 14, al: 'left' }, { h: 'โจทย์', w: 46, al: 'left', wrap: true }, { h: 'ผู้ตอบ', w: 8 },
+                    { h: 'ถูก / ได้เต็ม', w: 9 }, { h: 'ผิด / ได้ 0', w: 9 }, { h: 'ได้บางส่วน', w: 9 }, { h: 'ไม่ได้ตอบ', w: 9 }, { h: 'กลุ่มสูง ถูก/เฉลี่ย', w: 11, fmt: F }, { h: 'กลุ่มต่ำ ถูก/เฉลี่ย', w: 11, fmt: F },
+                    { h: 'p', w: 8, fmt: F, hf: EXC.gain }, { h: 'แปลผล p', w: 12, hf: EXC.gain }, { h: 'r', w: 8, fmt: F, hf: EXC.gain }, { h: 'แปลผล r', w: 14, hf: EXC.gain }, { h: 'r_pb', w: 8, fmt: F, hf: EXC.gain },
+                    { h: 'ผลประเมิน', w: 11, hf: EXC.gain }, { h: 'ข้อเสนอแนะ', w: 18, hf: EXC.gain }, { h: 'เหตุผล', w: 44, al: 'left', wrap: true, hf: EXC.gain }, { h: 'คำตอบที่เข้าใจผิดมากที่สุด', w: 36, al: 'left', wrap: true }, { h: 'ตัวลวงที่ดี', w: 10 }],
+                    c.items.map(it => [it.no, it.id, IA_TYPE[it.type] || it.type, exUn(it.q.tag || ''), exPlain(it.q.text), it.n, it.full, it.zero, it.poly ? it.part : '–', it.blank,
+                        it.poly ? D(it.U.mean) : it.U.ok, it.poly ? D(it.L.mean) : it.L.ok, D(it.p), iaPTxt(it.p), D(it.r), iaRTxt(it.r), D(it.rpb), it.j.q, it.j.act, [it.j.why, it.keyWarn].filter(Boolean).join(' · '), it.miscon || '',
+                        it.type === 'choice' ? `${it.distr.good}/${it.distr.total}` : '–']), { filter: true, hh: 36 });
+                // 3) ตัวลวง (ปรนัยเท่านั้น)
+                const ch = c.items.filter(it => it.type === 'choice');
+                if (ch.length) {
+                    ws = wb.addWorksheet('วิเคราะห์ตัวลวง', { views: [{ state: 'frozen', ySplit: 4 }], properties: { tabColor: { argb: 'FFF97316' } } });
+                    exTitle(ws, 'วิเคราะห์ประสิทธิภาพตัวลวง (Distractor Analysis) — เฉพาะข้อปรนัย', `${info} · กลุ่มสูง/ต่ำ กลุ่มละ ${c.g} คน`, 10);
+                    const rows = []; ch.forEach(it => [...it.opts, ...(it.blankO.n ? [it.blankO] : []), ...(it.other.n ? [it.other] : [])].forEach(o => rows.push([it.no, o.let, o.text, o.key ? 'เฉลย' : '', o.n, it.n ? o.n / it.n : 0, o.u, o.l, c.g ? (o.u - o.l) / c.g : '–', o.eval || ''])));
+                    exTable(ws, 4, [{ h: 'ข้อ', w: 6 }, { h: 'ตัวเลือก', w: 8 }, { h: 'ข้อความตัวเลือก', w: 40, al: 'left', wrap: true }, { h: 'เฉลย', w: 7 }, { h: 'ผู้เลือก (คน)', w: 9 }, { h: 'ร้อยละ', w: 9, fmt: P },
+                        { h: 'กลุ่มสูง', w: 8 }, { h: 'กลุ่มต่ำ', w: 8 }, { h: 'ค่าจำแนกตัวเลือก (สูง−ต่ำ)/n', w: 13, fmt: F }, { h: 'ผลประเมิน', w: 32, al: 'left' }], rows, { filter: true, hh: 36 });
+                    rows.forEach((row, i) => { if (row[3]) ws.getRow(5 + i).eachCell(cell => cell.fill = exFill('FFD1FAE5')); });
+                }
+                // 4) Coding Item Analysis
+                if (c.cod.length) {
+                    ws = wb.addWorksheet('ข้อเขียนโปรแกรม', { views: [{ state: 'frozen', ySplit: 4 }], properties: { tabColor: { argb: 'FF8B5CF6' } } });
+                    exTitle(ws, 'Coding Item Analysis (คะแนนหลายระดับ 0–1 ตามสัดส่วน Test Case ที่ผ่าน)', `${info} · Cronbach α เฉพาะข้อเขียนโปรแกรม = ${iaN(c.alphaCod.v)}`, 12);
+                    exTable(ws, 4, [{ h: 'ข้อ', w: 6 }, { h: 'โจทย์', w: 44, al: 'left', wrap: true }, { h: 'ผู้ตอบ', w: 8 }, { h: 'คะแนนเฉลี่ย (p)', w: 10, fmt: F }, { h: 'SD', w: 8, fmt: F }, { h: 'ได้เต็ม', w: 8 }, { h: 'บางส่วน', w: 8 }, { h: 'ได้ 0', w: 8 },
+                        { h: 'เฉลี่ยกลุ่มสูง', w: 10, fmt: F }, { h: 'เฉลี่ยกลุ่มต่ำ', w: 10, fmt: F }, { h: 'r (ผลต่าง)', w: 9, fmt: F }, { h: 'item-total r', w: 9, fmt: F }, { h: 'ผลประเมิน', w: 11 }, { h: 'สาเหตุที่ไม่ได้เต็มบ่อยที่สุด', w: 40, al: 'left', wrap: true }],
+                        c.cod.map(it => [it.no, exPlain(it.q.text), it.n, D(it.p), it.var == null ? '–' : Math.sqrt(it.var), it.full, it.part, it.zero, D(it.U.mean), D(it.L.mean), D(it.r), D(it.rpb), it.j.q, it.errs.map(([a, n]) => `${a} (${n})`).join(', ')]), { filter: true, hh: 36 });
+                }
+                // 5) เมทริกซ์คะแนน (ตรวจสอบย้อนหลัง)
+                ws = wb.addWorksheet('เมทริกซ์คะแนน', { views: [{ state: 'frozen', xSplit: 3, ySplit: 1 }], properties: { tabColor: { argb: 'FF64748B' } } });
+                const cols = [{ h: 'รหัสนักเรียน', w: 13 }, { h: 'ชื่อ-นามสกุล', w: 24, al: 'left' }, { h: 'ชั้น/ห้อง', w: 9 }, { h: 'กลุ่ม', w: 7 }, { h: 'คะแนนรวม', w: 9, fmt: '0.##' }, ...c.items.map(it => ({ h: `ข้อ ${it.no}${it.poly ? ' 💻' : ''}`, w: 7, fmt: '0.##' })), { h: 'วันเวลาที่สอบ', w: 17, fmt: 'dd/mm/yyyy hh:mm' }, { h: 'รหัสผลสอบ', w: 12 }];
+                const mx = c.takers.slice().sort((a, b) => b.total - a.total).map(t => [t.id, t.name, t.room, t.grp, t.total, ...t.sc.map(v => v == null ? '' : v), exDate(t.r.timestamp), t.r.rid ?? '']);
+                mx.push(['', 'p (ค่าเฉลี่ยรายข้อ)', '', '', D(c.mean), ...c.items.map(it => D(it.p)), '', ''], ['', 'r (อำนาจจำแนก)', '', '', '', ...c.items.map(it => D(it.r)), '', '']);
+                exTable(ws, 1, cols, mx, { filter: true, sumRows: 2, hh: 30 });
+                const buf = await wb.xlsx.writeBuffer(), a = document.createElement('a');
+                a.href = URL.createObjectURL(new Blob([buf], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }));
+                a.download = `ItemAnalysis_${String(course ? course.code : '').replace(/[\\\/:*?"<>|\s]/g, '-')}_หน่วย${uNo}_${c.room === 'ALL' ? 'ทุกห้อง' : c.room.replace(/[\\\/]/g, '-')}_${new Date().toISOString().slice(0, 10)}.xlsx`;
+                document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+                showToast(`ส่งออกรายงาน Item Analysis เรียบร้อย (${wb.worksheets.length} ชีต)`, 'success');
+            } catch (e) { console.error(e); showToast('สร้างไฟล์ไม่สำเร็จ: ' + (e && e.message || e), 'error'); }
+            finally { btn.innerHTML = html; btn.disabled = false; }
         }
 
         function filterStudentList() {
@@ -5001,6 +5830,7 @@
             const s = ADV_STAGES.find(x => x.id === id); if (!s) return;
             if (!advStOpen(s.chapter, s.idx)) { if (!quiet) showToast('🔒 ด่านนี้ยังไม่เปิด', 'info'); return; }
             if (advCurDraftId() && advCurDraftId() !== id) advFlushDraft(true); // เก็บโค้ดด่านเดิมก่อนสลับ
+            if (advCurDraftId() !== id) advClearRunIO(); // เปลี่ยนข้อ → ล้าง Input/ผลรันของข้อเดิม
             ADV.stage = s; ADV.free = false; ADV.lastStageId = id; advCloseModal();
             advFillArena();
             advCodeEl.value = advPickCode(s); advGutter(); advCodeEl.scrollTop = 0; advSetSaved('');
@@ -5010,6 +5840,7 @@
         }
         function advOpenFree(quiet) {
             if (advCurDraftId() && advCurDraftId() !== ADV_FREE) advFlushDraft(true);
+            if (advCurDraftId() !== ADV_FREE) advClearRunIO();
             ADV.stage = null; ADV.free = true; advCloseModal();
             advFillArena();
             const d = advGetLocalDraft(ADV_FREE);
@@ -5055,6 +5886,7 @@
             advEl('adv-result').className = 'rounded-2xl border-2 border-slate-200 bg-slate-50 p-4 min-h-[10rem] overflow-auto';
             advEl('adv-result').innerHTML = `<div class="text-slate-400 text-center mt-6 font-game"><div class="text-4xl mb-2">${icon}</div>${html}</div>`;
         }
+        function advClearRunIO() { const i = advEl('adv-stdin'); if (i) i.value = ''; }
         function advBusy(b, label) {
             advEl('adv-run').disabled = b; advEl('adv-clear').disabled = b; advEl('adv-check').disabled = b || !ADV.stage;
             if (b) advResult('⏳', label || 'กำลังรัน...');
@@ -5124,7 +5956,63 @@
                 }
                 if (all) info = await advOnPass(s, src);
             } finally { advBusy(false); }
-            if (info) setTimeout(() => advShowComplete(info), 900);
+            if (info) setTimeout(() => info.boss ? advBossVictory(info, () => advShowComplete(info)) : advShowComplete(info), 900);
+        }
+
+        // ---------- ฉากฉลองชนะบอส: แสงหมุน แฟลช บอสระเบิด ถ้วยรางวัล พลุ เสียงแฟนแฟร์ → แล้วจึงไปหน้าสรุปผล/ด่านถัดไป ----------
+        function advFanfare() {
+            try {
+                const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+                const ac = advFanfare.ac || (advFanfare.ac = new AC()); if (ac.state === 'suspended') ac.resume();
+                const t0 = ac.currentTime + .05, master = ac.createGain(); master.gain.value = .18; master.connect(ac.destination);
+                // บูม (ตอนบอสระเบิด) + ทำนองชัยชนะ C–E–G–C ยาว
+                const boom = ac.createOscillator(), bg = ac.createGain(); boom.type = 'sine';
+                boom.frequency.setValueAtTime(140, t0 + .8); boom.frequency.exponentialRampToValueAtTime(40, t0 + 1.3);
+                bg.gain.setValueAtTime(0, t0); bg.gain.setValueAtTime(1.4, t0 + .8); bg.gain.exponentialRampToValueAtTime(.001, t0 + 1.4);
+                boom.connect(bg).connect(master); boom.start(t0 + .8); boom.stop(t0 + 1.45);
+                [[523.25, 1.1, .16], [659.25, 1.28, .16], [783.99, 1.46, .16], [1046.5, 1.64, .9], [783.99, 1.64, .9], [659.25, 1.64, .9]].forEach(([f, at, len]) => {
+                    const o = ac.createOscillator(), g = ac.createGain(); o.type = 'triangle'; o.frequency.value = f;
+                    g.gain.setValueAtTime(0, t0 + at); g.gain.linearRampToValueAtTime(.55, t0 + at + .02); g.gain.exponentialRampToValueAtTime(.001, t0 + at + len);
+                    o.connect(g).connect(master); o.start(t0 + at); o.stop(t0 + at + len + .05);
+                });
+            } catch (e) { /* ไม่มีเสียงก็ไม่เป็นไร */ }
+        }
+        function advFirework(host, x, y, delay) {
+            const cols = ['#fde047', '#f97316', '#f43f5e', '#22d3ee', '#a78bfa', '#4ade80', '#fff'];
+            const fw = document.createElement('div'); fw.className = 'bv-fw'; fw.style.left = x + '%'; fw.style.top = y + '%';
+            const n = 14, r = 60 + Math.random() * 70, c = cols[Math.floor(Math.random() * cols.length)];
+            fw.innerHTML = Array.from({ length: n }, (_, i) => { const a = i / n * Math.PI * 2; return `<i style="--x:${Math.cos(a) * r}px;--y:${Math.sin(a) * r + 20}px;--c:${i % 3 ? c : '#fff'};--d:${delay}s"></i>`; }).join('');
+            host.appendChild(fw);
+        }
+        function advBossVictory(info, done) {
+            const s = info.s, icon = ADV_BOSS_ICON[s.chapter.id] || '👹';
+            document.querySelector('.bv')?.remove();
+            const o = document.createElement('div'); o.className = 'bv'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-label', 'ปราบบอสสำเร็จ');
+            o.innerHTML = `<div class="bv-rays"></div><div class="bv-glow"></div><div class="bv-ring"></div>
+                <div class="bv-stage">
+                    <div class="bv-boss" aria-hidden="true">${icon}</div>
+                    <div class="bv-trophy" aria-hidden="true">🏆</div>
+                    <div class="bv-title">VICTORY!</div>
+                    <div class="bv-sub">ปราบบอสเกาะ${esc(s.chapter.name)} สำเร็จ!</div>
+                    ${info.first ? `<div class="bv-badge">${icon} ได้รับตราพิชิตบอส</div>` : `<div class="bv-badge">✅ ชนะบอสอีกครั้ง</div>`}
+                </div>
+                <div class="bv-flash"></div>
+                <div class="bv-skip">แตะที่ใดก็ได้เพื่อไปต่อ ➜</div>`;
+            // พลุ 3 ระลอก รอบ ๆ ถ้วยรางวัล
+            [[22, 25, 1], [78, 22, 1.2], [50, 12, 1.45], [15, 60, 1.9], [85, 58, 2.1], [35, 18, 2.5], [65, 30, 2.7], [50, 70, 3]].forEach(([x, y, d]) => advFirework(o, x, y, d));
+            document.body.appendChild(o);
+            advFanfare();
+            setTimeout(advConfetti, 1100);
+            let closed = false;
+            const finish = () => {
+                if (closed) return; closed = true; clearTimeout(auto);
+                o.classList.add('out'); setTimeout(() => o.remove(), 450);
+                done && done();
+            };
+            const shown = Date.now(), auto = setTimeout(finish, 4600);
+            o.addEventListener('click', () => { if (Date.now() - shown > 700) finish(); });
+            o.addEventListener('keydown', e => { if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') finish(); });
+            o.tabIndex = -1; o.focus();
         }
         const advShow = v => esc(normOut(v)).replace(/\n/g, ' ⏎ ');
 
@@ -5182,6 +6070,7 @@
             nb.classList.toggle('hidden', !next);
             if (next) { nb.textContent = `ด่านต่อไป ${advLabel(next)} ➜`; nb.onclick = () => advLoadStage(next.id); }
             advShowScreen('complete');
+            advEl('adv-screen-complete').classList.toggle('bv-won', !!info.boss);
             const tr = document.querySelector('#adv-screen-complete .adv-trophy'); tr.classList.remove('adv-trophy'); void tr.offsetWidth; tr.classList.add('adv-trophy');
             advConfetti();
         }
@@ -5917,13 +6806,89 @@
         }
 
         // ---------- ส่งออก Excel ภาพรวม (หลายชีต) ----------
-        function taExport() {
-            if (typeof XLSX === 'undefined') { showToast('ไม่สามารถโหลดไลบรารีสร้างไฟล์ Excel ได้', 'error'); return; }
+        // Sheet 1 "สรุปภาพรวม": KPI · กราฟ 4 รูปเรียงแถวบน · ตารางนักเรียนทุกคน (คะแนนรายหน่วย ก่อน/หลัง N-Gain อันดับ)
+        function taSheetOverview(wb, c, info) {
+            const ws = wb.addWorksheet('สรุปภาพรวม', { views: [{ showGridLines: false }], properties: { tabColor: { argb: 'FF059669' } } });
+            const ms = c.ms, units = c.units, U = units.length, f = v => v == null ? null : v / 100;
+            // ---- ตาราง (กำหนดคอลัมน์ก่อน เพื่อใช้ความกว้างวางกราฟ) ----
+            const cols = [{ h: 'ลำดับ', w: 6 }, { h: 'รหัสนักเรียน', w: 12 }, { h: 'ชื่อ-นามสกุล', w: 24, al: 'left' }, { h: 'ชั้น/ห้อง', w: 9 }, { h: 'เลขที่', w: 6 }];
+            units.forEach(() => cols.push({ h: 'ก่อน', w: 8, fmt: '0.0%', hf: EXC.pre }, { h: 'หลัง', w: 8, fmt: '0.0%', hf: EXC.post }));
+            cols.push({ h: 'ก่อนเรียน เฉลี่ย', w: 10, fmt: '0.0%', hf: EXC.pre }, { h: 'หลังเรียน เฉลี่ย', w: 10, fmt: '0.0%', hf: EXC.post }, { h: 'N-Gain เฉลี่ย', w: 10, fmt: '0.0%', hf: EXC.gain }, { h: 'ระดับ', w: 9, hf: EXC.gain },
+                { h: 'อันดับ (หลังเรียน)', w: 9 }, { h: 'ด่านที่ผ่าน', w: 9 }, { h: 'สถานะ', w: 14 });
+            const nc = cols.length;
+            cols.forEach((cc, i) => ws.getColumn(i + 1).width = cc.w);
+            exTitle(ws, 'สรุปภาพรวมการติดตามพัฒนาการนักเรียน (Learning Analytics)', info, nc);
+            // ---- KPI ----
+            const allPre = ms.flatMap(m => m.perUnit.map(x => x.pre)), allPost = ms.flatMap(m => m.perUnit.map(x => x.post)), allGain = ms.flatMap(m => m.perUnit.map(x => x.gain));
+            const gAvg = taAvg(allGain), nPair = allGain.filter(x => x != null).length, watch = ms.filter(m => m.status === 'risk' || m.status === 'idle').length;
+            const kpis = [['👩‍🎓 จำนวนนักเรียน', ms.length, '#,##0', `เริ่มเรียนแล้ว ${ms.filter(m => m.started).length} คน`, 'FF0F172A'],
+                ['📝 คะแนนเฉลี่ยก่อนเรียน', f(taAvg(allPre)), '0.0%', `${allPre.filter(x => x != null).length} ผลสอบ`, 'FFB45309'],
+                ['🎓 คะแนนเฉลี่ยหลังเรียน', f(taAvg(allPost)), '0.0%', `${allPost.filter(x => x != null).length} ผลสอบ`, 'FF047857'],
+                ['📈 N-Gain เฉลี่ย', gAvg, '0.0%', gAvg == null ? 'ต้องมีคะแนนครบคู่' : `ระดับ${exLevel(gAvg)} · ${nPair} คู่คะแนน`, 'FF4338CA'],
+                ['🗺️ ด่านที่ผ่านเฉลี่ย', taAvg(ms.map(m => m.passed.size)), '0.0', `จาก ${ADV_STAGES.length} ด่าน`, 'FF0369A1'],
+                ['⚠️ ควรติดตาม', watch, '#,##0', `เสี่ยง ${ms.filter(m => m.status === 'risk').length} · ยังไม่เริ่ม ${ms.filter(m => m.status === 'idle').length}`, watch ? 'FFBE123C' : 'FF0F172A']];
+            const span = Math.max(2, Math.floor(nc / 6));
+            kpis.forEach(([lbl, val, fmt, sub, color], i) => {
+                const a = 1 + i * span, b = i === 5 ? Math.max(a + span - 1, nc) : a + span - 1;
+                [[4, lbl, { size: 9, color: { argb: EXC.muted } }], [5, val ?? '–', { size: 18, bold: true, color: { argb: color } }], [6, sub, { size: 8, color: { argb: EXC.muted } }]].forEach(([r, v, font]) => {
+                    ws.mergeCells(r, a, r, b); const cell = ws.getCell(r, a); cell.value = v; cell.font = { name: EXF, ...font }; if (r === 5 && typeof v === 'number') cell.numFmt = fmt;
+                    cell.alignment = { horizontal: 'center', vertical: 'middle' };
+                    for (let k = a; k <= b; k++) { const cc = ws.getCell(r, k); cc.fill = exFill('FFF8FAFC'); cc.border = { left: k === a ? exLine : undefined, right: k === b ? exLine : undefined, top: r === 4 ? exLine : undefined, bottom: r === 6 ? exLine : undefined }; }
+                });
+            });
+            ws.getRow(5).height = 30;
+            // ---- กราฟ 4 รูป (แถว 8–20) ----
+            const ttl = t => ({ display: true, text: t, font: { size: 13, weight: 'bold', family: 'Tahoma' }, color: '#0f172a', padding: { bottom: 8 } });
+            const lg = { position: 'bottom', labels: { boxWidth: 10, font: { size: 10, family: 'Tahoma' } } };
+            const r1 = v => v == null ? null : +v.toFixed(1), lab = units.map((u, i) => `หน่วย ${i + 1}`);
+            const lv = [['สูง (≥70%)', g => g >= .7], ['ปานกลาง', g => g >= .3 && g < .7], ['ต่ำ (<30%)', g => g < .3]];
+            const lvN = [...lv.map(([, fn]) => ms.filter(m => m.gain != null && fn(m.gain)).length), ms.filter(m => m.gain == null).length];
+            const post = units.map(u => ms.map(m => m.perUnit.find(x => x.u.id === u.id)?.post).filter(v => v != null));
+            const tags = (c.tags || []).filter(t => t.pre != null || t.post != null).slice(0, 8);
+            const radar = tags.length >= 3 ? { labels: tags.map(t => exUn(t.tag).slice(0, 14)), sets: [['ก่อนเรียน', tags.map(t => r1(t.pre)), '#f59e0b'], ['หลังเรียน', tags.map(t => r1(t.post)), '#10b981']], title: 'ทักษะรายหัวข้อ: ตอบถูก (%)' }
+                : { labels: ADV_CHAPTERS.filter(x => x.stages.length).map(x => advClip(x.name, 12)), sets: [['ผ่านด่านเฉลี่ย', ADV_CHAPTERS.filter(x => x.stages.length).map(ch => r1(taAvg(ms.map(m => { const i = m.islands.find(z => z.ch.id === ch.id); return i ? i.n / i.total * 100 : 0; })))), '#6366f1']], title: 'ทักษะ Python: ผ่านด่านรายเกาะ (%)' };
+            const W = 360, H = 250;
+            const imgs = [
+                exChartPng({ type: 'bar', data: { labels: [...lv.map(x => x[0]), 'ยังไม่ครบคู่'], datasets: [{ data: lvN, backgroundColor: ['#10b981', '#6366f1', '#f43f5e', '#cbd5e1'], borderRadius: 4, barThickness: 18 }] },
+                    options: { indexAxis: 'y', plugins: { title: ttl('จำนวนนักเรียนตามระดับ N-Gain (คน)'), legend: { display: false }, exLbl: { suffix: ' คน', digits: 0 } }, scales: { x: { beginAtZero: true, grace: '15%', ticks: { precision: 0 } } } } }, W, H),
+                exChartPng({ type: 'line', data: { labels: lab, datasets: [['สูงสุด', post.map(a => a.length ? Math.max(...a) : null), '#10b981'], ['เฉลี่ย', post.map(a => r1(iaMean(a))), '#6366f1'], ['ต่ำสุด', post.map(a => a.length ? Math.min(...a) : null), '#f43f5e']]
+                    .map(([l, d, col]) => ({ label: l, data: d, borderColor: col, backgroundColor: col, borderWidth: 2, pointRadius: 4, spanGaps: true })) },
+                    options: { plugins: { title: ttl('คะแนนหลังเรียน: สูงสุด / เฉลี่ย / ต่ำสุด (%)'), legend: lg, exLbl: { show: false } }, scales: { y: { min: 0, max: 105, ticks: { stepSize: 20, callback: v => v <= 100 ? v : '' } } } } }, W, H),
+                exChartPng({ type: 'bar', data: { labels: lab, datasets: [['ก่อนเรียน', '#f59e0b', x => x.pre], ['หลังเรียน', '#10b981', x => x.post]].map(([l, col, fn]) => ({ label: l, backgroundColor: col, borderRadius: 4,
+                    data: units.map(u => r1(taAvg(ms.map(m => fn(m.perUnit.find(x => x.u.id === u.id) || {}))))) })) },
+                    options: { plugins: { title: ttl('คะแนนเฉลี่ยก่อน–หลังเรียน รายหน่วย (%)'), legend: lg, exLbl: { digits: 0 } }, scales: { y: { min: 0, max: 110, ticks: { callback: v => v <= 100 ? v : '' } } } } }, W, H),
+                exChartPng({ type: 'radar', data: { labels: radar.labels, datasets: radar.sets.map(([l, d, col]) => ({ label: l, data: d, borderColor: col, backgroundColor: col + '33', borderWidth: 2, pointRadius: 3, pointBackgroundColor: col })) },
+                    options: { plugins: { title: ttl(radar.title), legend: lg, exLbl: { show: false } }, scales: { r: { min: 0, max: 100, ticks: { stepSize: 25, backdropColor: 'transparent', font: { size: 9 } }, pointLabels: { font: { size: 10, family: 'Tahoma' } } } } } }, W, H)];
+            // วางกราฟตามพิกัดพิกเซล (คอลัมน์กว้างไม่เท่ากัน)
+            const px = cols.map(cc => cc.w * 7 + 5), colAt = p => { let s = 0; for (let i = 0; i < px.length; i++) { if (s + px[i] > p) return i + (p - s) / px[i]; s += px[i]; } return px.length + (p - s) / 64; };
+            const gap = 12, totalPx = px.reduce((a, b) => a + b, 0), w = Math.max(300, Math.min(W, (totalPx - gap * 3) / 4));
+            imgs.forEach((url, i) => { if (!url) return; const id = wb.addImage({ base64: url, extension: 'png' }); ws.addImage(id, { tl: { col: colAt(i * (w + gap)), row: 7.2 }, ext: { width: w, height: w * H / W } }); });
+            // ---- ตารางนักเรียน (แถว 22–23 หัวตาราง) ----
+            exGroupRow(ws, 22, [[1, 5, 'ข้อมูลนักเรียน'], ...units.map((u, i) => [6 + i * 2, 7 + i * 2, `หน่วย ${i + 1}`, i % 2 ? EXC.group : EXC.head]), [6 + U * 2, 9 + U * 2, 'ภาพรวม', EXC.gain], [10 + U * 2, nc, 'การเรียนรู้', EXC.group]]);
+            const ranked = ms.filter(m => m.post != null).map(m => m.post).sort((a, b) => b - a), rank = v => v == null ? '–' : ranked.indexOf(v) + 1;
+            const list = ms.slice().sort((a, b) => String(a.s.class + '/' + a.s.room).localeCompare(String(b.s.class + '/' + b.s.room), 'th', { numeric: true }) || (+a.s.number || 0) - (+b.s.number || 0));
+            const rows = list.map((m, i) => { const row = [i + 1, exUn(m.s.studentId), exUn(`${m.s.firstname} ${m.s.lastname}`), exUn(`${m.s.class}/${m.s.room}`), exUn(m.s.number)];
+                units.forEach(u => { const x = m.perUnit.find(z => z.u.id === u.id) || {}; row.push(f(x.pre), f(x.post)); });
+                return row.concat([f(m.pre), f(m.post), m.gain, exLevel(m.gain) || '–', rank(m.post), m.passed.size, TA_STATUS_TXT[m.status] || '']); });
+            const first = 24, last = first + rows.length - 1, rg = k => `${exCol(k)}${first}:${exCol(k)}${Math.max(first, last)}`;
+            const avg = ['', '', 'ค่าเฉลี่ย', '', ''];
+            for (let k = 6; k <= 8 + U * 2; k++) { const vs = rows.map(r => r[k - 1]).filter(v => typeof v === 'number'); avg.push(exF(`IFERROR(AVERAGE(${rg(k)}),"–")`, vs.length ? iaMean(vs) : '–')); }
+            avg.push(exLevel(gAvg) || '', '', exF(`IFERROR(AVERAGE(${rg(11 + U * 2)}),"–")`, taAvg(ms.map(m => m.passed.size)) ?? '–'), '');
+            exTable(ws, 23, cols, [...rows, avg], { filter: true, sumRows: 1 });
+            ws.getCell(last + 1, 11 + U * 2).numFmt = '0.0';
+            // ระบายสีสถานะ/ระดับ
+            rows.forEach((r, i) => { const row = ws.getRow(first + i), st = ms.find(m => m === list[i]).status;
+                const sc = row.getCell(nc); if (st === 'risk') sc.font = { name: EXF, size: 10, bold: true, color: { argb: 'FFBE123C' } }; else if (st === 'great') sc.font = { name: EXF, size: 10, bold: true, color: { argb: 'FF047857' } };
+                const lc = row.getCell(9 + U * 2), lvv = r[8 + U * 2]; if (lvv === 'สูง') lc.font = { name: EXF, size: 10, bold: true, color: { argb: 'FF047857' } }; else if (lvv === 'ต่ำ') lc.font = { name: EXF, size: 10, bold: true, color: { argb: 'FFBE123C' } }; });
+            ws.pageSetup = { orientation: 'landscape', fitToPage: true, fitToWidth: 1, fitToHeight: 0, paperSize: 9 };
+            return ws;
+        }
+        async function taExport() {
             const c = TA.ctx; if (!c || !c.ms.length) { showToast('ยังไม่มีข้อมูลให้ส่งออก', 'warning'); return; }
             const un = v => String(v ?? '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&');
             const r1 = v => v == null ? '' : +Number(v).toFixed(1);
-            const wb = XLSX.utils.book_new();
-            const add = (name, rows) => XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(rows.length ? rows : [{ 'ข้อมูล': 'ไม่มีข้อมูล' }]), name);
+            const sheets = [];
+            const add = (name, rows) => sheets.push([name, rows]);
             add('รายบุคคล', c.ms.map(m => ({ 'รหัสนักเรียน': un(m.s.studentId), 'ชื่อ-นามสกุล': un(m.s.firstname + ' ' + m.s.lastname), 'ชั้น/ห้อง': un(m.s.class + '/' + m.s.room), 'เลขที่': un(m.s.number),
                 'ก่อนเรียน (%)': r1(m.pre), 'หลังเรียน (%)': r1(m.post), 'N-Gain (%)': m.gain == null ? '' : r1(m.gain * 100), 'ด่านที่ผ่าน': m.passed.size, 'ด่านทั้งหมด': ADV_STAGES.length, 'ชนะบอส': m.bosses, 'ดาว': m.stars,
                 'จำนวน Run': m.runs, 'จำนวนตรวจคำตอบ': m.checks, 'ข้อผิดพลาดที่พบบ่อย': m.errs[0] ? advErrLabel(m.errs[0][0]) : '', 'ทักษะที่ต้องพัฒนา': m.tags.filter(t => t.pct < 60).map(t => un(t.tag)).join(', '),
@@ -5937,8 +6902,24 @@
             add('ทักษะ', (c.tags || []).map(t => ({ 'หัวข้อ': un(t.tag), 'ตอบถูกล่าสุด (%)': r1(t.pct), 'ก่อนเรียน (%)': r1(t.pre), 'หลังเรียน (%)': r1(t.post) })));
             add('รายด่าน', (c.stageStats || []).map(x => ({ 'เกาะ': un(x.st.chapter.name), 'ด่าน': advLabel(x.st), 'ชื่อด่าน': un(x.st.title), 'ด่านบอส': x.st.boss ? 'ใช่' : '', 'ผ่าน (คน)': x.pass, 'อัตราผ่าน (%)': r1(x.rate), 'ลองแล้ว (คน)': x.tried, 'ยังติด (คน)': x.stuck, 'ตรวจเฉลี่ยก่อนผ่าน (ครั้ง)': r1(x.avgChecks) })));
             add('ข้อผิดพลาด', (c.errTypes || []).map(([t, n]) => ({ 'ประเภท': advErrLabel(t), 'จำนวนครั้ง': n, 'แนวทางการสอน': ADV_TEACH_TIP[t] || '' })));
-            XLSX.writeFile(wb, `LearningAnalytics_${c.room === 'ALL' ? 'ทุกห้อง' : c.room.replace('/', '-')}_${new Date().toISOString().slice(0, 10)}.xlsx`);
-            showToast('ส่งออกไฟล์ Excel (5 ชีต) เรียบร้อย', 'success');
+            try {
+                const ExcelJS = await exLoadLib(), wb = new ExcelJS.Workbook(); wb.creator = 'PKW Python Adventure'; wb.created = new Date(); wb.calcProperties.fullCalcOnLoad = true;
+                const course = coursesData.find(x => x.id === c.courseId);
+                const info = `${course ? un(courseLabel(course)) : ''} · ${c.room === 'ALL' ? 'ทุกห้องเรียน' : 'ห้อง ' + c.room} · ${c.units.length} หน่วยการเรียนรู้ · ส่งออกเมื่อ ${new Date().toLocaleString('th-TH')}`;
+                taSheetOverview(wb, c, info);
+                sheets.forEach(([name, rows]) => {
+                    const ws = wb.addWorksheet(name, { views: [{ state: 'frozen', ySplit: 1 }] });
+                    if (!rows.length) rows = [{ 'ข้อมูล': 'ไม่มีข้อมูล' }];
+                    const keys = Object.keys(rows[0]);
+                    exTable(ws, 1, keys.map(k => ({ h: k, w: Math.max(8, Math.min(40, Math.max(k.length * .9, ...rows.map(r => String(r[k] ?? '').length)) + 2)), wrap: /เหตุผล|ทักษะ|แนวทาง|ช่วยเหลือเพิ่ม/.test(k) })),
+                        rows.map(r => keys.map(k => r[k] === '' ? null : r[k])), { filter: true, hh: 34 });
+                });
+                const buf = await wb.xlsx.writeBuffer(), a = document.createElement('a');
+                a.href = URL.createObjectURL(new Blob([buf], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }));
+                a.download = `LearningAnalytics_${c.room === 'ALL' ? 'ทุกห้อง' : c.room.replace(/[\\\/]/g, '-')}_${new Date().toISOString().slice(0, 10)}.xlsx`;
+                document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+                showToast(`ส่งออกไฟล์ Excel (${wb.worksheets.length} ชีต) เรียบร้อย`, 'success');
+            } catch (e) { console.error(e); showToast('สร้างไฟล์ Excel ไม่สำเร็จ: ' + (e && e.message || e), 'error'); }
         }
 
         // ===================== รายงานรายบุคคล (ใช้ทั้งครูและนักเรียน) =====================
