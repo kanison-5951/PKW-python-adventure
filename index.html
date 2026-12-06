@@ -117,6 +117,98 @@
         .lb-pill.lb-on{background:#fff;color:#1d4ed8;box-shadow:0 2px 0 rgba(30,64,175,.15)}
         .lb-crown{animation:pinBob 1.6s ease-in-out infinite}
         .lb-me-pod .font-game{color:#1d4ed8}
+        /* ===================== ทำเนียบนักผจญภัย (Adventure Hall of Fame) ===================== */
+        .hof{position:relative;overflow:hidden;border-radius:28px;border:4px solid #fff;box-shadow:0 18px 40px rgba(15,40,90,.28);
+            background:#7cc8f5 url('home-bg.jpg') center 38%/cover no-repeat;padding:18px 16px 0;min-height:420px;isolation:isolate}
+        .hof::before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(14,58,120,.25),rgba(14,58,120,.05) 35%,rgba(255,255,255,0) 60%,rgba(191,219,254,.55) 100%)}
+        .hof-shield{position:absolute;left:22px;top:16px;width:86px;height:98px;display:grid;place-items:center;text-align:center;color:#fff;
+            background:linear-gradient(180deg,#1e3a8a,#1d4ed8);clip-path:polygon(50% 0,100% 14%,100% 60%,50% 100%,0 60%,0 14%);
+            filter:drop-shadow(0 4px 0 #b45309) drop-shadow(0 8px 12px rgba(0,0,0,.35));font:700 20px/1 'Mitr',sans-serif;letter-spacing:.04em}
+        .hof-shield span{display:block;font-size:30px;margin-top:4px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.3))}
+        .hof-flag{position:absolute;right:26px;top:14px;width:112px;padding:14px 8px 26px;text-align:center;color:#fff;font:700 15px/1.15 'Mitr',sans-serif;
+            background:linear-gradient(180deg,#1e40af,#1e3a8a);clip-path:polygon(0 0,100% 0,100% 100%,50% 84%,0 100%);transform:rotate(6deg);
+            box-shadow:inset 0 0 0 3px #fbbf24;filter:drop-shadow(0 8px 12px rgba(0,0,0,.35));text-shadow:0 2px 0 rgba(0,0,0,.3)}
+        .hof-head{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+        .hof-plaque{position:relative;padding:.35em 1.6em .45em;border-radius:22px;background:linear-gradient(180deg,#9a3412,#7c2d12 55%,#5b1d0b);
+            border:4px solid #fbbf24;box-shadow:0 0 0 3px #92400e,0 8px 0 #451a03,0 16px 26px rgba(0,0,0,.35)}
+        .hof-plaque h2{margin:0;font:700 clamp(26px,4.6vw,46px)/1.15 'Mitr',sans-serif;background:linear-gradient(180deg,#fff7c2,#fde047 40%,#f59e0b);
+            -webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 #451a03)}
+        .hof-plaque::before,.hof-plaque::after{content:'⭐';position:absolute;top:50%;transform:translateY(-50%);font-size:clamp(22px,3vw,34px);filter:drop-shadow(0 3px 2px rgba(0,0,0,.35))}
+        .hof-plaque::before{left:-.9em}.hof-plaque::after{right:-.9em}
+        .hof-crown-top{position:absolute;left:50%;top:-.95em;transform:translateX(-50%);font-size:26px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.3))}
+        .hof-ribbon{margin-top:-14px;position:relative;z-index:1;padding:.2em 1.6em;font:600 clamp(13px,1.7vw,17px)/1.4 'Mitr',sans-serif;color:#fff;letter-spacing:.02em;
+            background:linear-gradient(180deg,#3b82f6,#1d4ed8);border:2px solid #fff;border-radius:10px;box-shadow:0 4px 0 #1e3a8a}
+        .hof-sub{padding:.3em 1.1em;border-radius:999px;background:rgba(255,255,255,.88);border:2px solid #fff;color:#1e3a8a;font:500 14px 'Mitr',sans-serif;box-shadow:0 4px 12px rgba(15,40,90,.2)}
+        .hof-scout{position:absolute;left:-10px;bottom:0;height:min(300px,72%);pointer-events:none;filter:drop-shadow(0 10px 14px rgba(0,0,0,.3));z-index:1}
+        .hof-pod{position:relative;z-index:2;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end;gap:10px;max-width:680px;margin:14px auto 0}
+        .hof-p{display:flex;flex-direction:column;align-items:center;min-width:0}
+        .hof-av{position:relative;width:86px;height:86px;border-radius:24px;padding:4px;background:#fff;box-shadow:0 8px 18px rgba(15,40,90,.3)}
+        .hof-av>span{width:100%!important;height:100%!important;border-radius:20px!important;font-size:30px}
+        .hof-p.r1 .hof-av{width:116px;height:116px;border-radius:30px;box-shadow:0 0 0 4px #fde047,0 0 34px 10px rgba(253,224,71,.75),0 10px 20px rgba(15,40,90,.3)}
+        .hof-p.r1 .hof-av>span{border-radius:26px!important}
+        .hof-p .hof-crown{position:absolute;left:50%;top:-30px;transform:translateX(-50%);font-size:34px;animation:pinBob 1.6s ease-in-out infinite;filter:drop-shadow(0 3px 2px rgba(0,0,0,.3))}
+        .hof-name{margin-top:8px;max-width:100%;padding:.25em .9em;border-radius:14px;background:linear-gradient(180deg,#fffdf5,#fef3c7);border:2px solid #fcd34d;
+            box-shadow:0 4px 0 rgba(146,64,14,.35);text-align:center;font:600 14px/1.25 'Mitr',sans-serif;color:#1e293b}
+        .hof-name b{display:block;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+        .hof-name small{display:block;font-size:11px;color:#64748b;font-weight:400}
+        .hof-p.me .hof-name{border-color:#60a5fa;background:linear-gradient(180deg,#fff,#dbeafe)}
+        .hof-ped{width:100%;margin-top:8px;border-radius:18px 18px 0 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:10px 6px;
+            border:3px solid rgba(255,255,255,.85);border-bottom:0;box-shadow:inset 0 6px 0 rgba(255,255,255,.45),inset 0 -10px 18px rgba(0,0,0,.12)}
+        .hof-p.r1 .hof-ped{height:132px;background:linear-gradient(180deg,#fde68a,#fbbf24 45%,#d97706)}
+        .hof-p.r2 .hof-ped{height:104px;background:linear-gradient(180deg,#e2e8f0,#cbd5e1 45%,#94a3b8)}
+        .hof-p.r3 .hof-ped{height:90px;background:linear-gradient(180deg,#fed7aa,#fb923c 45%,#c2410c)}
+        .hof-rank{padding:.15em .9em;border-radius:999px;color:#fff;font:600 15px 'Mitr',sans-serif;box-shadow:0 3px 0 rgba(0,0,0,.25)}
+        .hof-p.r1 .hof-rank{background:#78350f;font-size:19px}.hof-p.r2 .hof-rank{background:#1e3a8a}.hof-p.r3 .hof-rank{background:#7c2d12}
+        .hof-val{display:flex;align-items:center;gap:.35em;padding:.15em .8em;border-radius:999px;background:rgba(255,255,255,.75);font:700 17px 'Mitr',sans-serif;color:#1e293b}
+        .hof-p.r1 .hof-val{font-size:22px}
+        .hof-empty{position:relative;z-index:2;margin:28px auto 30px;max-width:520px;text-align:center;padding:18px;border-radius:20px;background:rgba(255,255,255,.9);font:500 16px 'Mitr',sans-serif;color:#1e3a8a}
+        /* แถบตัวกรอง */
+        .hof-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:10px;border-radius:22px;background:rgba(255,255,255,.92);border:2px solid #fff;
+            box-shadow:0 8px 20px rgba(15,40,90,.12);font-family:'Mitr',sans-serif;font-size:14px}
+        .hof-seg{display:flex;gap:2px;padding:4px;border-radius:999px;background:#eef2ff;box-shadow:inset 0 2px 4px rgba(30,64,175,.08)}
+        .hof-seg .lb-pill{border-radius:999px;padding:.4em 1em;color:#334155}
+        .hof-seg .lb-pill.lb-on{color:#fff;background:linear-gradient(180deg,#3b82f6,#1d4ed8);box-shadow:0 3px 0 #1e3a8a}
+        .hof-seg.period .lb-pill.lb-on{background:linear-gradient(180deg,#818cf8,#4f46e5);box-shadow:0 3px 0 #3730a3}
+        .hof-ctl{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-left:auto}
+        .hof-ctl select,.hof-ctl button{height:40px;border-radius:999px;border:2px solid #dbeafe;background:#fff;color:#1e3a8a;padding:0 14px;font:500 14px 'Mitr',sans-serif;box-shadow:0 3px 0 #dbeafe}
+        .hof-ctl button:hover{background:#eff6ff}
+        /* รายการอันดับ */
+        .hof-list{background:rgba(255,255,255,.96);border-radius:24px;border:2px solid #fff;box-shadow:0 10px 24px rgba(15,40,90,.12);padding:6px 10px}
+        .hof-row{display:flex;align-items:center;gap:14px;padding:12px 8px;border-bottom:1px solid #e2e8f0}
+        .hof-row:last-child{border-bottom:0}
+        .hof-row.me{background:#eff6ff;border-radius:16px;box-shadow:inset 0 0 0 2px #93c5fd}
+        .hof-medal{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:700 18px 'Mitr',sans-serif;color:#475569;background:#f1f5f9;border:3px solid #e2e8f0}
+        .hof-medal.m1{color:#78350f;background:radial-gradient(circle at 35% 30%,#fff7c2,#fbbf24 60%,#d97706);border-color:#fde68a;box-shadow:0 3px 0 #b45309}
+        .hof-medal.m2{color:#1e293b;background:radial-gradient(circle at 35% 30%,#fff,#cbd5e1 60%,#94a3b8);border-color:#e2e8f0;box-shadow:0 3px 0 #64748b}
+        .hof-medal.m3{color:#fff;background:radial-gradient(circle at 35% 30%,#fed7aa,#fb923c 60%,#c2410c);border-color:#fed7aa;box-shadow:0 3px 0 #9a3412}
+        .hof-row .hof-ava{flex:none;width:52px;height:52px;border-radius:16px;padding:3px;background:#fff;box-shadow:0 3px 8px rgba(15,40,90,.2)}
+        .hof-row .hof-ava>span{width:100%!important;height:100%!important;border-radius:13px!important}
+        .hof-row b.nm{display:block;font:600 16px 'Mitr',sans-serif;color:#0f172a;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+        .hof-row .sb{font-size:12px;color:#64748b}
+        .hof-bar2{height:12px;border-radius:999px;background:#e2e8f0;overflow:hidden;margin-top:6px;box-shadow:inset 0 1px 2px rgba(0,0,0,.08)}
+        .hof-bar2 i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#fbbf24,#f97316);box-shadow:inset 0 2px 0 rgba(255,255,255,.4)}
+        .hof-score{flex:none;text-align:right;font-family:'Mitr',sans-serif;min-width:56px}
+        .hof-score b{display:block;font-size:24px;line-height:1;color:#0f172a}.hof-score small{font-size:11px;color:#64748b}
+        .hof-gift{flex:none;font-size:28px;width:36px;text-align:center;filter:drop-shadow(0 3px 3px rgba(0,0,0,.2))}
+        .hof-row.r1 .hof-gift{filter:drop-shadow(0 0 8px rgba(250,204,21,.9))}
+        @media (max-width:1180px){.hof-scout{display:none}}
+        @media (max-width:900px){.hof-shield,.hof-flag{display:none}}
+        @media (max-width:640px){
+            .hof{padding:16px 8px 0;min-height:0;border-radius:22px}.hof-scout{display:none}
+            .hof-plaque{padding:.3em 1.1em .4em}.hof-plaque::before,.hof-plaque::after{display:none}
+            .hof-sub{font-size:12px}
+            .hof-pod{gap:6px;margin-top:22px}
+            .hof-av{width:60px;height:60px;border-radius:18px}.hof-p.r1 .hof-av{width:78px;height:78px;border-radius:22px}
+            .hof-p .hof-crown{font-size:26px;top:-24px}
+            .hof-name{font-size:12px;padding:.2em .5em}.hof-name small{font-size:10px}
+            .hof-p.r1 .hof-ped{height:104px}.hof-p.r2 .hof-ped{height:84px}.hof-p.r3 .hof-ped{height:72px}
+            .hof-rank{font-size:12px;padding:.1em .6em}.hof-p.r1 .hof-rank{font-size:14px}
+            .hof-val{font-size:12px;padding:.1em .45em;white-space:nowrap}.hof-p.r1 .hof-val{font-size:14px}.hof-val .md{display:none}
+            .hof-seg{max-width:100%;overflow-x:auto;scrollbar-width:none}.hof-seg .lb-pill{padding:.4em .7em;font-size:13px}
+            .hof-bar{border-radius:18px}.hof-ctl{margin-left:0;width:100%}.hof-ctl select{flex:1;min-width:0}
+            .hof-row{gap:10px;padding:10px 4px}.hof-medal{width:36px;height:36px;font-size:15px}.hof-row .hof-ava{width:42px;height:42px}
+            .hof-row b.nm{font-size:14px}.hof-score b{font-size:19px}.hof-gift{display:none}
+        }
         #adv-map-scroll{max-width:min(100%,calc((100vh - 150px) * 1672 / 941))}
         .adv-map6{position:relative;min-width:520px;container-type:inline-size;aspect-ratio:1672/941;background:linear-gradient(180deg,#7ee8fa,#29b6f6 45%,#0b5fa5)}
         .adv-map6 .adv-pin{font-size:clamp(8px,1.25cqw,13px)}
@@ -984,6 +1076,26 @@
         .hv-unit-pick span{font-size:18px}
         .hv-unit-pick select{border:0;background:transparent;font:500 13px 'Mitr',sans-serif;color:#1e3a8a;padding:.25rem .3rem;max-width:min(320px,62vw);outline:none}
         @media (max-width:640px){.hv-lb.big{grid-template-columns:repeat(5,minmax(150px,1fr));overflow-x:auto;padding-top:22px}}
+        /* อันดับแบบแถวเดียว เลื่อนซ้าย-ขวา (Top 15 หลังเรียน · Top 10 นักผจญภัย) */
+        .hv-lb-wrap{position:relative}
+        .hv-lb.hv-lb-scroll{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:max(160px, calc((100% - 4rem) / 5));
+            overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;overscroll-behavior-x:contain;
+            padding:26px 2px 12px;scrollbar-width:thin;scrollbar-color:#93c5fd transparent;outline:none}
+        .hv-lb.hv-lb-scroll>.hv-lb-card{scroll-snap-align:start}
+        .hv-lb.hv-lb-scroll>.col-span-full{grid-column:1/-1;width:100%}
+        .hv-lb.hv-lb-scroll:has(>.col-span-full){grid-auto-columns:100%}
+        .hv-lb.hv-lb-scroll::-webkit-scrollbar{height:8px}
+        .hv-lb.hv-lb-scroll::-webkit-scrollbar-thumb{background:#93c5fd;border-radius:999px}
+        .hv-lb.hv-lb-scroll::-webkit-scrollbar-track{background:#eff6ff;border-radius:999px}
+        #home-lb.hv-lb-scroll{grid-auto-columns:max(104px, calc((100% - 2.4rem) / 5));padding-top:20px}
+        .hv-lb-pick{display:flex;align-items:center;gap:.2rem;background:#eef2ff;border-radius:999px;padding:3px 4px 3px 9px;font:500 12px 'Mitr',sans-serif;color:#1e3a8a}
+        .hv-lb-pick select{border:0;background:#fff;border-radius:999px;padding:.12rem .4rem;font:inherit;color:inherit;outline:none;max-width:150px}
+        .hv-lb-nav{position:absolute;top:50%;z-index:2;width:40px;height:40px;margin-top:-6px;border-radius:50%;display:grid;place-items:center;
+            font:700 26px/1 'Mitr',sans-serif;color:#1d4ed8;background:#fff;border:2px solid #bfdbfe;box-shadow:0 4px 12px rgba(30,64,175,.2);transition:opacity .2s,transform .15s}
+        .hv-lb-nav:hover{transform:scale(1.08)}
+        .hv-lb-nav.prev{left:-14px}.hv-lb-nav.next{right:-14px}
+        .hv-lb-nav[hidden]{display:none}
+        @media (max-width:640px){#top5-cards-container.hv-lb-scroll{grid-auto-columns:150px;gap:.75rem}#home-lb.hv-lb-scroll{grid-auto-columns:112px}.hv-lb-nav{width:34px;height:34px;font-size:22px}.hv-lb-nav.prev{left:-6px}.hv-lb-nav.next{right:-6px}}
         /* units */
         .hv-units{display:grid;grid-template-columns:minmax(0,1fr);gap:.65rem;max-height:520px;overflow-y:auto;padding:.15rem .15rem .4rem}
         .hv-unit{display:flex;flex-direction:column;gap:.45rem;background:linear-gradient(180deg,#fff,#f5f9ff);border:2px solid #dbeafe;border-radius:20px;padding:.8rem;box-shadow:0 4px 0 rgba(30,64,175,.08)}
@@ -1032,6 +1144,266 @@
             .hv-card{padding:1rem .8rem;border-radius:22px}
             .hv-title-ribbon{left:.5rem;right:.5rem;justify-content:center}
         }
+        /* ===================== ความก้าวหน้าของฉัน (My Progress) ===================== */
+        .mp-hero{position:relative;overflow:hidden;border-radius:28px;border:4px solid #fff;box-shadow:0 18px 40px -18px rgba(30,41,99,.55);color:#fff;padding:18px 20px 16px;
+          background:linear-gradient(100deg,rgba(30,27,95,.92) 0%,rgba(49,46,129,.82) 38%,rgba(14,116,144,.45) 70%,rgba(14,116,144,.15) 100%),url('home-bg.jpg') center 40%/cover}
+        .mp-hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 12% 0%,rgba(253,230,138,.28),transparent 45%)}
+        .mp-plaque{position:relative;z-index:1;display:inline-flex;flex-direction:column;align-items:flex-start;padding:6px 18px 6px 14px;border-radius:14px;
+          background:linear-gradient(180deg,#fde68a,#f59e0b);color:#78350f;box-shadow:0 4px 0 #b45309,0 8px 18px rgba(0,0,0,.25);margin-bottom:12px}
+        .mp-plaque h2{font-family:inherit;font-size:clamp(18px,2.4vw,24px);line-height:1.1;margin:0}
+        .mp-plaque small{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;opacity:.8}
+        .mp-body{position:relative;z-index:1;display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"av info side" "av stats side";align-items:center;column-gap:18px;row-gap:0}
+        .mp-avwrap{grid-area:av}.mp-info{grid-area:info}.mp-stats{grid-area:stats}.mp-side{grid-area:side}
+        .mp-avwrap{flex:none}
+        .mp-av{position:relative}
+        .mp-av>*:first-child{box-shadow:0 0 0 4px #fde68a,0 10px 22px rgba(0,0,0,.35)}
+        .mp-lv{position:absolute;left:50%;bottom:-10px;transform:translateX(-50%);white-space:nowrap;padding:2px 10px;border-radius:999px;font-size:11px;font-weight:800;
+          background:linear-gradient(180deg,#a78bfa,#7c3aed);border:2px solid #fff;box-shadow:0 3px 8px rgba(0,0,0,.3)}
+        .mp-edit{display:block;margin:16px auto 0;padding:3px 10px;border-radius:999px;font-size:11px;font-weight:700;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35)}
+        .mp-edit:hover{background:rgba(255,255,255,.28)}
+        .mp-info{min-width:0;align-self:end}
+        .mp-stats{align-self:start}
+        .mp-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;font-size:12px}
+        .mp-chips span{padding:3px 10px;border-radius:999px;background:rgba(255,255,255,.18);backdrop-filter:blur(2px)}
+        .mp-chips .rk{background:linear-gradient(180deg,#fde68a,#fbbf24);color:#422006;font-weight:800}
+        .mp-stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:12px;max-width:640px}
+        .mp-stat{border-radius:14px;padding:7px 8px;text-align:center;background:rgba(15,23,42,.38);border:1px solid rgba(255,255,255,.18)}
+        .mp-stat b{display:block;font-size:18px;line-height:1.15}
+        .mp-stat span{font-size:10.5px;opacity:.85}
+        .mp-side{display:flex;flex-direction:column;gap:8px;align-items:stretch;margin-left:auto;position:relative;z-index:2}
+        .mp-btn{padding:8px 16px;border-radius:12px;font-size:13px;font-weight:800;white-space:nowrap;box-shadow:0 3px 0 rgba(0,0,0,.25)}
+        .mp-btn.pdf{background:linear-gradient(180deg,#fde68a,#fbbf24);color:#422006}
+        .mp-btn.his{background:rgba(255,255,255,.92);color:#3730a3}
+        .mp-btn.back{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.35)}
+        .mp-btn:hover{filter:brightness(1.06)}
+        .mp-scout{position:absolute;right:150px;bottom:-6px;height:190px;z-index:1;pointer-events:none;filter:drop-shadow(0 8px 14px rgba(0,0,0,.35))}
+        .mp-foot{position:relative;z-index:1;margin-top:14px;display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:12px}
+        .mp-kpi{position:relative;overflow:hidden;border-radius:20px;padding:14px 14px 12px;border:2px solid var(--b);background:linear-gradient(160deg,#fff 40%,var(--t));box-shadow:0 6px 0 -2px var(--b)}
+        .mp-kpi .ic{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;font-size:19px;background:var(--t);border:1px solid var(--b)}
+        .mp-kpi .lb{font-size:12px;font-weight:700;color:#475569}
+        .mp-kpi .v{font-size:26px;line-height:1.1;margin-top:6px;color:var(--c)}
+        .mp-kpi .sb{font-size:11px;color:#64748b}
+        .mp-kpi.k1{--b:#fcd34d;--t:#fef3c7;--c:#b45309}.mp-kpi.k2{--b:#6ee7b7;--t:#d1fae5;--c:#047857}.mp-kpi.k3{--b:#a5b4fc;--t:#e0e7ff;--c:#4338ca}
+        .mp-kpi.k4{--b:#7dd3fc;--t:#e0f2fe;--c:#0369a1}.mp-kpi.k4.neg{--b:#fda4af;--t:#ffe4e6;--c:#be123c}.mp-kpi.k5{--b:#c4b5fd;--t:#ede9fe;--c:#6d28d9}.mp-kpi.k6{--b:#f9a8d4;--t:#fce7f3;--c:#be185d}
+        .mp-ins{position:relative;overflow:hidden;border-radius:22px;padding:18px 18px 16px;border:2px solid var(--b);background:linear-gradient(170deg,var(--t),#fff 75%)}
+        .mp-ins h3{display:flex;align-items:center;gap:10px;font-size:17px;color:var(--c);margin-bottom:10px}
+        .mp-ins h3 i{font-style:normal;width:40px;height:40px;flex:none;border-radius:14px;display:grid;place-items:center;font-size:22px;background:#fff;border:2px solid var(--b);box-shadow:0 3px 0 var(--b)}
+        .mp-ins h3 small{display:block;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;opacity:.7;font-family:inherit}
+        .mp-ins ul{list-style:none;padding:0;margin:0;display:grid;gap:7px;font-size:13.5px;color:#334155}
+        .mp-ins li{position:relative;padding:7px 10px 7px 30px;border-radius:12px;background:rgba(255,255,255,.75);border:1px solid var(--b)}
+        .mp-ins li::before{content:var(--m);position:absolute;left:9px;top:7px;font-size:13px}
+        .mp-ins li.none{padding-left:10px;color:#94a3b8;background:transparent;border-style:dashed}
+        .mp-ins li.none::before{content:none}
+        .mp-ins .wm{position:absolute;right:-8px;bottom:-14px;font-size:84px;opacity:.09;pointer-events:none}
+        .mp-ins.good{--b:#86efac;--t:#dcfce7;--c:#166534;--m:"✅"}.mp-ins.bad{--b:#f9a8d4;--t:#fce7f3;--c:#9d174d;--m:"🎯"}.mp-ins.tip{--b:#93c5fd;--t:#dbeafe;--c:#1e40af;--m:"💡"}
+        .mp-panel{border-radius:22px;background:#fff;border:2px solid #e2e8f0;padding:16px 18px;box-shadow:0 6px 0 -2px #e2e8f0}
+        .mp-panel .hd{display:flex;align-items:center;gap:8px;font-size:16px;color:#1e293b;margin-bottom:10px}
+        .mp-panel .hd small{font-size:11px;color:#94a3b8;font-family:inherit;margin-left:auto}
+        .mp-row3{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px}
+        .mp-fill{display:flex;flex-direction:column}
+        .mp-fill>.relative{flex:1 1 16rem;height:auto!important;min-height:16rem}
+        .mp-fill>.relative>canvas{position:absolute;inset:0}
+        @media (max-width:760px){.mp-fill>.relative{flex:none;height:17rem!important}}
+        .mp-xp{border-radius:22px;padding:16px 18px;color:#fff;background:linear-gradient(160deg,#4c1d95,#312e81 60%,#1e3a8a);border:2px solid #a78bfa;box-shadow:0 6px 0 -2px #7c3aed}
+        .mp-xp .hd{color:#fff}
+        .mp-xstats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+        .mp-xstats div{border-radius:14px;padding:8px 4px;text-align:center;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18)}
+        .mp-xstats b{display:block;font-size:20px;line-height:1.1}
+        .mp-xstats span{font-size:10.5px;opacity:.85}
+        .mp-lvl{display:flex;align-items:center;gap:12px;margin-top:14px}
+        .mp-lvl .badge{width:56px;height:56px;flex:none;border-radius:50%;display:grid;place-items:center;font-size:22px;line-height:1;text-align:center;color:#422006;
+          background:radial-gradient(circle at 35% 30%,#fef9c3,#fbbf24 60%,#d97706);border:3px solid #fff;box-shadow:0 4px 12px rgba(0,0,0,.35)}
+        .mp-lvl .badge small{display:block;font-size:9px;font-weight:800}
+        .mp-bar{height:14px;border-radius:999px;background:rgba(255,255,255,.18);overflow:hidden;border:1px solid rgba(255,255,255,.25)}
+        .mp-bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#fde68a,#f59e0b);box-shadow:inset 0 -3px 0 rgba(0,0,0,.12)}
+        .mp-badges{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
+        .mp-bdg{border-radius:14px;padding:8px 2px 6px;text-align:center;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);font-size:10px;line-height:1.2}
+        .mp-bdg b{display:block;font-size:22px;margin-bottom:2px}
+        .mp-bdg.off{opacity:.38;filter:grayscale(1)}
+        .mp-deep-tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 10px;scrollbar-width:thin}
+        .mp-deep-tabs button{flex:none;padding:6px 14px;border-radius:999px;font-size:13px;font-weight:700;color:#475569;background:#f1f5f9;border:2px solid #e2e8f0;white-space:nowrap}
+        .mp-deep-tabs button:hover{border-color:#a5b4fc;color:#4338ca}
+        .mp-deep-tabs button.on{background:linear-gradient(180deg,#818cf8,#6366f1);color:#fff;border-color:#4f46e5;box-shadow:0 3px 0 #4338ca}
+        .mp-deep-head{display:flex;align-items:center;gap:10px;margin:4px 0 10px}
+        .mp-deep-head>div{display:flex;align-items:center;gap:8px;flex-wrap:wrap;flex:1}
+        .mp-rev{flex:none;padding:6px 12px;border-radius:10px;font-size:12px;font-weight:700;background:#eef2ff;color:#4338ca;border:1px solid #c7d2fe}
+        .mp-rev:hover{background:#e0e7ff}
+        .mp-lvchip{display:inline-block;padding:1px 9px;border-radius:999px;font-size:11px;font-weight:700;white-space:nowrap}
+        .mp-lvchip.ok{background:#dcfce7;color:#166534}.mp-lvchip.mid{background:#fef3c7;color:#92400e}.mp-lvchip.low{background:#ffe4e6;color:#9f1239}.mp-lvchip.none{background:#f1f5f9;color:#64748b}
+        .mp-deep-sum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:14px}
+        .mp-deep-sum>div{border-radius:14px;padding:8px 10px;background:#f8fafc;border:1px solid #e2e8f0}
+        .mp-deep-sum span{display:block;font-size:11px;color:#64748b}
+        .mp-deep-sum b{display:block;font-size:20px;color:#1e293b;line-height:1.2}
+        .mp-deep-sum small{font-size:10.5px;color:#94a3b8}
+        .mp-deep-radar{position:relative;height:250px;border-radius:14px;background:#fbfdff;border:1px solid #eef2f7;padding:4px}
+        .mp-deep-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:18px}
+        .mp-deep-sub{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;color:#475569;margin-bottom:6px}
+        .mp-leg{margin-left:auto;display:flex;align-items:center;gap:4px;font-weight:500;font-size:11px;color:#64748b}
+        .mp-leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-left:6px}
+        .mp-leg i.pre{background:#f59e0b}.mp-leg i.post{background:#10b981}
+        .mp-tag{padding:8px 10px;border-radius:12px;border:1px solid #eef2f7;background:#fff;margin-top:6px}
+        .mp-tag-h{display:flex;align-items:center;gap:8px;font-size:13px;color:#1e293b;margin-bottom:4px}
+        .mp-tag-r,.mp-type{display:grid;grid-template-columns:34px minmax(0,1fr) 92px;align-items:center;gap:8px;font-size:11px;color:#64748b;margin-top:3px}
+        .mp-type{grid-template-columns:110px minmax(0,1fr) 46px;font-size:12px;color:#334155;margin-top:7px}
+        .mp-tag-r em,.mp-type em{font-style:normal;font-weight:700;color:#334155;text-align:right;white-space:nowrap}
+        .mp-tag-r em small{font-weight:500;color:#94a3b8}
+        .mp-dbar{height:9px;border-radius:999px;background:#f1f5f9;overflow:hidden}
+        .mp-dbar i{display:block;height:100%;border-radius:999px;background:#cbd5e1}
+        .mp-dbar.pre i{background:#f59e0b}.mp-dbar.post i{background:#10b981}.mp-dbar.mid i{background:#f59e0b}.mp-dbar.low i{background:#f43f5e}
+        .mp-deep-note{font-size:12.5px;color:#334155;padding:8px 10px;border-radius:12px;border:1px solid}
+        .mp-deep-note b:first-child{display:block;font-size:12px;margin-bottom:2px}
+        .mp-deep-note.good{background:#f0fdf4;border-color:#bbf7d0}.mp-deep-note.good b:first-child{color:#166534}
+        .mp-deep-note.bad{background:#fff1f2;border-color:#fecdd3}.mp-deep-note.bad b:first-child{color:#9f1239}
+        .mp-deep-note.tip{background:#eff6ff;border-color:#bfdbfe}.mp-deep-note.tip b:first-child{color:#1e40af}
+        @media (max-width:760px){.mp-deep .hd small{display:none}.mp-deep-sum{grid-template-columns:repeat(2,minmax(0,1fr))}.mp-deep-grid{grid-template-columns:minmax(0,1fr)}.mp-tag-r{grid-template-columns:30px minmax(0,1fr) 84px}}
+        .mp-isles{margin-top:14px;padding-top:12px;border-top:1px dashed rgba(255,255,255,.25)}
+        .mp-isle{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:8px;row-gap:3px;align-items:center;font-size:11.5px;margin-top:7px}
+        .mp-isle .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+        .mp-isle .ct{font-weight:800;font-size:11px;opacity:.9}
+        .mp-isle .mp-bar{grid-column:1/-1}
+        .mp-bar.sm{height:8px}
+        .mp-isle.done .mp-bar i{background:linear-gradient(90deg,#86efac,#22c55e)}
+        @media (max-width:1180px){.mp-scout{display:none}}
+        @media (max-width:760px){
+          .mp-hero{padding:14px 12px;border-radius:22px}
+          .mp-body{grid-template-columns:auto minmax(0,1fr);grid-template-areas:"av info" "stats stats" "side side";column-gap:12px}
+          .mp-info{min-width:0}
+          .mp-stats{grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin-top:14px}
+          .mp-stat{padding:6px 2px;border-radius:12px}.mp-stat b{font-size:14px}.mp-stat span{font-size:9.5px}
+          .mp-side{flex-direction:row;flex-wrap:wrap;margin:12px 0 0}.mp-side .mp-btn{flex:1}
+          .mp-row3{grid-template-columns:minmax(0,1fr)}
+          .mp-kpi .v{font-size:22px}
+        }
+        /* ===== เกียรติบัตรรายวิชา (Course Certificate) ===== */
+        .ct-hero{position:relative;border-radius:24px;overflow:hidden;min-height:150px;padding:18px 20px 18px 240px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+            background:linear-gradient(180deg,rgba(186,230,253,.35),rgba(255,255,255,.1)),url('home-bg.jpg') center 40%/cover;box-shadow:0 10px 30px rgba(30,64,175,.18);margin-bottom:16px}
+        .ct-hero .ct-mascot{position:absolute;left:18px;bottom:-6px;height:170px;filter:drop-shadow(0 8px 14px rgba(15,23,42,.3))}
+        .ct-hero h2{display:inline-block;font-family:'Mitr',sans-serif;font-weight:600;font-size:clamp(26px,3.4vw,40px);color:#fff;padding:6px 34px;border-radius:999px;
+            background:linear-gradient(180deg,#7c3aed,#4c1d95);border:3px solid #fcd34d;box-shadow:0 6px 0 #3b0764,0 12px 24px rgba(76,29,149,.35);text-shadow:0 2px 0 #3b0764}
+        .ct-hero p{margin-top:12px;background:rgba(255,255,255,.92);color:#3730a3;font-family:'Mitr',sans-serif;font-size:15px;padding:5px 18px;border-radius:999px;box-shadow:0 4px 12px rgba(30,64,175,.15)}
+        .ct-hero small{display:block;margin-top:6px;color:#fff;font-size:12px;text-shadow:0 1px 3px rgba(0,0,0,.45)}
+        .ct-wrap{display:grid;grid-template-columns:230px minmax(0,1fr) minmax(0,1.08fr);gap:16px;align-items:start}
+        .ct-card{background:rgba(255,255,255,.96);border:1px solid #e0e7ff;border-radius:20px;box-shadow:0 8px 24px rgba(30,64,175,.1);padding:16px}
+        .ct-hd{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font-family:'Mitr',sans-serif;font-weight:500;font-size:17px;color:#1e1b4b;margin-bottom:12px}
+        .ct-hd small{font-family:'Sarabun',sans-serif;font-size:12px;color:#64748b;font-weight:400}
+        .ct-side{display:flex;flex-direction:column;gap:10px}
+        .ct-prof{text-align:center}
+        .ct-prof .nm{font-family:'Mitr',sans-serif;font-size:18px;color:#1e1b4b;margin-top:8px;line-height:1.25}
+        .ct-prof .cl{display:inline-block;margin-top:4px;font-size:12px;color:#4338ca;background:#eef2ff;border-radius:999px;padding:2px 10px}
+        .ct-prof .lv{display:flex;align-items:center;justify-content:space-between;margin-top:10px;font-family:'Mitr',sans-serif;font-size:14px;color:#1e1b4b}
+        .ct-prof .lv small{font-size:11px;color:#64748b}
+        .ct-bar{height:10px;border-radius:999px;background:#e2e8f0;overflow:hidden}
+        .ct-bar>i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#8b5cf6,#6366f1)}
+        .ct-bar.g>i{background:linear-gradient(90deg,#22c55e,#16a34a)}
+        .ct-menu{display:flex;flex-direction:column;gap:8px}
+        .ct-menu button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:11px 14px;border-radius:14px;background:#fff;border:1px solid #e0e7ff;font-family:'Mitr',sans-serif;font-size:14px;color:#1e293b;box-shadow:0 3px 8px rgba(30,64,175,.07);transition:transform .15s,box-shadow .15s}
+        .ct-menu button:hover{transform:translateX(3px);box-shadow:0 6px 14px rgba(30,64,175,.14)}
+        .ct-menu button.on{background:linear-gradient(135deg,#8b5cf6,#6d28d9);color:#fff;border-color:#6d28d9}
+        .ct-menu button span{font-size:18px}
+        .ct-ctabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+        .ct-ctabs button{padding:5px 12px;border-radius:999px;border:1px solid #c7d2fe;background:#fff;font-size:12px;color:#4338ca}
+        .ct-ctabs button.on{background:#4338ca;color:#fff;border-color:#4338ca}
+        .ct-course{border:2px solid #ddd6fe;border-radius:18px;overflow:hidden;background:#fff}
+        .ct-course .top{display:flex;gap:14px;align-items:center;padding:14px;background:linear-gradient(135deg,#ede9fe,#e0e7ff 60%,#dbeafe)}
+        .ct-course .ic{width:64px;height:64px;flex:none;border-radius:16px;background:linear-gradient(135deg,#4c1d95,#312e81);display:grid;place-items:center;box-shadow:0 6px 14px rgba(76,29,149,.3)}
+        .ct-course .ic svg{width:44px;height:44px}
+        .ct-course .tt{font-family:'Mitr',sans-serif;font-weight:600;font-size:21px;color:#1e1b4b;line-height:1.2}
+        .ct-course .cd{font-size:13px;color:#475569;margin-top:2px}
+        .ct-course .mt{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:#4338ca;margin-top:4px}
+        .ct-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+        .ct-stats>div{text-align:center;padding:12px 6px;border-right:1px solid #ede9fe}
+        .ct-stats>div:last-child{border-right:0}
+        .ct-stats .i{font-size:20px}
+        .ct-stats .l{font-size:12px;color:#475569;line-height:1.25;min-height:30px;display:flex;align-items:center;justify-content:center}
+        .ct-stats .v{font-family:'Mitr',sans-serif;font-weight:600;font-size:24px;color:#1e1b4b;line-height:1.2}
+        .ct-stats .v.ok{color:#16a34a}.ct-stats .v small{font-size:13px;color:#64748b;font-weight:400}
+        .ct-overall{padding:0 14px 14px}
+        .ct-overall .row{display:flex;align-items:center;gap:10px}
+        .ct-overall .ct-bar{flex:1;height:18px;position:relative}
+        .ct-overall .ct-bar span{position:absolute;left:12px;top:0;line-height:18px;font-size:11px;color:#fff;font-weight:600;text-shadow:0 1px 1px rgba(0,0,0,.3)}
+        .ct-overall b{font-family:'Mitr',sans-serif;font-size:18px;color:#16a34a;min-width:48px;text-align:right}
+        .ct-crit{margin-top:14px}
+        .ct-crit ol{list-style:none;margin:0;padding:0;border:1px solid #e0e7ff;border-radius:14px;overflow:hidden}
+        .ct-crit li{display:flex;align-items:center;gap:12px;padding:10px 12px;border-top:1px solid #eef2ff;background:#fff}
+        .ct-crit li:first-child{border-top:0}
+        .ct-crit .ck{width:26px;height:26px;flex:none;border-radius:50%;display:grid;place-items:center;font-size:14px;color:#fff;background:#22c55e;box-shadow:0 2px 6px rgba(34,197,94,.4)}
+        .ct-crit li.no .ck{background:#fff;border:2px solid #cbd5e1;box-shadow:none}
+        .ct-crit .tx{flex:1;min-width:0;font-size:14px;color:#1e293b;line-height:1.3}
+        .ct-crit .tx small{display:block;font-size:12px;color:#64748b}
+        .ct-crit .st{flex:none;font-family:'Mitr',sans-serif;font-size:13px;padding:3px 12px;border-radius:999px;white-space:nowrap}
+        .ct-crit .st.ok{background:#dcfce7;color:#15803d}.ct-crit .st.mid{background:#fef3c7;color:#b45309}.ct-crit .st.no{background:#f1f5f9;color:#64748b}
+        .ct-status{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:14px;padding:10px 12px;border-radius:16px;background:#f8fafc;border:1px solid #e2e8f0}
+        .ct-status .lb{font-family:'Mitr',sans-serif;font-size:14px;color:#1e293b}
+        .ct-chip{font-family:'Mitr',sans-serif;font-size:13px;padding:5px 14px;border-radius:999px}
+        .ct-chip.wait{background:#fef3c7;color:#92400e;border:1px solid #fcd34d}.ct-chip.ok{background:#dcfce7;color:#166534;border:1px solid #86efac}
+        .ct-get{margin-left:auto;font-family:'Mitr',sans-serif;font-size:15px;padding:9px 18px;border-radius:14px;color:#fff;background:linear-gradient(180deg,#22c55e,#15803d);box-shadow:0 4px 0 #166534;line-height:1.15;text-align:center}
+        .ct-get small{display:block;font-size:11px;opacity:.85;font-family:'Sarabun',sans-serif}
+        .ct-get:disabled{background:linear-gradient(180deg,#cbd5e1,#94a3b8);box-shadow:0 4px 0 #64748b;cursor:not-allowed}
+        .ct-prev{position:relative;width:100%;aspect-ratio:1123/794;border-radius:12px;overflow:hidden;box-shadow:0 10px 26px rgba(15,23,42,.2)}
+        .ct-prev>.cert{position:absolute;left:0;top:0;transform-origin:0 0}
+        .ct-dl{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+        .ct-dl button{font-family:'Mitr',sans-serif;font-size:16px;padding:11px;border-radius:14px;display:flex;align-items:center;justify-content:center;gap:8px}
+        .ct-dl .pdf{color:#fff;background:linear-gradient(180deg,#22c55e,#15803d);box-shadow:0 4px 0 #166534}
+        .ct-dl .jpg{color:#3730a3;background:#fff;border:2px solid #c7d2fe;box-shadow:0 4px 0 #c7d2fe}
+        .ct-dl button:disabled{opacity:.5;cursor:not-allowed;filter:grayscale(.6)}
+        .ct-note{margin-top:12px;display:flex;align-items:center;gap:8px;justify-content:center;font-size:13px;color:#be123c;background:#fff1f2;border:1px solid #fecdd3;border-radius:14px;padding:8px 12px;text-align:center}
+        .ct-note.info{color:#3730a3;background:#eef2ff;border-color:#c7d2fe}
+        .ct-low{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px;margin-top:16px}
+        .ct-past{display:grid;gap:10px}
+        .ct-pitem{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid #e0e7ff;border-radius:14px;background:#fff}
+        .ct-pitem .em{font-size:28px}
+        .ct-pitem .tx{flex:1;min-width:0;font-size:14px;color:#1e293b}
+        .ct-pitem .tx small{display:block;color:#64748b;font-size:12px}
+        .ct-pitem button{font-size:12px;padding:5px 12px;border-radius:999px;background:#eef2ff;color:#4338ca;border:1px solid #c7d2fe;white-space:nowrap}
+        .ct-verify form{display:flex;gap:8px}
+        .ct-verify input{flex:1;min-width:0;border:2px solid #c7d2fe;border-radius:12px;padding:9px 12px;font-family:'JetBrains Mono',monospace;font-size:14px;text-transform:uppercase}
+        .ct-verify form button{padding:9px 16px;border-radius:12px;background:#4338ca;color:#fff;font-family:'Mitr',sans-serif}
+        .ct-vres{margin-top:10px;font-size:14px;border-radius:14px;padding:10px 12px}
+        .ct-vres.ok{background:#f0fdf4;border:1px solid #86efac;color:#14532d}.ct-vres.bad{background:#fff1f2;border:1px solid #fecdd3;color:#9f1239}.ct-vres.mid{background:#fffbeb;border:1px solid #fcd34d;color:#78350f}
+        /* ---- ตัวเกียรติบัตร (ขนาดจริง 1123×794 = A4 แนวนอน 96dpi) ---- */
+        .cert{width:1123px;height:794px;position:relative;overflow:hidden;font-family:'Sarabun',sans-serif;color:#1e293b;
+            background:linear-gradient(90deg,rgba(255,255,255,.35),#fff 30%,#fff 70%,rgba(255,255,255,.35)),url('home-bg.jpg') center/cover}
+        .cert .fr1{position:absolute;inset:14px;border:10px solid #1d4ed8;border-radius:14px}
+        .cert .fr1::after{content:'';position:absolute;inset:0;border:3px solid #fbbf24;border-radius:4px}
+        .cert .fr2{position:absolute;inset:34px;border:2px solid #f59e0b;border-radius:8px}
+        .cert .crn{position:absolute;width:56px;height:56px;border:5px solid #f59e0b;z-index:2}
+        .cert .crn.a{left:26px;top:26px;border-right:0;border-bottom:0;border-radius:12px 0 0 0}.cert .crn.b{right:26px;top:26px;border-left:0;border-bottom:0;border-radius:0 12px 0 0}
+        .cert .crn.c{left:26px;bottom:26px;border-right:0;border-top:0;border-radius:0 0 0 12px}.cert .crn.d{right:26px;bottom:26px;border-left:0;border-top:0;border-radius:0 0 12px 0}
+        .cert .in{position:absolute;left:170px;right:170px;top:46px;bottom:66px;text-align:center;display:flex;flex-direction:column;align-items:center}
+        .cert .in>div{line-height:1.5;white-space:nowrap}
+        .cert .logo{height:112px;width:auto;display:block}
+        .cert .sch{font-family:'Mitr',sans-serif;font-weight:600;font-size:34px;color:#1e1b4b;margin-top:6px}
+        .cert .ttl{margin-top:2px;font-family:'Mitr',sans-serif;font-size:15px;color:#b45309;border-top:2px solid #fbbf24;border-bottom:2px solid #fbbf24;padding:1px 22px}
+        .cert .giv{font-size:19px;margin-top:10px;color:#334155}
+        .cert .nm{font-family:'Mitr',sans-serif;font-weight:600;font-size:42px;color:#1d4ed8;margin-top:2px;padding:0 30px 2px;border-bottom:2px dashed #93c5fd}
+        .cert .ln{font-size:18px;color:#334155;margin-top:8px}
+        .cert .cs{font-family:'Mitr',sans-serif;font-weight:600;font-size:27px;color:#1e1b4b;white-space:normal!important;max-width:760px}
+        .cert .cs2{font-size:16px;color:#475569}
+        .cert .res{display:flex;gap:10px;justify-content:center;margin-top:8px}
+        .cert .res span{font-size:14px;line-height:22px;color:#1e3a8a;background:#eff6ff;border:1px solid #bfdbfe;border-radius:999px;padding:2px 14px}
+        .cert .dt{font-size:17px;color:#334155;margin-top:18px}
+        .cert .sig{margin-top:auto;width:300px;text-align:center;font-size:15px;color:#334155}
+        .cert .sig .im{height:64px;display:flex;align-items:flex-end;justify-content:center}
+        .cert .sig .im img{height:78px;width:auto;margin-bottom:-10px}
+        .cert .sig .lnn{border-top:1.5px dotted #64748b;margin:0 20px 4px}
+        .cert .mas{position:absolute;left:46px;bottom:72px;width:190px;height:auto;z-index:2}
+        .cert .medal{position:absolute;right:44px;top:52px;width:176px;height:auto;z-index:2}        .cert .seal{position:absolute;right:58px;top:70px;width:120px;height:120px;border-radius:50%;display:grid;place-items:center;
+            background:linear-gradient(135deg,#fde68a,#f59e0b 55%,#b45309);border:6px solid #fef3c7;box-shadow:0 8px 16px rgba(180,83,9,.4)}
+        .cert .seal::after{content:'';position:absolute;inset:-10px;border:3px solid #f59e0b;border-radius:50%}
+        .cert .seal svg{width:60px;height:60px}
+        .cert .rib{position:absolute;right:88px;top:178px;width:0;height:60px;border-left:14px solid #dc2626;border-right:14px solid #dc2626;border-bottom:13px solid transparent;transform:rotate(14deg)}
+        .cert .rib.r2{right:118px;transform:rotate(-14deg);border-left-color:#b91c1c;border-right-color:#b91c1c}
+        .cert .no{position:absolute;left:52px;bottom:44px;font-size:13px;line-height:20px;color:#1e293b;background:#fef3c7;border:1px solid #f59e0b;border-radius:999px;padding:2px 14px;z-index:3}
+        .cert .brand{position:absolute;right:52px;bottom:46px;font-size:12px;line-height:20px;color:#64748b;z-index:3}
+        .cert .wm{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-18deg);font-family:'Mitr',sans-serif;font-size:120px;color:rgba(220,38,38,.13);white-space:nowrap;pointer-events:none;z-index:5;text-align:center;line-height:1.1}
+        .cert .wm small{display:block;font-size:40px}
+        @media (max-width:1180px){.ct-wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.ct-side{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);align-items:stretch}
+            .ct-menu{display:grid;grid-template-columns:1fr 1fr}}
+        @media (max-width:900px){.ct-wrap,.ct-low{grid-template-columns:minmax(0,1fr)}.ct-side{grid-template-columns:minmax(0,1fr)}
+            .ct-hero{padding:16px 14px 16px 130px;min-height:120px}.ct-hero .ct-mascot{height:120px;left:6px}.ct-hero p{font-size:13px}}
+        @media (max-width:560px){.ct-stats{grid-template-columns:1fr 1fr}.ct-stats>div:nth-child(2){border-right:0}.ct-stats>div:nth-child(-n+2){border-bottom:1px solid #ede9fe}
+            .ct-hero{padding:14px 10px 14px 96px}.ct-hero .ct-mascot{height:96px}.ct-hero h2{padding:4px 16px;font-size:21px;white-space:nowrap}.ct-hero p{font-size:12px}
+            .ct-crit .st{font-size:12px;padding:2px 8px}.ct-status .ct-get{margin-left:0;width:100%}}
         .rp-print-img,.print-only{display:none}
         @media print{
             @page{size:A4;margin:10mm}
@@ -1049,6 +1421,12 @@
             #report-root .rp-g3 .text-sm{font-size:11px!important}
             #report-root .rp-g5{display:grid!important;grid-template-columns:3fr 2fr!important;gap:8px!important}
             #report-root .rp-g5>*{grid-column:auto!important}
+            #report-root .mp-row3{display:grid!important;grid-template-columns:1fr 1fr!important;gap:8px!important}
+            #report-root .mp-row3>*{grid-column:auto!important}
+            #report-root .mp-hero{border-width:0;padding:12px!important}
+            #report-root .mp-scout{display:none!important}
+            #report-root .mp-kpi .v{font-size:18px!important}
+            #report-root .mp-ins ul{font-size:11px!important}
             #report-root .relative.h-64,#report-root .relative.h-60{height:auto!important}
             #report-root .rp-print-img{height:auto!important;max-height:230px}
             *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
@@ -1270,7 +1648,7 @@
 
                 <!-- Nav Links -->
                 <nav class="hidden md:flex items-center space-x-1" id="main-nav-links">
-                    <button onclick="navigateTo('home')" data-view="home" title="ภาพรวม เส้นทางการเรียนรู้ และ Top 5" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium hover:bg-white/10 transition adv-active">
+                    <button onclick="navigateTo('home')" data-view="home" title="ภาพรวม เส้นทางการเรียนรู้ และอันดับนักผจญภัย" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium hover:bg-white/10 transition adv-active">
                         <i class="fa-solid fa-house mr-1.5 hv-house"></i> หน้าหลัก
                     </button>
                     <button onclick="navigateTo('units')" data-view="units" title="แบบทดสอบก่อนเรียน / หลังเรียน" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium hover:bg-white/10 transition">
@@ -1284,6 +1662,9 @@
                     </button>
                     <button onclick="navigateTo('analytics')" data-view="analytics" id="nav-analytics-btn" title="ผลวิเคราะห์ จุดเด่น จุดที่ควรพัฒนา และเฉลย" class="nav-analytics nav-btn px-3 py-2 rounded-lg text-sm font-medium hover:bg-white/10 transition hidden">
                         <i class="fa-solid fa-chart-line mr-1.5 text-emerald-300"></i> ความก้าวหน้าของฉัน
+                    </button>
+                    <button onclick="navigateTo('certificate')" data-view="certificate" title="เกียรติบัตรรายวิชา (Course Certificate)" class="nav-analytics nav-btn px-3 py-2 rounded-lg text-sm font-medium hover:bg-white/10 transition hidden">
+                        <i class="fa-solid fa-award mr-1.5 text-yellow-300"></i> เกียรติบัตร
                     </button>
                     <button onclick="navigateTo('teacher')" data-view="teacher" class="nav-teacher nav-btn px-3 py-2 rounded-lg text-sm font-medium hover:bg-white/10 transition hidden">
                         <i class="fa-solid fa-user-shield mr-1.5 text-purple-300"></i> แผงควบคุมครู
@@ -1356,19 +1737,25 @@
 
             <div id="my-courses-bar" class="hidden"></div>
 
-            <!-- ===== Top 5 + หน่วยการเรียนรู้ ===== -->
+            <!-- ===== Top 10 นักผจญภัย + หน่วยการเรียนรู้ ===== -->
             <div class="hv-row">
                 <div class="hv-card">
                     <div class="hv-card-head">
-                        <h3 class="hv-h"><span class="text-3xl">🏆</span>Top 5 นักผจญภัย <small class="hidden 2xl:inline">(คะแนนรวม XP)</small></h3>
+                        <h3 class="hv-h"><span class="text-3xl">🏆</span>Top 10 นักผจญภัย <small class="hidden 2xl:inline">(คะแนนรวม XP)</small></h3>
                         <div id="home-lb-period" class="hv-period">
                             <button data-period="week" onclick="homeLbSetPeriod('week')" class="lb-pill">สัปดาห์</button>
                             <button data-period="month" onclick="homeLbSetPeriod('month')" class="lb-pill">เดือน</button>
                             <button data-period="all" onclick="homeLbSetPeriod('all')" class="lb-pill">ทั้งหมด</button>
                         </div>
-                        <button onclick="navigateTo('leaderboard')" class="hv-more">ดูทั้งหมด →</button>
+                        <label class="hv-lb-pick"><span aria-hidden="true">🏫</span><select id="home-lb-room" onchange="LBA.homeRoom = this.value; homeLbRender()" aria-label="เลือกห้อง"><option value="ALL">ทุกห้อง</option></select></label>
+                        <button onclick="homeLbOpenFull()" class="hv-more">ดูทั้งหมด →</button>
                     </div>
-                    <div id="home-lb" class="hv-lb"></div>
+                    <div class="hv-lb-wrap">
+                        <button type="button" class="hv-lb-nav prev" onclick="lbScroll(-1, 'home-lb')" aria-label="เลื่อนไปทางซ้าย" hidden>‹</button>
+                        <div id="home-lb" class="hv-lb hv-lb-scroll" onscroll="lbNavUpdate('home-lb')" tabindex="0" aria-label="Top 10 นักผจญภัย (เลื่อนซ้าย-ขวาได้)"></div>
+                        <button type="button" class="hv-lb-nav next" onclick="lbScroll(1, 'home-lb')" aria-label="เลื่อนไปทางขวา" hidden>›</button>
+                    </div>
+                    <div id="home-lb-note" class="text-center text-[11px] text-slate-400 mt-1"></div>
                 </div>
                 <div class="hv-card">
                     <div class="hv-card-head">
@@ -1379,13 +1766,21 @@
                 </div>
             </div>
 
-            <!-- ===== Top 5 คะแนนสอบหลังเรียน ===== -->
+            <!-- ===== Top 15 คะแนนสอบหลังเรียน ===== -->
             <div class="hv-card">
                 <div class="hv-card-head">
-                    <h3 class="hv-h"><span class="text-3xl">🏆</span>Top 5 คะแนนสอบหลังเรียน <small class="hidden sm:inline">(คะแนน · ห้อง · เวลาที่ใช้สอบ)</small></h3>
-                    <label class="hv-unit-pick"><span>🎓</span><select id="leaderboard-unit-select" onchange="renderLeaderboard()"></select></label>
+                    <h3 class="hv-h"><span class="text-3xl">🏆</span>Top 15 คะแนนสอบหลังเรียน <small class="hidden sm:inline">(เลือกดูรายห้องหรือทุกห้อง · เลื่อนซ้าย-ขวาดูอันดับ)</small></h3>
+                    <div class="flex flex-wrap gap-2 max-w-full">
+                        <label class="hv-unit-pick"><span>🎓</span><select id="leaderboard-unit-select" onchange="renderLeaderboard()" aria-label="เลือกหน่วยการเรียนรู้"></select></label>
+                        <label class="hv-unit-pick"><span>🏫</span><select id="leaderboard-room-select" onchange="LB_ROOM = this.value; renderLeaderboard()" aria-label="เลือกห้อง"><option value="ALL">ทุกห้อง</option></select></label>
+                    </div>
                 </div>
-                <div class="hv-lb big" id="top5-cards-container"></div>
+                <div class="hv-lb-wrap">
+                    <button type="button" class="hv-lb-nav prev" onclick="lbScroll(-1)" aria-label="เลื่อนไปทางซ้าย" hidden>‹</button>
+                    <div class="hv-lb big hv-lb-scroll" id="top5-cards-container" onscroll="lbNavUpdate()" tabindex="0" aria-label="อันดับคะแนนสอบหลังเรียน (เลื่อนซ้าย-ขวาได้)"></div>
+                    <button type="button" class="hv-lb-nav next" onclick="lbScroll(1)" aria-label="เลื่อนไปทางขวา" hidden>›</button>
+                </div>
+                <div id="top5-note" class="text-center text-[11px] text-slate-400 mt-2"></div>
             </div>
         </section>
 
@@ -1477,6 +1872,11 @@
         <!-- VIEW 4: รายงานผลการเรียนรู้รายบุคคล (ครูดูได้ทุกคน / นักเรียนดูของตัวเอง) -->
         <section id="view-analytics" class="hidden">
             <div id="report-root" class="space-y-4"></div>
+        </section>
+
+        <!-- VIEW: เกียรติบัตรรายวิชา (Course Certificate – 1 รายวิชา = 1 เกียรติบัตร) -->
+        <section id="view-certificate" class="hidden">
+            <div id="cert-root"></div>
         </section>
 
         <!-- VIEW 5: TEACHER ADMIN PANEL -->
@@ -1780,33 +2180,36 @@
 
         <!-- VIEW 7: LEADERBOARD -->
         <section id="view-leaderboard" class="hidden space-y-4">
-            <div class="relative overflow-hidden bg-gradient-to-br from-amber-300 via-orange-300 to-rose-300 rounded-[28px] border-4 border-white shadow-xl p-5 text-slate-900">
-                <div class="absolute -right-4 -top-6 text-[120px] opacity-20 pointer-events-none select-none">🏆</div>
-                <div class="relative">
-                    <div class="font-game text-2xl">🏆 ทำเนียบนักผจญภัย</div>
-                    <div class="text-sm opacity-80" id="lb-subtitle">-</div>
-                    <div id="lb-podium" class="mt-4 grid grid-cols-3 gap-3 items-end max-w-xl mx-auto"></div>
+            <div class="hof">
+                <div class="hof-shield" aria-hidden="true"><div>PKW<span>🐍</span></div></div>
+                <div class="hof-flag" aria-hidden="true">PKW<br>Python<br>Adventure</div>
+                <img src="explorer-scout.webp" class="hof-scout" alt="" aria-hidden="true" onerror="this.remove()">
+                <div class="hof-head">
+                    <div class="hof-plaque"><span class="hof-crown-top" aria-hidden="true">👑</span><h2>ทำเนียบนักผจญภัย</h2></div>
+                    <div class="hof-ribbon">Adventure Hall of Fame</div>
+                    <div class="hof-sub" id="lb-subtitle">-</div>
                 </div>
+                <div id="lb-podium" class="hof-pod"></div>
             </div>
-            <div class="bg-white rounded-2xl p-3 border border-slate-200 flex flex-wrap gap-2 items-center font-game text-sm">
-                <div id="lb-metric" class="flex bg-slate-100 rounded-xl p-1">
+            <div class="hof-bar">
+                <div id="lb-metric" class="hof-seg">
                     <button data-metric="xp" onclick="lbSetMetric('xp')" class="lb-pill">💎 คะแนนสะสม</button>
                     <button data-metric="stars" onclick="lbSetMetric('stars')" class="lb-pill">⭐ ดาว</button>
                     <button data-metric="stages" onclick="lbSetMetric('stages')" class="lb-pill">🗺️ ด่านที่ผ่าน</button>
                 </div>
-                <div id="lb-period" class="flex bg-slate-100 rounded-xl p-1">
-                    <button data-period="week" onclick="lbSetPeriod('week')" class="lb-pill">สัปดาห์นี้</button>
+                <div id="lb-period" class="hof-seg period">
+                    <button data-period="week" onclick="lbSetPeriod('week')" class="lb-pill">📅 สัปดาห์นี้</button>
                     <button data-period="month" onclick="lbSetPeriod('month')" class="lb-pill">เดือนนี้</button>
-                    <button data-period="all" onclick="lbSetPeriod('all')" class="lb-pill">ทั้งหมด</button>
+                    <button data-period="all" onclick="lbSetPeriod('all')" class="lb-pill">🏆 ทั้งหมด</button>
                 </div>
-                <div class="flex items-center gap-2 ml-auto">
-                    <select id="lb-room" onchange="lbRender()" class="bg-slate-50 border border-slate-300 rounded-xl px-2 py-1.5 text-sm"><option value="ALL">🌏 ทุกห้อง</option></select>
-                    <button id="lb-myroom" onclick="lbMyRoom()" class="hidden px-3 py-1.5 rounded-xl bg-sky-100 text-sky-700 hover:bg-sky-200">🏫 ห้องของฉัน</button>
-                    <button onclick="lbRender(true)" title="รีเฟรช" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200">↻</button>
+                <div class="hof-ctl">
+                    <select id="lb-room" onchange="lbRender()" aria-label="เลือกห้อง"><option value="ALL">🌏 ทุกห้อง</option></select>
+                    <button id="lb-myroom" onclick="lbMyRoom()" class="hidden">🏠 ห้องของฉัน</button>
+                    <button onclick="lbRender(true)" title="รีเฟรช" aria-label="รีเฟรชอันดับ">↻</button>
                 </div>
             </div>
             <div id="lb-me"></div>
-            <div class="bg-white rounded-2xl border border-slate-200 p-2"><div id="lb-list" class="divide-y divide-slate-100"></div></div>
+            <div class="hof-list"><div id="lb-list"></div></div>
             <div class="text-[11px] text-slate-500 text-center leading-relaxed">💎 คะแนนสะสม (XP) = ⭐ ดาว + 🪙 เหรียญ · แต่ละด่านให้ดาวและเหรียญตามที่คุณครูกำหนด (ค่าเริ่มต้น: ด่านปกติ ⭐10 🪙5 · ด่านบอส ⭐30 🪙25) · ภารกิจรายวัน 🪙20<br>อันดับประจำสัปดาห์เริ่มใหม่ทุกวันจันทร์ · ประจำเดือนเริ่มใหม่ทุกวันที่ 1 (เวลาประเทศไทย) · คะแนนเท่ากันได้อันดับเดียวกัน</div>
         </section>
 
@@ -2008,6 +2411,7 @@
         <button onclick="navigateTo('adventure')" data-view="adventure" class="tab-btn"><span>🗺️</span>ฝึกโค้ด</button>
         <button onclick="navigateTo('leaderboard')" data-view="leaderboard" class="tab-btn"><span>🏆</span>อันดับ</button>
         <button onclick="navigateTo('analytics')" data-view="analytics" class="tab-btn nav-analytics hidden"><span>📊</span>ความก้าวหน้า</button>
+        <button onclick="navigateTo('certificate')" data-view="certificate" class="tab-btn nav-analytics hidden"><span>🎓</span>เกียรติบัตร</button>
         <button onclick="navigateTo('teacher')" data-view="teacher" class="tab-btn nav-teacher hidden"><span>🛡️</span>แผงครู</button>
     </nav>
 
@@ -2469,6 +2873,7 @@
                 navigateTo(CAN_EDIT ? 'teacher' : 'home');
             }
             if (!CAN_EDIT) { if (currentUser.mustChange) openSetPassword(); else checkActiveExam(); }
+            try { ctCheckQuery(); } catch (_) { }
             return true;
         }
         function sbReady() { if (!sb) { showToast('ยังไม่ได้ตั้งค่า Supabase ในไฟล์นี้ (ดูคู่มือ README)', 'error'); return false; } return true; }
@@ -3026,7 +3431,7 @@
             if ((viewId === 'teacher' || viewId === 'adventure') && _teacherBackup) { currentUser = _teacherBackup; _teacherBackup = null; updateUserHeaderBadge(); }
             document.querySelectorAll('[data-view]').forEach(b => b.classList.toggle('adv-active', b.dataset.view === viewId));
             document.body.classList.toggle('in-exam', viewId === 'exam');
-            const views = ['home', 'units', 'exam', 'analytics', 'teacher', 'adventure', 'leaderboard'];
+            const views = ['home', 'units', 'exam', 'analytics', 'certificate', 'teacher', 'adventure', 'leaderboard'];
             views.forEach(v => {
                 const el = document.getElementById(`view-${v}`);
                 if (el) el.classList.add('hidden');
@@ -3050,6 +3455,8 @@
                 renderUnitsExamList();
             } else if (viewId === 'analytics') {
                 renderAnalyticsView();
+            } else if (viewId === 'certificate') {
+                renderCertView();
             } else if (viewId === 'teacher') {
                 populateCourseDropdowns();
                 renderTeacherUnitsList();
@@ -3991,7 +4398,9 @@
             const filteredUnits = unitsData.filter(u => u.courseId === selectedCourseId);
 
             if (leaderboardSelect) {
+                const keep = leaderboardSelect.value; // คงหน่วยที่เลือกไว้เมื่อหน้ารีเฟรชข้อมูล
                 leaderboardSelect.innerHTML = filteredUnits.map(u => `<option value="${u.id}">${u.title}</option>`).join('');
+                if (filteredUnits.some(u => u.id === keep)) leaderboardSelect.value = keep;
             }
             
             if (filteredUnits.length === 0) {
@@ -4033,37 +4442,97 @@
                 return;
             }
 
+            const note = document.getElementById('top5-note'); if (note) note.innerHTML = '';
+            requestAnimationFrame(lbNavUpdate); // อัปเดตปุ่มเลื่อนซ้าย-ขวาหลังวาดการ์ดเสร็จ
             if (LB[selectedUnitId] === undefined) {
                 if (sb && !LB_LOADING[selectedUnitId]) {
                     LB_LOADING[selectedUnitId] = true;
-                    sb.rpc('get_leaderboard', { p_unit: selectedUnitId }).then(({ data, error }) => {
-                        LB_LOADING[selectedUnitId] = false; LB[selectedUnitId] = error ? [] : (data || []);
+                    lbFetchRooms(selectedUnitId).then(res => {
+                        LB_LOADING[selectedUnitId] = false; LB[selectedUnitId] = res;
                         const cur = document.getElementById('leaderboard-unit-select'); if (cur && cur.value === selectedUnitId) renderLeaderboard();
                     });
                 }
                 container.innerHTML = `<div class="col-span-full text-center py-8 text-slate-500 font-game">⏳ กำลังโหลดอันดับ...</div>`;
                 return;
             }
-            const top5 = LB[selectedUnitId];
+            const lb = Array.isArray(LB[selectedUnitId]) ? { rows: LB[selectedUnitId], byRoom: false } : LB[selectedUnitId];
+            const room = lbFillRooms(lb.rows);
+            const pctOf = r => r.total ? Number(r.score) / r.total : 0;
+            const top5 = lb.rows.filter(r => room === 'ALL' || (r.class_room || '') === room)
+                .sort((a, b) => pctOf(b) - pctOf(a) || (a.duration_sec ?? 1e9) - (b.duration_sec ?? 1e9)).slice(0, LB_TOP);
+            if (note) note.innerHTML = !lb.byRoom
+                ? (CAN_EDIT ? `⚠️ ตอนนี้แสดงได้แค่ 5 อันดับรวม — รันไฟล์ <b>sql/leaderboard-rooms.sql</b> ใน Supabase เพื่อดู ${LB_TOP} อันดับและแยกรายห้องได้ครบ` : room !== 'ALL' ? 'แสดงเฉพาะนักเรียนห้องนี้ที่ติด 5 อันดับรวมทุกห้อง' : 'อันดับรวมทุกห้อง')
+                : (room !== 'ALL' ? `${LB_TOP} อันดับภายในห้อง ${esc(room)}` : `${LB_TOP} อันดับรวมทุกห้อง`) + (top5.length > 3 ? ' · เลื่อนซ้าย-ขวาเพื่อดูอันดับอื่น' : '');
+            // เปลี่ยนหน่วย/ห้อง → เลื่อนกลับไปอันดับ 1
+            const key = selectedUnitId + '|' + room; if (LB_VIEW_KEY !== key) { LB_VIEW_KEY = key; container.scrollTo({ left: 0, behavior: 'instant' }); }
 
             if (top5.length === 0) {
-                container.innerHTML = `<div class="col-span-full text-center py-6"><div class="text-4xl">📝</div><div class="font-game text-slate-600 mt-1">ยังไม่มีใครสอบหลังเรียนหน่วยนี้ — ตั้งใจฝึกแล้วมาติดอันดับกัน!</div></div>`;
+                container.innerHTML = room === 'ALL'
+                    ? `<div class="col-span-full text-center py-6"><div class="text-4xl">📝</div><div class="font-game text-slate-600 mt-1">ยังไม่มีใครสอบหลังเรียนหน่วยนี้ — ตั้งใจฝึกแล้วมาติดอันดับกัน!</div></div>`
+                    : `<div class="col-span-full text-center py-6"><div class="text-4xl">🏫</div><div class="font-game text-slate-600 mt-1">ห้อง ${esc(room)} ยังไม่มีใครสอบหลังเรียนหน่วยนี้${lb.byRoom ? '' : 'หรือยังไม่มีใครติด 5 อันดับรวม'} — มาเป็นคนแรกของห้องกัน!</div></div>`;
                 return;
             }
 
-            const RING = ['#f59e0b', '#94a3b8', '#c2410c', '#cbd5e1', '#cbd5e1'];
-            container.innerHTML = top5.slice(0, 5).map((item, idx) => {
+            const RING = ['#f59e0b', '#94a3b8', '#c2410c'];
+            container.innerHTML = top5.map((item, idx) => {
                 const me = currentUser && !isTeacher && item.user_id && item.user_id === currentUser.uid;
                 const pct = item.total ? Math.round(item.score / item.total * 100) : 0;
                 return `<div class="hv-lb-card ${idx === 0 ? 'first' : ''} ${me ? 'me' : ''}" title="${esc(item.display_name)} · ${esc(item.class_room || '')}">
                     ${hvCrown(idx)}
-                    <div class="hv-lb-av" style="border-color:${RING[idx]}">${lbAvatar(item, 'w-full h-full')}</div>
+                    <div class="hv-lb-av" style="border-color:${RING[idx] || '#cbd5e1'}">${lbAvatar(item, 'w-full h-full')}</div>
                     <div class="hv-lb-name">${esc(item.display_name)}${me ? ' (คุณ)' : ''}</div>
                     <div class="hv-lb-room">🏫 ${esc(item.class_room || '-')}</div>
                     <div class="hv-lb-score"><span>⭐</span><b>${esc(item.score)}</b><small>/${esc(item.total)} คะแนน</small></div>
                     <div class="hv-lb-meta"><span title="ร้อยละ">${pct}%</span><span title="เวลาที่ใช้สอบ">⏱️ ${hvDur(item.duration_sec)}</span></div>
                 </div>`;
             }).join('');
+        }
+
+        // ----- Top 15 หลังเรียน: เลือกห้อง + เลื่อนซ้าย-ขวา -----
+        // LB_ROOM: 'ALL' หรือ 'ม.4/1' · LB_ROOM_WHO: ผู้ใช้ที่ตั้งค่าเริ่มต้นไว้ (เปลี่ยนคน → ตั้งเป็นห้องของคนใหม่)
+        const LB_TOP = 15;
+        let LB_ROOM = '', LB_ROOM_WHO = null, LB_VIEW_KEY = '';
+        function lbScroll(dir, id) {
+            const c = document.getElementById(id || 'top5-cards-container'); if (!c) return;
+            const card = c.querySelector('.hv-lb-card'), step = card ? card.getBoundingClientRect().width + parseFloat(getComputedStyle(c).columnGap || 0) : c.clientWidth / 2;
+            c.scrollBy({ left: dir * Math.max(step, Math.round(c.clientWidth / step) * step - step), behavior: 'smooth' });
+        }
+        function lbNavUpdate(id) {
+            const c = document.getElementById(typeof id === 'string' ? id : 'top5-cards-container'); if (!c) return;
+            const wrap = c.parentElement, max = c.scrollWidth - c.clientWidth;
+            wrap.querySelector('.hv-lb-nav.prev').hidden = !(max > 4 && c.scrollLeft > 4);
+            wrap.querySelector('.hv-lb-nav.next').hidden = !(max > 4 && c.scrollLeft < max - 4);
+        }
+        window.addEventListener('resize', () => requestAnimationFrame(() => { lbNavUpdate(); lbNavUpdate('home-lb'); }));
+        const lbMyRoomName = () => currentUser && !isTeacher && currentUser.class ? `${currentUser.class}/${currentUser.room}` : '';
+        // ใช้ get_leaderboard_rooms (5 อันดับของทุกห้อง) ถ้ายังไม่ได้รัน SQL ใหม่ ถอยไปใช้ get_leaderboard เดิม (5 อันดับรวม)
+        async function lbFetchRooms(unitId) {
+            try {
+                const r = await sb.rpc('get_leaderboard_rooms', { p_unit: unitId });
+                if (!r.error) return { rows: r.data || [], byRoom: true };
+            } catch (e) { /* ใช้ของเดิมแทน */ }
+            try {
+                const r = await sb.rpc('get_leaderboard', { p_unit: unitId });
+                return { rows: r.error ? [] : (r.data || []), byRoom: false };
+            } catch (e) { return { rows: [], byRoom: false }; }
+        }
+        function lbRoomSort(a, b) {
+            const p = s => (String(s).match(/\d+/g) || []).map(Number); // 'ม.4/10' → [4, 10]
+            const [a1 = 0, a2 = 0] = p(a), [b1 = 0, b2 = 0] = p(b);
+            return a1 - b1 || a2 - b2 || String(a).localeCompare(String(b), 'th');
+        }
+        // เติมตัวเลือกห้องจากข้อมูลอันดับ (+ ห้องของนักเรียนเอง) แล้วคืนห้องที่เลือก
+        function lbFillRooms(rows) {
+            const sel = document.getElementById('leaderboard-room-select'), mine = lbMyRoomName();
+            const who = currentUser ? currentUser.uid : null;
+            if (LB_ROOM_WHO !== who || !LB_ROOM) { LB_ROOM_WHO = who; LB_ROOM = mine || 'ALL'; }
+            const rooms = [...new Set(rows.map(r => r.class_room).filter(Boolean).concat(mine ? [mine] : []))].sort(lbRoomSort);
+            if (LB_ROOM !== 'ALL' && !rooms.includes(LB_ROOM)) rooms.push(LB_ROOM); // คงห้องที่เลือกไว้แม้หน่วยนี้ยังไม่มีใครสอบ
+            if (sel) {
+                sel.innerHTML = '<option value="ALL">ทุกห้อง</option>' + rooms.map(r => `<option value="${esc(r)}">ห้อง ${esc(r)}${r === mine ? ' (ห้องของฉัน)' : ''}</option>`).join('');
+                sel.value = LB_ROOM;
+            }
+            return LB_ROOM;
         }
 
         // Render Units List
@@ -6983,59 +7452,103 @@
             const classAvgPost = taAvg(units.map(classPost));
             const rank = ADV_RANKS.filter(r => ADV_STAGES.length && m.passed.size / ADV_STAGES.length >= r[0]).pop();
             const coins = ADV_STAGES.filter(x => m.passed.has(x.id)).reduce((t, x) => t + advCoinOf(x), 0) + data.missions.length * 20;
-            const kpi = (icon, label, val, sub, cls) => `<div class="rp-card bg-white rounded-2xl p-4 border border-slate-200"><div class="flex items-center gap-2 text-xs text-slate-500"><span class="text-lg">${icon}</span>${label}</div><div class="text-2xl font-game mt-1 ${cls || 'text-slate-800'}">${val}</div><div class="text-[11px] text-slate-400">${sub}</div></div>`;
-            const list = (arr, empty) => arr.length ? arr.map(x => `<li>${x}</li>`).join('') : `<li class="list-none text-slate-400">${empty}</li>`;
+            const kpi = (icon, label, val, sub, cls) => `<div class="rp-card mp-kpi ${cls}"><div class="flex items-center gap-2"><span class="ic">${icon}</span><span class="lb">${label}</span></div><div class="v text-2xl font-game">${val}</div><div class="sb">${sub}</div></div>`;
+            const list = (arr, empty) => arr.length ? arr.map(x => `<li>${x}</li>`).join('') : `<li class="none">${empty}</li>`;
             const passes = m.prog.slice().sort((a, b) => String(b.passed_at).localeCompare(String(a.passed_at)));
+            // Level / XP (สูตรเดียวกับหน้าผจญภัย: XP = ดาว + เหรียญ, 100 XP ต่อเลเวล)
+            const xp = m.stars + coins, lv = Math.floor(xp / 100) + 1, inLv = xp % 100;
+            // วันที่ใช้งานต่อเนื่อง (นับย้อนจากวันนี้ หรือเมื่อวานถ้าวันนี้ยังไม่ได้เข้า)
+            const dayKey = t => { const d = new Date(t); d.setHours(0, 0, 0, 0); return d.getTime(); };
+            const actDays = new Set([...m.mine.map(r => r.timestamp), ...m.prog.map(p => p.passed_at), ...m.atts.map(a => a.created_at)].map(Date.parse).filter(x => !isNaN(x)).map(dayKey));
+            let streak = 0; { let d = dayKey(Date.now()); if (!actDays.has(d)) d -= DAY_MS; while (actDays.has(d)) { streak++; d -= DAY_MS; } }
+            const threeStar = ADV_STAGES.filter(x => m.passed.has(x.id) && advStarOf(x) >= 3).length;
+            const badges = [
+                ['🚩', 'ก้าวแรก', m.passed.size >= 1], ['👹', 'ปราบบอส', m.bosses >= 1], ['⭐', 'ดาว 3 ดวง', threeStar >= 1], ['🔥', 'ต่อเนื่อง 3 วัน', streak >= 3],
+                ['📈', 'พัฒนาการสูง', m.gain != null && m.gain >= .7], ['🎓', 'หลังเรียน ≥ 80%', m.post != null && m.post >= 80], ['⌨️', 'เขียนโค้ด 50 ครั้ง', m.runs + m.checks >= 50], ['🏝️', 'พิชิตเกาะ', m.islands.some(i => i.n >= i.total)]];
+            const vsRoom = classAvgPost == null || m.post == null ? null : m.post - classAvgPost;
             root.innerHTML = `
-            <div class="rp-card relative overflow-hidden rounded-[28px] border-4 border-white shadow-xl bg-gradient-to-r from-sky-600 via-indigo-600 to-violet-600 text-white p-5">
-                <div class="absolute -right-6 -bottom-8 text-[140px] opacity-10 pointer-events-none">🧭</div>
-                <div class="relative flex flex-wrap items-center gap-4">
-                    ${stuAvatar(s, 'w-24 h-24', 'rounded-3xl')}
-                    <div class="min-w-0 flex-1">
-                        <div class="text-xs uppercase tracking-widest text-sky-100">รายงานผลการเรียนรู้รายบุคคล</div>
-                        <div class="font-game text-2xl sm:text-3xl leading-tight">${s.firstname} ${s.lastname}</div>
-                        <div class="mt-1 flex flex-wrap gap-1.5 text-xs">
-                            <span class="px-2.5 py-1 rounded-full bg-white/20">ชั้น ${s.class}/${s.room}</span><span class="px-2.5 py-1 rounded-full bg-white/20">เลขที่ ${s.number}</span>
-                            <span class="px-2.5 py-1 rounded-full bg-white/20">รหัส ${s.studentId}</span><span class="px-2.5 py-1 rounded-full bg-amber-300 text-slate-900 font-game">${rank ? rank[1] : ADV_RANKS[0][1]}</span>
-                        </div>
-                        <div class="mt-2 flex flex-wrap gap-3 text-sm font-game"><span>⭐ ${m.stars}</span><span>🪙 ${coins}</span><span>🗺️ ${m.passed.size}/${ADV_STAGES.length} ด่าน</span><span>🏆 บอส ${m.bosses}</span><span class="opacity-80">ใช้งานล่าสุด ${m.lastActive ? thDateTime(m.lastActive) : '-'}</span></div>
+            <div class="rp-card mp-hero">
+                <img src="explorer-scout.webp" alt="" class="mp-scout no-print" onerror="this.remove()">
+                <div class="mp-plaque"><h2 class="font-game">🧭 ความก้าวหน้าของฉัน</h2><small>My Progress${teacherMode ? ' · รายงานรายบุคคล' : ''}</small></div>
+                <div class="mp-body">
+                    <div class="mp-avwrap">
+                        <div class="mp-av">${stuAvatar(s, 'w-24 h-24', 'rounded-3xl')}<span class="mp-lv">Lv.${lv}</span></div>
+                        ${teacherMode ? '' : '<button onclick="openProfileEditor()" class="mp-edit no-print">✏️ แก้ไขโปรไฟล์</button>'}
                     </div>
-                    <div class="flex flex-col gap-2 no-print">
-                        ${teacherMode ? `<button onclick="navigateTo('teacher'); switchTeacherTab('analytics')" class="px-4 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-sm font-bold">← กลับหน้ารวม</button>` : ''}
-                        <button onclick="rpPrint()" class="px-4 py-2 rounded-xl bg-amber-300 hover:bg-amber-200 text-slate-900 text-sm font-bold shadow">📄 ส่งออก PDF</button>
+                    <div class="mp-info">
+                        <div class="font-game text-2xl sm:text-3xl leading-tight">${esc(s.firstname)} ${esc(s.lastname)}</div>
+                        <div class="mp-chips">
+                            <span>ชั้น ${s.class}/${s.room}</span><span>เลขที่ ${s.number}</span><span>รหัส ${s.studentId}</span><span class="rk font-game">🏅 ${rank ? rank[1] : ADV_RANKS[0][1]}</span>
+                        </div>
+                    </div>
+                        <div class="mp-stats font-game">
+                            <div class="mp-stat"><b>Lv.${lv}</b><span>เลเวล</span></div>
+                            <div class="mp-stat"><b>${xp}</b><span>XP</span></div>
+                            <div class="mp-stat"><b>🪙 ${coins}</b><span>เหรียญ</span></div>
+                            <div class="mp-stat"><b>⭐ ${m.stars}</b><span>ดาว</span></div>
+                            <div class="mp-stat"><b>${m.passed.size}<small class="text-xs opacity-70">/${ADV_STAGES.length}</small></b><span>ด่านที่ผ่าน</span></div>
+                        </div>
+                    <div class="mp-side no-print">
+                        ${teacherMode ? `<button onclick="navigateTo('teacher'); switchTeacherTab('analytics')" class="mp-btn back">← กลับหน้ารวม</button>` : ''}
+                        <button onclick="rpPrint()" class="mp-btn pdf">📄 ส่งออก PDF</button>
+                        <button onclick="navigateTo('certificate')" class="mp-btn his">🎓 เกียรติบัตรรายวิชา</button>
+                        <button onclick="document.getElementById('mp-history')?.scrollIntoView({behavior:'smooth', block:'start'})" class="mp-btn his">📜 ประวัติการเรียน</button>
                     </div>
                 </div>
-                <div class="relative mt-3 flex items-center gap-2 text-xs">${TA_BADGE[m.status]}${m.reasons.map(r => `<span class="px-2 py-0.5 rounded-full bg-white/90 text-rose-700">${esc(r)}</span>`).join('')}<span class="ml-auto opacity-80 print-only">ข้อมูล ณ ${new Date().toLocaleString('th-TH')}</span></div>
+                <div class="mp-foot">${TA_BADGE[m.status]}${m.reasons.map(r => `<span class="px-2 py-0.5 rounded-full bg-white/90 text-rose-700">${esc(r)}</span>`).join('')}<span class="opacity-80">🕒 ใช้งานล่าสุด ${m.lastActive ? thDateTime(m.lastActive) : '-'} · 🏆 บอส ${m.bosses}</span><span class="ml-auto opacity-80 print-only">ข้อมูล ณ ${new Date().toLocaleString('th-TH')}</span></div>
             </div>
 
             <div class="rp-kpis grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
-                ${kpi('📝', 'เฉลี่ยก่อนเรียน', taFmt(m.pre) + (m.pre == null ? '' : '%'), `${m.perUnit.filter(x => x.pre != null).length} หน่วย`, 'text-amber-600')}
-                ${kpi('🎓', 'เฉลี่ยหลังเรียน', taFmt(m.post) + (m.post == null ? '' : '%'), `${m.perUnit.filter(x => x.post != null).length} หน่วย`, 'text-emerald-600')}
-                ${kpi('📈', 'N-Gain', m.gain == null ? '-' : taFmt(m.gain * 100) + '%', m.gain == null ? 'ต้องมีทั้งก่อน-หลัง' : m.gain >= .7 ? 'สูง' : m.gain >= .3 ? 'ปานกลาง' : 'ต่ำ', 'text-indigo-600')}
-                ${kpi('👥', 'เทียบเฉลี่ยห้อง', classAvgPost == null || m.post == null ? '-' : (m.post - classAvgPost >= 0 ? '+' : '') + taFmt(m.post - classAvgPost, 1), classAvgPost == null ? 'ยังไม่มีค่าเฉลี่ย' : `เฉลี่ยห้อง ${taFmt(classAvgPost)}%`, classAvgPost != null && m.post != null && m.post < classAvgPost ? 'text-rose-600' : 'text-sky-600')}
-                ${kpi('⌨️', 'เขียนโค้ด', m.runs + m.checks, `Run ${m.runs} · ตรวจ ${m.checks}`)}
-                ${kpi('🗺️', 'ภารกิจที่ผ่าน', m.passed.size, `จาก ${ADV_STAGES.length} ด่าน · ภารกิจรายวัน ${data.missions.length}`, 'text-sky-600')}
+                ${kpi('📝', 'ก่อนเรียน', taFmt(m.pre) + (m.pre == null ? '' : '%'), `เฉลี่ย ${m.perUnit.filter(x => x.pre != null).length} หน่วย`, 'k1')}
+                ${kpi('🎓', 'หลังเรียน', taFmt(m.post) + (m.post == null ? '' : '%'), `เฉลี่ย ${m.perUnit.filter(x => x.post != null).length} หน่วย`, 'k2')}
+                ${kpi('📈', 'N-Gain', m.gain == null ? '-' : taFmt(m.gain * 100) + '%', m.gain == null ? 'ต้องมีทั้งก่อน-หลัง' : 'พัฒนาการ' + (m.gain >= .7 ? 'สูง' : m.gain >= .3 ? 'ปานกลาง' : 'ต่ำ'), 'k3')}
+                ${kpi('👥', 'เทียบเฉลี่ยห้อง', vsRoom == null ? '-' : (vsRoom >= 0 ? '+' : '') + taFmt(vsRoom, 1), classAvgPost == null ? 'ยังไม่มีค่าเฉลี่ย' : `เฉลี่ยห้อง ${taFmt(classAvgPost)}%`, 'k4' + (vsRoom != null && vsRoom < 0 ? ' neg' : ''))}
+                ${kpi('⌨️', 'เขียนโค้ด', m.runs + m.checks, `Run ${m.runs} · ตรวจ ${m.checks}`, 'k5')}
+                ${kpi('🗺️', 'ภารกิจที่ผ่าน', m.passed.size, `จาก ${ADV_STAGES.length} ด่าน · รายวัน ${data.missions.length}`, 'k6')}
             </div>
 
             <div class="rp-g3 grid md:grid-cols-3 gap-4">
-                <div class="rp-card bg-emerald-50 border border-emerald-200 rounded-2xl p-5"><div class="font-game text-emerald-900 mb-2">👍 จุดเด่น</div><ul class="space-y-1.5 text-sm text-emerald-900 list-disc list-inside">${list(ev.S, 'ยังไม่มีหัวข้อที่ถึงเกณฑ์ (≥ 80%)')}</ul></div>
-                <div class="rp-card bg-rose-50 border border-rose-200 rounded-2xl p-5"><div class="font-game text-rose-900 mb-2">🎯 จุดที่ควรพัฒนา</div><ul class="space-y-1.5 text-sm text-rose-900 list-disc list-inside">${list(ev.W, 'ไม่มีหัวข้อที่ต่ำกว่าเกณฑ์ 👏')}</ul></div>
-                <div class="rp-card bg-indigo-50 border border-indigo-200 rounded-2xl p-5"><div class="font-game text-indigo-900 mb-2">💡 ข้อเสนอแนะ</div><ul class="space-y-1.5 text-sm text-indigo-900 list-disc list-inside">${list(ev.R, '-')}</ul></div>
+                <div class="rp-card mp-ins good"><span class="wm">🏆</span><h3 class="font-game"><i>🏆</i><span>จุดเด่นของฉัน<small>My Strengths</small></span></h3><ul>${list(ev.S, 'ยังไม่มีหัวข้อที่ถึงเกณฑ์ (≥ 80%)')}</ul></div>
+                <div class="rp-card mp-ins bad"><span class="wm">🎯</span><h3 class="font-game"><i>🎯</i><span>จุดที่ควรพัฒนา<small>Areas to Improve</small></span></h3><ul>${list(ev.W, 'ไม่มีหัวข้อที่ต่ำกว่าเกณฑ์ 👏')}</ul></div>
+                <div class="rp-card mp-ins tip"><span class="wm">💡</span><h3 class="font-game"><i>💡</i><span>ข้อเสนอแนะในการพัฒนา<small>Recommendations</small></span></h3><ul>${list(ev.R, '-')}</ul></div>
             </div>
 
-            <div class="rp-g5 grid lg:grid-cols-5 gap-4">
-                <div class="rp-card lg:col-span-3 bg-white rounded-2xl p-5 border border-slate-200"><div class="font-game text-slate-800 mb-3">📊 ก่อนเรียน – หลังเรียน รายหน่วย</div>
-                    <div class="relative h-64">${units.length ? '<canvas id="rp-prepost"></canvas>' : '<div class="h-full grid place-items-center text-sm text-slate-400">ยังไม่มีผลสอบ</div>'}</div></div>
-                <div class="rp-card lg:col-span-2 bg-white rounded-2xl p-5 border border-slate-200"><div class="font-game text-slate-800 mb-3">🧭 ทักษะ Python (ความก้าวหน้าแต่ละเกาะ)</div>
-                    <div class="relative h-64"><canvas id="rp-skill"></canvas></div></div>
+            <div class="rp-card mp-panel"><div class="hd font-game">📊 ก่อนเรียน – หลังเรียน รายหน่วย <small class="no-print">คลิกแท่งกราฟเพื่อดูทักษะเจาะลึกของหน่วยนั้น</small></div>
+                <div class="relative h-64 xl:h-72">${units.length ? '<canvas id="rp-prepost"></canvas>' : '<div class="h-full grid place-items-center text-sm text-slate-400">ยังไม่มีผลสอบ</div>'}</div></div>
+
+            <div class="mp-row3">
+                <div class="rp-card mp-panel mp-fill"><div class="hd font-game">🧭 ทักษะ Python รายหน่วย <small>คะแนนสอบ (%)</small></div>
+                    <div class="relative h-64 xl:h-80">${units.length >= 3 ? '<canvas id="rp-skill"></canvas>' : `<div class="h-full grid place-items-center text-center text-sm text-slate-400 px-4"><div><div class="text-4xl mb-2">🕸️</div>สอบอย่างน้อย 3 หน่วยเพื่อดูภาพรวมทักษะ<div class="text-xs mt-1">ตอนนี้มีผลสอบ ${units.length} หน่วย</div></div></div>`}</div></div>
+                <div class="rp-card mp-xp"><div class="hd font-game">🎖️ สถิติการเรียนรู้ของฉัน</div>
+                    <div class="mp-xstats font-game">
+                        <div><b>🔥 ${streak}</b><span>วันต่อเนื่อง</span></div>
+                        <div><b>⭐ ${m.stars}</b><span>ดาวสะสม</span></div>
+                        <div><b>👹 ${m.bosses}</b><span>บอสที่ชนะ</span></div>
+                    </div>
+                    <div class="mp-lvl">
+                        <div class="badge font-game"><span><small>LEVEL</small>${lv}</span></div>
+                        <div class="flex-1 min-w-0">
+                            <div class="flex justify-between text-xs mb-1"><span class="font-game">EXP สู่ Lv.${lv + 1}</span><span class="font-game">${inLv} / 100 XP</span></div>
+                            <div class="mp-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${inLv}" aria-label="ความก้าวหน้าสู่เลเวลถัดไป"><i style="width:${Math.max(inLv, 2)}%"></i></div>
+                            <div class="text-[11px] opacity-75 mt-1">อีก ${100 - inLv} XP จะเลื่อนเป็น Lv.${lv + 1}</div>
+                        </div>
+                    </div>
+                    <div class="mp-badges">${badges.map(([ic, nm, ok]) => `<div class="mp-bdg ${ok ? '' : 'off'}" title="${nm}${ok ? ' · ได้รับแล้ว' : ' · ยังไม่ได้รับ'}"><b>${ic}</b>${nm}</div>`).join('')}</div>
+                    ${m.islands.length ? `<div class="mp-isles"><div class="font-game text-sm mb-1.5">🗺️ ความคืบหน้าแต่ละเกาะ</div>${m.islands.map(i => { const p = Math.round(i.n / i.total * 100);
+                        return `<div class="mp-isle ${i.n >= i.total ? 'done' : ''}" title="${esc(i.ch.name)}: ผ่าน ${i.n}/${i.total} ด่าน"><span class="nm">${esc(i.ch.icon)} ${esc(advClip(i.ch.name, 18))}</span><span class="ct">${i.n >= i.total ? '✅ ' : ''}${i.n}/${i.total}</span><div class="mp-bar sm"><i style="width:${Math.max(p, i.n ? 4 : 0)}%"></i></div></div>`; }).join('')}</div>` : ''}
+                </div>
             </div>
 
-            <div class="rp-card bg-white rounded-2xl p-5 border border-slate-200"><div class="font-game text-slate-800 mb-1">📅 พัฒนาการตามช่วงเวลา (รายสัปดาห์)</div>
+            ${units.length ? `<div class="rp-card mp-panel mp-deep"><div class="hd font-game">🔍 เจาะลึกทักษะรายหน่วย <small class="no-print">เลือกหน่วย หรือคลิกแท่งกราฟด้านบน</small></div>
+                <div id="mp-deep-tabs" class="mp-deep-tabs no-print" role="tablist" aria-label="เลือกหน่วย">${units.map(u => `<button type="button" role="tab" data-u="${esc(u.id)}" onclick="rpDeepRender(this.dataset.u)">${esc(String(u.title).split(':')[0])}</button>`).join('')}</div>
+                <div id="mp-deep-body" role="tabpanel" aria-live="polite"></div></div>` : ''}
+
+            <div class="rp-card mp-panel"><div class="font-game text-slate-800 mb-1">📅 พัฒนาการตามช่วงเวลา (รายสัปดาห์)</div>
                 <div class="text-[11px] text-slate-400 mb-3">แท่ง = จำนวนครั้งที่เขียนโค้ด/ตรวจคำตอบ · เส้น = ดาวสะสม · จุด = คะแนนสอบหลังเรียน</div>
                 <div class="relative h-60"><canvas id="rp-timeline"></canvas></div></div>
 
-            <div class="grid lg:grid-cols-2 gap-4">
-                <div class="rp-card bg-white rounded-2xl p-5 border border-slate-200"><div class="font-game text-slate-800 mb-3">🗺️ ประวัติการทำภารกิจ</div>
+            <div id="mp-history" class="grid lg:grid-cols-2 gap-4" style="scroll-margin-top:90px">
+                <div class="rp-card mp-panel"><div class="font-game text-slate-800 mb-3">🗺️ ประวัติการทำภารกิจ</div>
                     ${passes.length ? `<div class="overflow-x-auto"><table class="w-full text-xs"><thead class="text-slate-500"><tr><th class="text-left py-1">วันที่ผ่าน</th><th class="text-left">ด่าน</th><th>รางวัล</th><th>ตรวจ</th></tr></thead><tbody>${passes.map(p => {
                         const st = ADV_STAGES.find(x => x.id === p.stage_id); const tries = m.atts.filter(a => a.stage_id === p.stage_id && a.kind === 'check' && String(a.created_at) <= String(p.passed_at)).length;
                         return `<tr class="border-t border-slate-100 ${st.boss ? 'bg-rose-50/60' : ''}"><td class="py-1.5 whitespace-nowrap">${thDateTime(p.passed_at)}</td><td>${st.boss ? '👹 ' : esc(st.chapter.icon) + ' '}<b>${advLabel(st)}</b> ${esc(st.title)}</td><td class="text-center whitespace-nowrap">⭐${advStarOf(st)} 🪙${advCoinOf(st)}</td><td class="text-center">${tries || '-'}</td></tr>`; }).join('')}</tbody></table></div>`
@@ -7048,7 +7561,7 @@
                         <div class="flex flex-wrap gap-1">${Object.keys(m.cats).filter(k => m.cats[k]).map(k => coachChip(k).replace('</span>', ` ${m.cats[k]}</span>`)).join('')}</div>
                         ${m.helpWhy.length ? `<div class="text-rose-700">🙋 ควรได้รับการช่วยเหลือเพิ่ม: ${m.helpWhy.map(esc).join(' · ')}</div>` : ''}</div>` : ''}
                 </div>
-                <div class="rp-card bg-white rounded-2xl p-5 border border-slate-200"><div class="font-game text-slate-800 mb-3">📝 ประวัติการสอบ</div>
+                <div class="rp-card mp-panel"><div class="font-game text-slate-800 mb-3">📝 ประวัติการสอบ</div>
                     ${m.mine.length ? `<div class="space-y-2">${m.mine.slice().sort((a, b) => String(b.timestamp).localeCompare(String(a.timestamp))).map(r => { const u = unitsData.find(x => x.id === r.unitId); const pct = r.total ? Math.round(r.score / r.total * 100) : 0;
                         return `<div class="flex items-center gap-3 p-2.5 rounded-xl border border-slate-200 bg-slate-50"><span class="px-2 py-0.5 rounded-lg text-[11px] font-bold ${r.examType === 'pre' ? 'bg-amber-100 text-amber-800' : 'bg-indigo-100 text-indigo-800'}">${r.examType === 'pre' ? 'ก่อนเรียน' : 'หลังเรียน'}</span>
                         <div class="flex-1 min-w-0 text-xs"><div class="font-semibold text-slate-800 truncate">${u ? u.title : '(หน่วยถูกลบ)'}</div><div class="text-slate-500">${thDateTime(r.timestamp)} · ${r.timeTaken || 0} วินาที${r.tabSwitchCount ? ` · สลับหน้าจอ ${r.tabSwitchCount} ครั้ง` : ''}</div></div>
@@ -7063,9 +7576,21 @@
                 { label: 'ก่อนเรียน', data: m.perUnit.map(x => x.pre == null ? null : +x.pre.toFixed(1)), backgroundColor: '#f59e0b', borderRadius: 6 },
                 { label: 'หลังเรียน', data: m.perUnit.map(x => x.post == null ? null : +x.post.toFixed(1)), backgroundColor: '#10b981', borderRadius: 6 },
                 { label: 'เฉลี่ยห้อง (หลังเรียน)', data: units.map(classPost), backgroundColor: '#cbd5e1', borderRadius: 6 }] },
-                options: { responsive: true, maintainAspectRatio: false, animation: false, scales: { y: { min: 0, max: 100, title: { display: true, text: '%' } } } } });
-            rpChart('skill', 'rp-skill', { type: 'radar', data: { labels: m.islands.map(i => `${i.ch.icon} ${advClip(i.ch.name, 12)}`), datasets: [{ label: 'ผ่านด่าน (%)', data: m.islands.map(i => Math.round(i.n / i.total * 100)), backgroundColor: 'rgba(14,165,233,.25)', borderColor: '#0284c7', pointBackgroundColor: '#0369a1' }] },
-                options: { responsive: true, maintainAspectRatio: false, animation: false, plugins: { legend: { display: false } }, scales: { r: { min: 0, max: 100, ticks: { stepSize: 25 } } } } });
+                options: { responsive: true, maintainAspectRatio: false, animation: false, datasets: { bar: { maxBarThickness: 56, categoryPercentage: .7 } }, onClick: (e, els) => { if (els.length && units[els[0].index]) { rpDeepRender(units[els[0].index].id); document.querySelector('.mp-deep')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } },
+                    onHover: (e, els) => { if (e.native && e.native.target) e.native.target.style.cursor = els.length ? 'pointer' : 'default'; },
+                    plugins: { legend: { position: 'bottom', labels: { boxWidth: 12, boxHeight: 12, useBorderRadius: true, borderRadius: 3 } } }, scales: { x: { grid: { display: false } }, y: { min: 0, max: 100, title: { display: true, text: '%' }, grid: { color: '#eef2f7' } } } } });
+            // ทักษะรายหน่วย: ชั้นก่อนเรียน vs หลังเรียน (พื้นที่ที่ขยายออก = พัฒนาการ)
+            const unitLabel = u => { const [a, b] = String(u.title).split(':'); return b ? [a.trim(), advClip(b.trim(), 14)] : advClip(a, 16); };
+            // เจาะลึกรายหน่วย: ค่าเริ่มต้น = หน่วยที่สอบล่าสุด (คงหน่วยเดิมไว้ถ้าเป็นนักเรียนคนเดิม)
+            const lastRes = m.mine.slice().sort((a, b) => String(b.timestamp).localeCompare(String(a.timestamp)))[0];
+            const keepSel = RP.deep && RP.deep.uid === s.uid && units.some(u => u.id === RP.deep.sel) ? RP.deep.sel : null;
+            RP.deep = { uid: s.uid, m, units, classPost, teacherMode, sel: null };
+            if (units.length) rpDeepRender(keepSel || (lastRes && units.some(u => u.id === lastRes.unitId) ? lastRes.unitId : units[0].id));
+            if (units.length < 3 && RP.charts.skill) { RP.charts.skill.destroy(); delete RP.charts.skill; }
+            if (units.length >= 3) rpChart('skill', 'rp-skill', { type: 'radar', data: { labels: units.map(unitLabel), datasets: [
+                { label: 'ก่อนเรียน', data: m.perUnit.map(x => x.pre == null ? null : +x.pre.toFixed(1)), backgroundColor: 'rgba(245,158,11,.18)', borderColor: '#f59e0b', pointBackgroundColor: '#f59e0b', borderWidth: 2, pointRadius: 3, spanGaps: true },
+                { label: 'หลังเรียน', data: m.perUnit.map(x => x.post == null ? null : +x.post.toFixed(1)), backgroundColor: 'rgba(16,185,129,.25)', borderColor: '#059669', pointBackgroundColor: '#059669', borderWidth: 2, pointRadius: 3, spanGaps: true }] },
+                options: { responsive: true, maintainAspectRatio: false, animation: false, plugins: { legend: { position: 'bottom', labels: { boxWidth: 12, boxHeight: 12, useBorderRadius: true, borderRadius: 3 } }, tooltip: { callbacks: { label: c => `${c.dataset.label}: ${c.raw == null ? 'ยังไม่สอบ' : c.raw + '%'}` } } }, scales: { r: { min: 0, max: 100, ticks: { stepSize: 25, display: false }, pointLabels: { font: { size: 11 } }, grid: { color: '#e2e8f0' }, angleLines: { color: '#e2e8f0' } } } } });
             // รายสัปดาห์ (เริ่มวันจันทร์) ย้อนหลังสูงสุด 12 สัปดาห์
             const wk = t => { const d = new Date(t); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return d.getTime(); };
             const events = [...m.code.map(a => Date.parse(a.created_at)), ...m.prog.map(p => Date.parse(p.passed_at)), ...m.mine.map(r => Date.parse(r.timestamp))].filter(x => !isNaN(x));
@@ -7078,6 +7603,291 @@
                 { type: 'line', label: 'ดาวสะสม', data: weeks.map(starsBefore), borderColor: '#f59e0b', backgroundColor: '#f59e0b', tension: .3, yAxisID: 'y1' },
                 { type: 'line', label: 'คะแนนหลังเรียน (%)', data: weeks.map(postIn), borderColor: '#10b981', backgroundColor: '#10b981', showLine: false, pointRadius: 6, yAxisID: 'y2' }] },
                 options: { responsive: true, maintainAspectRatio: false, animation: false, scales: { y: { beginAtZero: true, position: 'left', title: { display: true, text: 'ครั้ง' } }, y1: { beginAtZero: true, position: 'right', grid: { drawOnChartArea: false }, title: { display: true, text: 'ดาว' } }, y2: { display: false, min: 0, max: 100 } } } });
+        }
+        // เจาะลึกทักษะรายหน่วย: แยกตามหัวข้อย่อย (tag ของข้อสอบ) และประเภทข้อสอบ ใช้ชุดสอบเดียวกับ taScoreOf (ก่อนเรียนครั้งแรก / หลังเรียนครั้งล่าสุด)
+        // ===================== เกียรติบัตรรายวิชา (Course Certificate – PKW Python Adventure) =====================
+        // 1 รายวิชา = 1 เกียรติบัตร · ไม่ใช้ตารางใหม่ คำนวณจากผลสอบ + ความก้าวหน้าบนแผนที่ผจญภัย
+        // ครูปรับเกณฑ์/ข้อความได้ที่ 2 ค่านี้ (ลายเซ็น: วางไฟล์ cert-sign-teacher.png / cert-sign-director.png พื้นใส ไว้โฟลเดอร์เดียวกับ index.html)
+        const CERT_RULE = { post: 80, stagePct: 80 };
+        const CERT_CFG = { school: 'โรงเรียนภูเก็ตวิทยาลัย', logo: 'school-logo.webp', teacher: 'นางสาวคณิศร เสมพืช', teacherRole: 'ครูผู้สอนรายวิชา', signTeacher: 'cert-sign-teacher.png' };
+        const CT = { sel: null, evals: [], uid: null, data: null, q: null };
+        const CT_PY = '<svg viewBox="0 0 110 110" aria-hidden="true"><path fill="#3776ab" d="M54 4c-25 0-24 11-24 11v12h25v4H20S4 29 4 54s14 24 14 24h9V66s-1-14 14-14h24s13 0 13-13V18S80 4 54 4zm-13 8a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9z"/><path fill="#ffd43b" d="M56 106c25 0 24-11 24-11V83H55v-4h35s16 2 16-23-14-24-14-24h-9v12s1 14-14 14H45S32 58 32 71v21s-2 14 24 14zm13-8a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9z"/></svg>';
+        function ctHash(str) { let h = 0x811c9dc5; for (const ch of String(str)) { h ^= ch.codePointAt(0); h = Math.imul(h, 0x01000193) >>> 0; } return h.toString(36).toUpperCase().padStart(7, '0').slice(-6); }
+        const ctNo = (uid, cid, t) => `PKW-${new Date(t || Date.now()).getFullYear() + 543}-${ctHash(uid + '|' + cid)}`;
+        const ctThaiDate = t => { const d = new Date(t); return `${d.getDate()} ${d.toLocaleDateString('th-TH', { month: 'long' })} พ.ศ. ${d.getFullYear() + 543}`; };
+        const _ctLibs = {};
+        function ctLoadLib(src, g) {
+            if (window[g]) return Promise.resolve(window[g]);
+            return _ctLibs[src] = _ctLibs[src] || new Promise((ok, no) => {
+                const s = document.createElement('script'); s.src = src;
+                s.onload = () => window[g] ? ok(window[g]) : no(new Error(g));
+                s.onerror = () => { delete _ctLibs[src]; s.remove(); no(new Error('โหลดไลบรารี ' + g + ' ไม่สำเร็จ (ตรวจสอบอินเทอร์เน็ต)')); };
+                document.head.appendChild(s);
+            });
+        }
+        // รายวิชาของนักเรียน: วิชาที่ลงทะเบียน → วิชาที่มีผลสอบ → วิชาแรก
+        function ctCourses(s, results) {
+            const withU = coursesData.filter(c => unitsData.some(u => u.courseId === c.id));
+            let cs = withU.filter(c => inCourse(s, c.id));
+            if (!cs.length) cs = withU.filter(c => results.some(r => unitsData.some(u => u.id === r.unitId && u.courseId === c.id)));
+            return cs.length ? cs : withU.slice(0, 1);
+        }
+        function ctEval(s, course, results, data) {
+            const units = unitsData.filter(u => u.courseId === course.id);
+            const mine = results.filter(r => r.uid === s.uid);
+            const m = stuMetrics(s, units, mine, data.progress, data.attempts);
+            const lastPostAt = u => { const ts = mine.filter(r => r.unitId === u.id && r.examType === 'post').map(r => Date.parse(r.timestamp)).filter(x => !isNaN(x)); return ts.length ? Math.max(...ts) : 0; };
+            const done = m.perUnit.filter(x => x.post != null);
+            const total = ADV_STAGES.length, need = Math.max(1, Math.ceil(total * CERT_RULE.stagePct / 100));
+            const passTimes = m.prog.map(p => Date.parse(p.passed_at)).filter(x => !isNaN(x)).sort((a, b) => a - b);
+            const lastCh = ADV_CHAPTERS.filter(c => c.stages.length).pop();
+            const fin = lastCh ? (lastCh.stages.filter(x => x.boss).pop() || lastCh.stages[lastCh.stages.length - 1]) : null;
+            const finP = fin && m.prog.find(p => String(p.stage_id) === String(fin.id));
+            const unitsAt = done.length ? Math.max(...done.map(x => lastPostAt(x.u))) : null;
+            const c = [
+                { key: 'units', short: 'เรียนให้ครบทุกหน่วย', t: `เรียนเนื้อหาครบทุกหน่วย (${units.length} หน่วย)`, sub: 'ทำแบบทดสอบหลังเรียนครบทุกหน่วยการเรียนรู้',
+                    ok: units.length > 0 && done.length === units.length, val: done.length === units.length && units.length ? 'ครบถ้วน' : `${done.length} / ${units.length}`, p: units.length ? done.length / units.length : 0, at: unitsAt },
+                { key: 'post', short: 'คะแนนหลังเรียนถึงเกณฑ์', t: 'ผ่านแบบทดสอบหลังเรียน (Post-test)', sub: `คะแนนเฉลี่ยขั้นต่ำ ≥ ${CERT_RULE.post}%`,
+                    ok: m.post != null && m.post >= CERT_RULE.post, val: m.post == null ? 'ยังไม่สอบ' : taFmt(m.post) + '%', p: m.post == null ? 0 : Math.min(1, m.post / CERT_RULE.post), at: unitsAt },
+                { key: 'code', short: 'ภารกิจ Coding', t: 'ทำภารกิจเขียนโปรแกรม (Coding Mission)', sub: `ผ่านด่านบนแผนที่ผจญภัย ${need} ด่านขึ้นไป (${CERT_RULE.stagePct}% ของ ${total} ด่าน)`,
+                    ok: total > 0 && m.passed.size >= need, val: `${Math.min(m.passed.size, need)} / ${need}`, p: Math.min(1, m.passed.size / need), at: passTimes.length >= need ? passTimes[need - 1] : null },
+                { key: 'final', short: 'ภารกิจสุดท้าย', t: 'ผ่านภารกิจสรุปผลรายวิชา (Final Challenge)', sub: fin ? `ชนะบอสเกาะสุดท้าย “${fin.title}”` : 'ยังไม่มีด่านสุดท้ายบนแผนที่',
+                    ok: !!finP, val: finP ? 'ผ่านแล้ว' : 'ยังไม่ได้ทำ', p: finP ? 1 : 0, at: finP ? Date.parse(finP.passed_at) : null }];
+            const ok = c.every(x => x.ok);
+            const at = ok ? (Math.max(...c.map(x => x.at || 0)) || Date.now()) : null;
+            return { s, course, units, m, c, ok, pct: Math.round(c.reduce((t, x) => t + x.p, 0) / c.length * 100), at, no: ctNo(s.uid, course.id, at), done };
+        }
+        function ctCertHTML(e) {
+            const s = e.s, c = e.course, term = courseTerm(c).replace(/^ภาค /, 'ภาคเรียนที่ ');
+            return `<div class="cert">
+                <div class="fr1"></div><div class="fr2"></div><i class="crn a"></i><i class="crn b"></i><i class="crn c"></i><i class="crn d"></i>
+                <img class="mas" src="cert-mascot.webp" alt="" onerror="this.remove()">
+                <img class="medal" src="cert-medal.webp" alt="" onerror="this.remove()">
+                <div class="in">
+                    <img class="logo" src="${esc(CERT_CFG.logo)}" alt="ตราโรงเรียน" onerror="this.remove()">
+                    <div class="sch">${esc(CERT_CFG.school)}</div>
+                    <div class="ttl">เกียรติบัตรรายวิชา · COURSE CERTIFICATE</div>
+                    <div class="giv">ขอมอบเกียรติบัตรฉบับนี้เพื่อแสดงว่า</div>
+                    <div class="nm">${esc(s.firstname)} ${esc(s.lastname)}</div>
+                    <div class="ln">นักเรียนชั้น ${esc(String(s.class))}/${esc(String(s.room))} ได้ผ่านการเรียนรู้และปฏิบัติกิจกรรมในรายวิชา</div>
+                    <div class="cs">${esc(c.title)}</div>
+                    <div class="cs2">รหัสวิชา ${esc(c.code)}${term ? ' · ' + esc(term) : ''}</div>
+                    <div class="dt">ให้ไว้ ณ วันที่ ${e.ok ? ctThaiDate(e.at) : '.......................................'}</div>
+                    <div class="sig"><div class="im"><img src="${esc(CERT_CFG.signTeacher)}" alt="" onerror="this.remove()"></div><div class="lnn"></div><div>(${esc(CERT_CFG.teacher)})</div><div>${esc(CERT_CFG.teacherRole)}</div></div>
+                </div>
+                <div class="no">เลขที่เกียรติบัตร : <b>${e.no}</b></div>
+                <div class="brand">Course Certificate – PKW Python Adventure</div>
+                ${e.ok ? '' : '<div class="wm">ตัวอย่าง<small>ยังไม่ผ่านเกณฑ์ครบถ้วน</small></div>'}
+            </div>`;
+        }
+        async function ctFillQR(root) {
+            const imgs = [...root.querySelectorAll('img[data-qr]')]; if (!imgs.length) return;
+            try {
+                await ctLoadLib('https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js', 'qrcode');
+                imgs.forEach(im => { const q = qrcode(0, 'M'); q.addData(im.dataset.qr); q.make(); im.src = q.createDataURL(4, 0); });
+            } catch (e) { imgs.forEach(im => im.closest('.qr')?.remove()); }
+        }
+        function ctFit() { document.querySelectorAll('.ct-prev').forEach(p => { const c = p.querySelector('.cert'); if (c) c.style.transform = `scale(${p.clientWidth / 1123})`; }); }
+        window.addEventListener('resize', () => { if (!document.getElementById('view-certificate')?.classList.contains('hidden')) ctFit(); });
+        const ctHeroHTML = () => `<div class="ct-hero"><img src="cert-scout.webp" alt="" class="ct-mascot" onerror="this.remove()"><h2>🎓 เกียรติบัตรรายวิชา</h2><p>1 รายวิชา รับ 1 เกียรติบัตร เมื่อผ่านเกณฑ์ครบถ้วน</p><small>Course Certificate – PKW Python Adventure</small></div>`;
+        const ctVerifyHTML = () => `<div class="ct-card ct-verify" id="ct-verify"><div class="ct-hd">🔎 ตรวจสอบเกียรติบัตร <small>${isTeacher ? 'ตรวจได้ทุกคนในระบบ' : 'ตรวจได้เฉพาะเกียรติบัตรของตนเอง'}</small></div>
+            <form onsubmit="ctVerify(event)"><input id="ct-vin" placeholder="เช่น PKW-2569-AB12CD" autocomplete="off" aria-label="เลขที่เกียรติบัตร"><button type="submit">ตรวจสอบ</button></form>
+            <div id="ct-vres" aria-live="polite"></div><div class="text-xs text-slate-500 mt-2">พิมพ์เลขที่เกียรติบัตร (มุมล่างซ้ายของเกียรติบัตร) เพื่อตรวจว่าออกให้ใคร รายวิชาใด และผ่านเกณฑ์จริง</div></div>`;
+        async function renderCertView() {
+            const root = document.getElementById('cert-root'); if (!root || !currentUser) return;
+            const s = isTeacher ? studentsData.find(x => x.uid === REPORT_UID) : currentUser;
+            const token = CT.token = (CT.token || 0) + 1;
+            if (!s) {
+                root.innerHTML = ctHeroHTML() + `<div class="ct-low" style="margin-top:0"><div class="ct-card text-center text-slate-500 py-8"><div class="text-4xl mb-2">🎓</div>เลือกนักเรียนจาก <b>แผงควบคุมครู → วิเคราะห์การเรียนรู้</b> แล้วกด <b>🎓 เกียรติบัตรรายวิชา</b> ในรายงานรายบุคคล
+                    <div class="mt-3"><button onclick="navigateTo('teacher'); switchTeacherTab('analytics')" class="px-4 py-2 bg-indigo-600 text-white rounded-xl font-bold">ไปที่หน้าวิเคราะห์</button></div></div>${ctVerifyHTML()}</div>`;
+                ctAfterRender(); return;
+            }
+            if (CT.uid !== s.uid) root.innerHTML = '<div class="ct-card p-10 text-center text-slate-400 font-game">กำลังเตรียมเกียรติบัตร...</div>';
+            const data = await loadStudentAdv(s.uid);
+            if (token !== CT.token) return;
+            const results = examResultsData.filter(r => r.uid === s.uid);
+            CT.uid = s.uid; CT.s = s; CT.data = data;
+            CT.evals = ctCourses(s, results).map(c => ctEval(s, c, results, data));
+            if (!CT.evals.some(e => e.course.id === CT.sel)) CT.sel = CT.evals.length ? CT.evals[0].course.id : null;
+            ctRender();
+        }
+        function ctSelect(cid) { CT.sel = cid; ctRender(); document.getElementById('cert-root')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+        function ctRender() {
+            const root = document.getElementById('cert-root'), s = CT.s; if (!root || !s) return;
+            const e = CT.evals.find(x => x.course.id === CT.sel);
+            const teacherMode = !!isTeacher;
+            const coins = ADV_STAGES.filter(x => (e ? e.m.passed : new Set()).has(x.id)).reduce((t, x) => t + advCoinOf(x), 0) + (CT.data.missions || []).length * 20;
+            const xp = (e ? e.m.stars : 0) + coins, lv = Math.floor(xp / 100) + 1, inLv = xp % 100;
+            const side = `<div class="ct-side">
+                <div class="ct-card ct-prof"><div class="flex justify-center">${stuAvatar(s, 'w-20 h-20', 'rounded-2xl')}</div>
+                    <div class="nm">${esc(s.firstname)} ${esc(s.lastname)}</div><span class="cl">${esc(String(s.class))}/${esc(String(s.room))} | เลขที่ ${esc(String(s.number))}</span>
+                    <div class="lv"><span>⭐ Lv.${lv}</span><small>${inLv} / 100 XP</small></div><div class="ct-bar mt-1"><i style="width:${inLv}%"></i></div></div>
+                <div class="ct-menu no-print">
+                    ${teacherMode ? `<button onclick="navigateTo('analytics')"><span>←</span>กลับรายงานรายบุคคล</button>` : `<button onclick="navigateTo('analytics')"><span>📊</span>ภาพรวม</button>`}
+                    <button class="on" onclick="document.getElementById('cert-root').scrollIntoView({behavior:'smooth'})"><span>🎖️</span>เกียรติบัตรรายวิชา</button>
+                    <button onclick="document.getElementById('ct-past')?.scrollIntoView({behavior:'smooth', block:'center'})"><span>📁</span>เกียรติบัตรที่ผ่านมา</button>
+                    <button onclick="const v=document.getElementById('ct-verify'); v?.scrollIntoView({behavior:'smooth', block:'center'}); setTimeout(()=>document.getElementById('ct-vin')?.focus(),400)"><span>🔎</span>ตรวจสอบเกียรติบัตร</button>
+                </div></div>`;
+            if (!e) {
+                root.innerHTML = ctHeroHTML() + `<div class="ct-wrap">${side}<div class="ct-card text-center text-slate-500 py-10" style="grid-column:span 2">ยังไม่มีรายวิชาที่มีหน่วยการเรียนรู้ — รอครูเพิ่มรายวิชา/หน่วยการเรียนรู้ก่อนนะ</div></div>`;
+                return;
+            }
+            const c = e.course, m = e.m, term = courseTerm(c);
+            const islands = m.islands.length;
+            const stCls = x => x.ok ? 'ok' : x.p > 0 ? 'mid' : 'no';
+            const firstMiss = e.c.find(x => !x.ok);
+            const canDl = e.ok || teacherMode;
+            root.innerHTML = ctHeroHTML() + `
+            <div class="ct-wrap">${side}
+                <div class="ct-card">
+                    <div class="ct-hd">📖 รายวิชาที่เรียน</div>
+                    ${CT.evals.length > 1 ? `<div class="ct-ctabs no-print" role="tablist">${CT.evals.map(x => `<button type="button" role="tab" aria-selected="${x === e}" class="${x === e ? 'on' : ''}" onclick="ctSelect('${esc(x.course.id)}')">${x.ok ? '🏅 ' : ''}${esc(x.course.code)}</button>`).join('')}</div>` : ''}
+                    <div class="ct-course">
+                        <div class="top"><div class="ic">${CT_PY}</div><div class="min-w-0"><div class="tt">${esc(c.title)}</div><div class="cd">รหัสวิชา ${esc(c.code)}</div>
+                            <div class="mt"><span>👥 ชั้น ${esc(String(s.class))}/${esc(String(s.room))}</span>${term ? `<span>📅 ${esc(term)}</span>` : ''}<span>📚 ${e.units.length} หน่วยการเรียนรู้</span></div></div></div>
+                        <div class="ct-stats">
+                            <div><div class="i">📘</div><div class="l">หน่วยการเรียนรู้</div><div class="v">${e.done.length} <small>/ ${e.units.length}</small></div></div>
+                            <div><div class="i">🏆</div><div class="l">คะแนนหลังเรียน<br>(Post-test)</div><div class="v ${e.c[1].ok ? 'ok' : ''}">${m.post == null ? '-' : taFmt(m.post) + '%'}</div></div>
+                            <div><div class="i">⌨️</div><div class="l">ภารกิจ Coding</div><div class="v">${m.passed.size} <small>/ ${ADV_STAGES.length}</small></div></div>
+                            <div><div class="i">👹</div><div class="l">ชนะบอส</div><div class="v">${m.bosses} <small>/ ${islands}</small></div></div>
+                        </div>
+                        <div class="ct-overall"><div class="row"><div class="ct-bar g"><i style="width:${e.pct}%"></i><span>ความคืบหน้าโดยรวมของรายวิชา</span></div><b>${e.pct}%</b></div></div>
+                    </div>
+                    <div class="ct-crit"><div class="ct-hd">🎯 เกณฑ์การได้รับเกียรติบัตรรายวิชา</div>
+                        <ol>${e.c.map((x, i) => `<li class="${x.ok ? '' : 'no'}"><span class="ck">${x.ok ? '✓' : ''}</span><div class="tx">${i + 1}. ${esc(x.t)}<small>${esc(x.sub)}</small></div><span class="st ${stCls(x)}">${esc(x.val)}${x.ok ? ' ✓' : ''}</span></li>`).join('')}</ol></div>
+                    <div class="ct-status"><span class="lb">🚩 สถานะการออกเกียรติบัตร :</span>
+                        ${e.ok ? `<span class="ct-chip ok">✅ ผ่านเกณฑ์ครบถ้วน</span>` : `<span class="ct-chip wait">⏳ รอ${esc(firstMiss.short)}</span>`}
+                        <button class="ct-get no-print" ${e.ok ? '' : 'disabled'} onclick="ctExport('pdf')">${e.ok ? '🎉 รับเกียรติบัตร<small>ดาวน์โหลดไฟล์ PDF</small>' : '🔒 รับเกียรติบัตร<small>(เมื่อผ่านเกณฑ์ครบถ้วน)</small>'}</button></div>
+                </div>
+                <div class="ct-card">
+                    <div class="ct-hd">🏆 ${e.ok ? 'เกียรติบัตรรายวิชาของฉัน' : 'ตัวอย่างเกียรติบัตรรายวิชา'} <small>(ออกเพียง 1 ใบต่อรายวิชา)</small></div>
+                    <div class="ct-prev">${ctCertHTML(e)}</div>
+                    <div class="ct-dl no-print">
+                        <button class="pdf" ${canDl ? '' : 'disabled title="ดาวน์โหลดได้เมื่อผ่านเกณฑ์ครบถ้วน"'} onclick="ctExport('pdf')">⬇️ ดาวน์โหลด PDF</button>
+                        <button class="jpg" ${canDl ? '' : 'disabled title="ดาวน์โหลดได้เมื่อผ่านเกณฑ์ครบถ้วน"'} onclick="ctExport('jpg')">🖼️ ดาวน์โหลด JPG</button>
+                    </div>
+                    ${teacherMode && !e.ok ? '<div class="ct-note info">👩‍🏫 โหมดครู: ดาวน์โหลดตัวอย่างได้ (มีลายน้ำ “ตัวอย่าง”)</div>' : ''}
+                    <div class="ct-note">ℹ️ ระบบไม่ออกเกียรติบัตรแยกรายเกาะหรือรายหน่วย</div>
+                </div>
+            </div>
+            <div class="ct-low">
+                <div class="ct-card" id="ct-past"><div class="ct-hd">📁 เกียรติบัตรที่ผ่านมา <small>ทุกรายวิชาของ${teacherMode ? 'นักเรียน' : 'ฉัน'}</small></div>
+                    <div class="ct-past">${CT.evals.map(x => `<div class="ct-pitem"><span class="em">${x.ok ? '🏅' : '🔒'}</span><div class="tx"><b>[${esc(x.course.code)}] ${esc(x.course.title)}</b>
+                        <small>${x.ok ? `ได้รับเมื่อ ${ctThaiDate(x.at)} · เลขที่ ${x.no}` : `ยังไม่ผ่านเกณฑ์ · ความคืบหน้า ${x.pct}%`}</small></div><button onclick="ctSelect('${esc(x.course.id)}')">${x.ok ? 'ดูเกียรติบัตร' : 'ดูเกณฑ์'}</button></div>`).join('')}</div></div>
+                ${ctVerifyHTML()}
+            </div>`;
+            ctAfterRender();
+        }
+        function ctAfterRender() {
+            const root = document.getElementById('cert-root');
+            ctFit(); requestAnimationFrame(ctFit); ctFillQR(root);
+            if (CT.q) { const v = document.getElementById('ct-vin'); if (v) { v.value = CT.q; CT.q = null; ctVerify(); setTimeout(() => document.getElementById('ct-verify')?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 300); } }
+        }
+        async function ctVerify(ev) {
+            if (ev) ev.preventDefault();
+            const out = document.getElementById('ct-vres'), raw = String(document.getElementById('ct-vin')?.value || '').trim().toUpperCase().replace(/\s+/g, '');
+            if (!out) return;
+            const say = (cls, html) => { out.className = 'ct-vres ' + cls; out.innerHTML = html; };
+            const mm = raw.match(/^(?:PKW-?(\d{4})-?)?([0-9A-Z]{6})$/);
+            if (!mm) return say('bad', '❌ รูปแบบเลขที่ไม่ถูกต้อง ตัวอย่าง <b>PKW-2569-AB12CD</b>');
+            let hit = null;
+            for (const st of studentsData) { const c = coursesData.find(c => ctHash(st.uid + '|' + c.id) === mm[2]); if (c) { hit = { st, c }; break; } }
+            if (!hit) return say('bad', `❌ ไม่พบเกียรติบัตรเลขที่ <b>${esc(raw)}</b>${isTeacher ? '' : '<br><small>นักเรียนตรวจสอบได้เฉพาะเกียรติบัตรของตนเอง</small>'}`);
+            say('mid', '⏳ กำลังตรวจสอบ...');
+            const data = hit.st.uid === CT.uid && CT.data ? CT.data : await loadStudentAdv(hit.st.uid);
+            const e = ctEval(hit.st, hit.c, examResultsData.filter(r => r.uid === hit.st.uid), data);
+            const who = `<b>${esc(hit.st.firstname)} ${esc(hit.st.lastname)}</b> ชั้น ${esc(String(hit.st.class))}/${esc(String(hit.st.room))} · รายวิชา <b>[${esc(hit.c.code)}] ${esc(hit.c.title)}</b>`;
+            if (!e.ok) return say('mid', `⚠️ เลขที่นี้เป็นของ ${who}<br>แต่ <b>ยังไม่ผ่านเกณฑ์ครบถ้วน</b> (ความคืบหน้า ${e.pct}%) จึงยังไม่ถือเป็นเกียรติบัตรที่ออกแล้ว`);
+            if (mm[1] && e.no !== `PKW-${mm[1]}-${mm[2]}`) return say('mid', `⚠️ รหัสตรงกับ ${who} แต่ปีที่ออกไม่ตรง (ที่ถูกต้องคือ <b>${e.no}</b>)`);
+            say('ok', `✅ <b>เกียรติบัตรถูกต้อง</b><br>ออกให้ ${who}<br>ให้ไว้ ณ วันที่ ${ctThaiDate(e.at)} · เลขที่ <b>${e.no}</b>`);
+        }
+        function ctCheckQuery() {
+            const q = new URLSearchParams(location.search).get('cert'); if (!q) return;
+            CT.q = q; try { const u = new URL(location.href); u.searchParams.delete('cert'); history.replaceState(null, '', u.pathname + u.search + u.hash); } catch (_) { }
+            navigateTo('certificate');
+        }
+        async function ctExport(kind) {
+            const e = CT.evals.find(x => x.course.id === CT.sel); if (!e) return;
+            if (!e.ok && !isTeacher) { showToast('ดาวน์โหลดได้เมื่อผ่านเกณฑ์ครบถ้วน', 'warning'); return; }
+            if (CT.busy) return; CT.busy = true;
+            showToast('กำลังสร้างไฟล์เกียรติบัตร...', 'info');
+            const host = document.createElement('div'); host.style.cssText = 'position:fixed;left:-12000px;top:0;width:1123px;height:794px;pointer-events:none';
+            host.innerHTML = ctCertHTML(e); document.body.appendChild(host);
+            try {
+                await ctLoadLib('https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js', 'html2canvas');
+                await ctFillQR(host);
+                await Promise.all([...host.querySelectorAll('img')].map(im => im.complete ? 0 : new Promise(r => { im.addEventListener('load', r); im.addEventListener('error', r); })));
+                if (document.fonts && document.fonts.ready) await document.fonts.ready;
+                const cv = await html2canvas(host.firstElementChild, { scale: 2, useCORS: true, backgroundColor: '#ffffff', logging: false });
+                const name = `Certificate_${e.course.code}_${e.s.studentId || ''}_${e.s.firstname}`.replace(/[\\/:*?"<>|\s]+/g, '_');
+                if (kind === 'jpg') {
+                    const a = document.createElement('a'); a.href = cv.toDataURL('image/jpeg', .92); a.download = name + '.jpg'; document.body.appendChild(a); a.click(); a.remove();
+                } else {
+                    await ctLoadLib('https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js', 'jspdf');
+                    const pdf = new window.jspdf.jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4' });
+                    pdf.setProperties({ title: `Course Certificate ${e.no}`, creator: 'PKW Python Adventure' });
+                    pdf.addImage(cv.toDataURL('image/jpeg', .95), 'JPEG', 0, 0, 297, 210); pdf.save(name + '.pdf');
+                }
+                showToast(e.ok ? 'ดาวน์โหลดเกียรติบัตรเรียบร้อย 🎉' : 'ดาวน์โหลดตัวอย่างเกียรติบัตรเรียบร้อย', 'success');
+            } catch (err) { console.error(err); showToast('สร้างไฟล์ไม่สำเร็จ: ' + (err && err.message || err), 'error'); }
+            finally { host.remove(); CT.busy = false; }
+        }
+
+        const MP_LV = p => p == null ? ['none', 'ยังไม่มีข้อมูล'] : p >= 80 ? ['ok', 'เชี่ยวชาญ'] : p >= 60 ? ['mid', 'กำลังพัฒนา'] : ['low', 'ควรทบทวน'];
+        function rpDeepRender(unitId) {
+            const D = RP.deep, box = document.getElementById('mp-deep-body'); if (!D || !box) return;
+            const u = D.units.find(x => x.id === unitId); if (!u) return;
+            D.sel = unitId;
+            document.querySelectorAll('#mp-deep-tabs [data-u]').forEach(b => { const on = b.dataset.u === unitId; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
+            const pick = type => { const rs = D.m.mine.filter(r => r.unitId === unitId && r.examType === type).sort((a, b) => String(a.timestamp).localeCompare(String(b.timestamp))); return type === 'pre' ? rs[0] : rs[rs.length - 1]; };
+            const pre = pick('pre'), post = pick('post'), pu = D.m.perUnit.find(x => x.u.id === unitId) || {};
+            const pc = b => b[1] ? b[0] / b[1] * 100 : null;
+            const agg = (key, k) => { const o = {}; [['pre', pre], ['post', post]].forEach(([t, r]) => (r && r.answers || []).forEach(an => { const g = o[k(an)] = o[k(an)] || { pre: [0, 0], post: [0, 0] }; g[t][0] += an.isCorrect ? 1 : 0; g[t][1]++; })); return Object.entries(o).map(([name, g]) => ({ name, pre: pc(g.pre), post: pc(g.post), nPre: g.pre, nPost: g.post, cur: pc(g.post[1] ? g.post : g.pre) })); };
+            const tags = agg('tag', an => an.tag || 'ทั่วไป').sort((a, b) => a.cur - b.cur);
+            const types = agg('type', an => an.type || 'choice');
+            const f = v => v == null ? '–' : taFmt(v) + '%';
+            const bar = (v, cls) => `<div class="mp-dbar ${cls}"><i style="width:${v == null ? 0 : Math.max(v, 2)}%"></i></div>`;
+            const cp = D.classPost(u);
+            const weak = tags.filter(t => t.cur != null && t.cur < 60), strong = tags.filter(t => t.cur != null && t.cur >= 80);
+            const lv = MP_LV(pu.post != null ? pu.post : pu.pre);
+            const sum = [['📝', 'ก่อนเรียน', f(pu.pre), pre ? `${pre.score}/${pre.total}` : 'ยังไม่สอบ'], ['🎓', 'หลังเรียน', f(pu.post), post ? `${post.score}/${post.total}` : 'ยังไม่สอบ'],
+                ['📈', 'N-Gain', pu.gain == null ? '–' : taFmt(pu.gain * 100) + '%', pu.gain == null ? 'ต้องมีทั้งก่อน-หลัง' : pu.gain >= .7 ? 'สูง' : pu.gain >= .3 ? 'ปานกลาง' : 'ต่ำ'],
+                ['👥', 'เฉลี่ยห้อง', cp == null ? '–' : taFmt(cp) + '%', cp == null || pu.post == null ? 'หลังเรียน' : (pu.post - cp >= 0 ? 'ฉันสูงกว่า ' : 'ฉันต่ำกว่า ') + taFmt(Math.abs(pu.post - cp), 1) + '%']];
+            box.innerHTML = `
+                <div class="mp-deep-head"><div class="min-w-0"><div class="font-game text-lg text-slate-800 truncate">${esc(u.title)}</div><span class="mp-lvchip ${lv[0]}">${lv[1]}</span></div>
+                    ${post && (post.examType === 'post' || D.teacherMode) ? `<button type="button" onclick="openReview('${post.rid}')" class="no-print mp-rev">📖 ดูเฉลยหลังเรียน</button>` : ''}</div>
+                <div class="mp-deep-sum">${sum.map(([ic, l, v, sb]) => `<div><span>${ic} ${l}</span><b class="font-game">${v}</b><small>${sb}</small></div>`).join('')}</div>
+                <div class="mp-deep-grid">
+                    <div>
+                        <div class="mp-deep-sub">ทักษะย่อยในหน่วย <span class="mp-leg"><i class="pre"></i>ก่อนเรียน <i class="post"></i>หลังเรียน</span></div>
+                        ${tags.length ? tags.map(t => { const l = MP_LV(t.cur); return `<div class="mp-tag">
+                            <div class="mp-tag-h"><b>${esc(t.name)}</b><span class="mp-lvchip ${l[0]}">${l[1]}</span><span class="ml-auto text-[11px] text-slate-400">${t.nPost[1] || t.nPre[1]} ข้อ</span></div>
+                            <div class="mp-tag-r"><span>ก่อน</span>${bar(t.pre, 'pre')}<em>${f(t.pre)}${t.nPre[1] ? ` <small>(${t.nPre[0]}/${t.nPre[1]})</small>` : ''}</em></div>
+                            <div class="mp-tag-r"><span>หลัง</span>${bar(t.post, 'post')}<em>${f(t.post)}${t.nPost[1] ? ` <small>(${t.nPost[0]}/${t.nPost[1]})</small>` : ''}</em></div></div>`; }).join('')
+                        : '<div class="text-sm text-slate-400 py-4 text-center">ข้อสอบหน่วยนี้ยังไม่ได้ระบุหัวข้อย่อย</div>'}
+                    </div>
+                    <div class="space-y-3">
+                        <div><div class="mp-deep-sub">🕸️ กราฟใยแมงมุมทักษะย่อย</div>
+                            <div class="mp-deep-radar">${tags.length >= 3 ? '<canvas id="mp-deep-radar" aria-label="กราฟใยแมงมุมทักษะย่อยในหน่วย ก่อนเรียนเทียบหลังเรียน"></canvas>'
+                                : `<div class="h-full grid place-items-center text-center text-xs text-slate-400 px-4">ต้องมีหัวข้อย่อยอย่างน้อย 3 หัวข้อจึงจะแสดงกราฟใยแมงมุมได้<br>(หน่วยนี้มี ${tags.length} หัวข้อ — ดูแถบด้านซ้ายแทน)</div>`}</div></div>
+                        <div><div class="mp-deep-sub">แยกตามประเภทข้อสอบ</div>
+                            ${types.length ? types.map(t => `<div class="mp-type"><span>${esc(IA_TYPE[t.name] || t.name)}</span>${bar(t.cur, t.cur == null ? '' : t.cur >= 80 ? 'post' : t.cur >= 60 ? 'mid' : 'low')}<em>${f(t.cur)}</em></div>`).join('') : '<div class="text-sm text-slate-400">–</div>'}</div>
+                        <div class="mp-deep-note good"><b>🏆 ทำได้ดี</b>${strong.length ? strong.map(t => esc(t.name)).join(', ') : '<span class="text-slate-400">ยังไม่มีหัวข้อที่ถึง 80%</span>'}</div>
+                        <div class="mp-deep-note bad"><b>🎯 ควรทบทวน</b>${weak.length ? weak.map(t => esc(t.name)).join(', ') : '<span class="text-slate-400">ไม่มีหัวข้อที่ต่ำกว่า 60% 👏</span>'}</div>
+                        <div class="mp-deep-note tip"><b>💡 แนะนำ</b>${weak.length ? `ทบทวนเนื้อหา <b>${esc(weak[0].name)}</b> แล้ว${post ? 'ดูเฉลยข้อที่ผิด' : 'ทำแบบทดสอบหลังเรียน'} จากนั้นฝึกเขียนโค้ดบนแผนที่ผจญภัยเพิ่ม`
+                            : !post ? 'ทำแบบทดสอบหลังเรียนเมื่อครูเปิดให้สอบ เพื่อดูพัฒนาการของหน่วยนี้' : 'ยอดเยี่ยม! ลองท้าทายตัวเองด้วยด่านบอสบนแผนที่ผจญภัย'}</div>
+                    </div>
+                </div>`;
+            // ใยแมงมุมทักษะย่อย: เรียงตามชื่อหัวข้อให้รูปทรงคงที่ (ไม่ขึ้นกับคะแนน)
+            if (tags.length < 3) { if (RP.charts.deep) { RP.charts.deep.destroy(); delete RP.charts.deep; } return; }
+            const rt = tags.slice().sort((a, b) => a.name.localeCompare(b.name, 'th'));
+            const lbl = n => { const s = String(n); return s.length > 14 ? [s.slice(0, 13) + '…'] : s; };
+            rpChart('deep', 'mp-deep-radar', { type: 'radar', data: { labels: rt.map(t => lbl(t.name)), datasets: [
+                { label: 'ก่อนเรียน', data: rt.map(t => t.pre == null ? null : +t.pre.toFixed(1)), backgroundColor: 'rgba(245,158,11,.18)', borderColor: '#f59e0b', pointBackgroundColor: '#f59e0b', borderWidth: 2, pointRadius: 3, spanGaps: true },
+                { label: 'หลังเรียน', data: rt.map(t => t.post == null ? null : +t.post.toFixed(1)), backgroundColor: 'rgba(16,185,129,.25)', borderColor: '#059669', pointBackgroundColor: '#059669', borderWidth: 2, pointRadius: 3, spanGaps: true }] },
+                options: { responsive: true, maintainAspectRatio: false, animation: false,
+                    plugins: { legend: { position: 'bottom', labels: { boxWidth: 12, boxHeight: 12, useBorderRadius: true, borderRadius: 3 } }, tooltip: { callbacks: { title: c => rt[c[0].dataIndex].name, label: c => `${c.dataset.label}: ${c.raw == null ? 'ยังไม่สอบ' : c.raw + '%'}` } } },
+                    scales: { r: { min: 0, max: 100, ticks: { stepSize: 25, display: false }, pointLabels: { font: { size: 11 } }, grid: { color: '#e2e8f0' }, angleLines: { color: '#e2e8f0' } } } } });
         }
         // PDF: ใช้หน้าต่างพิมพ์ของเบราว์เซอร์ (เลือก "บันทึกเป็น PDF") กราฟถูกแปลงเป็นภาพก่อนพิมพ์เพื่อไม่ให้ผิดสัดส่วน
         function rpPrint() {
@@ -7131,9 +7941,11 @@
             document.querySelectorAll('#lb-period [data-period]').forEach(b => b.classList.toggle('lb-on', b.dataset.period === LBA.period));
             if (!LBA.at) list.innerHTML = '<div class="text-center text-sm text-slate-400 py-8">กำลังโหลดอันดับ...</div>';
             await lbLoad(force);
-            const sel = advEl('lb-room'), keep = sel.value || 'ALL';
-            const rooms = [...new Set((LBA.data.all || []).map(r => r.class_room).filter(Boolean))].sort();
-            sel.innerHTML = '<option value="ALL">🌏 ทุกห้อง</option>' + rooms.map(r => `<option value="${esc(r)}">ห้อง ${esc(r)}</option>`).join('');
+            // ห้องที่ขอมาจากปุ่ม "ดูทั้งหมด →" บนหน้าแรก (ใช้ครั้งเดียว) มาก่อนห้องที่เลือกค้างไว้
+            const sel = advEl('lb-room'), keep = LBA.openRoom || sel.value || 'ALL', mine = lbMyRoomName(); LBA.openRoom = '';
+            const rooms = [...new Set((LBA.data.all || []).map(r => r.class_room).filter(Boolean).concat(mine ? [mine] : []))].sort(lbRoomSort);
+            if (keep !== 'ALL' && !rooms.includes(keep)) rooms.push(keep);
+            sel.innerHTML = '<option value="ALL">🌏 ทุกห้อง</option>' + rooms.map(r => `<option value="${esc(r)}">ห้อง ${esc(r)}${r === mine ? ' (ห้องของฉัน)' : ''}</option>`).join('');
             sel.value = rooms.includes(keep) ? keep : 'ALL';
             advEl('lb-myroom').classList.toggle('hidden', !(currentUser && !isTeacher));
             const pod = advEl('lb-podium'), me = advEl('lb-me');
@@ -7141,14 +7953,17 @@
             const m = LBA.metric, M = LB_METRIC[m], rows = lbRows(LBA.period, m, sel.value), top = rows[0] ? rows[0][m] : 1;
             advEl('lb-subtitle').textContent = `${M.icon} ${M.label} · ${LB_PERIOD[LBA.period]} · ${sel.value === 'ALL' ? 'ทุกห้อง' : 'ห้อง ' + sel.value}`;
             // แท่นรางวัล 3 อันดับแรก
-            const podium = [rows[1], rows[0], rows[2]], hh = ['h-20', 'h-28', 'h-14'], bg = ['bg-slate-200', 'bg-yellow-300', 'bg-orange-300'];
-            pod.innerHTML = rows.length ? podium.map((r, i) => r ? `<div class="flex flex-col items-center text-center min-w-0 ${r.is_me ? 'lb-me-pod' : ''}">
-                    <div class="text-3xl ${i === 1 ? 'lb-crown' : ''}">${i === 1 ? '👑' : ''}</div>
-                    ${lbAvatar(r, i === 1 ? 'w-16 h-16' : 'w-12 h-12')}
-                    <div class="font-game text-sm mt-1 truncate max-w-full">${esc(r.display_name)}${r.is_me ? ' (คุณ)' : ''}</div>
-                    <div class="text-[11px] opacity-70">${esc(r.class_room)}</div>
-                    <div class="w-full ${hh[i]} ${bg[i]} rounded-t-2xl mt-1 grid place-items-center border-2 border-white/70 shadow-inner"><div><div class="text-2xl">${LB_MEDAL[r._rank - 1] || '#' + r._rank}</div><div class="font-game text-sm">${r[m].toLocaleString()} ${M.unit}</div></div></div></div>` : '<div></div>').join('')
-                : '<div class="col-span-3 text-center font-game py-6">ยังไม่มีใครติดอันดับในช่วงนี้ — มาเป็นคนแรกกันเลย! 🚀</div>';
+            // แท่น: ซ้าย=ที่ 2 กลาง=ที่ 1 ขวา=ที่ 3 (สีแท่นตามตำแหน่ง ส่วนป้ายอันดับตามอันดับจริงซึ่งอาจเสมอกัน)
+            const podium = [rows[1], rows[0], rows[2]], slot = ['r2', 'r1', 'r3'];
+            pod.classList.toggle('hidden', !rows.length);
+            pod.innerHTML = rows.length ? podium.map((r, i) => r ? `<div class="hof-p ${slot[i]} ${r.is_me ? 'me' : ''}">
+                    <div class="hof-av">${i === 1 ? '<span class="hof-crown" aria-hidden="true">👑</span>' : ''}${lbAvatar(r, 'w-full h-full')}</div>
+                    <div class="hof-name"><b>${esc(r.display_name)}${r.is_me ? ' (คุณ)' : ''}</b><small>${esc(r.class_room || '-')}</small></div>
+                    <div class="hof-ped"><span class="hof-rank">อันดับ ${r._rank}</span><span class="hof-val"><span class="md">${LB_MEDAL[r._rank - 1] || M.icon}</span>${r[m].toLocaleString()} ${M.unit}</span></div></div>` : '<div></div>').join('')
+                : '';
+            const empty = pod.parentElement.querySelector('.hof-empty');
+            if (!rows.length && !empty) pod.insertAdjacentHTML('afterend', '<div class="hof-empty">🏝️ ยังไม่มีใครติดอันดับในช่วงนี้ — มาเป็นคนแรกกันเลย! 🚀</div>');
+            else if (rows.length && empty) empty.remove();
             // อันดับของฉัน
             if (currentUser && !isTeacher) {
                 const mine = rows.find(r => r.is_me);
@@ -7162,31 +7977,56 @@
                 } else me.innerHTML = `<div class="flex flex-wrap items-center gap-3 bg-white border-2 border-dashed border-sky-300 rounded-2xl px-4 py-3"><div class="text-3xl">🚀</div><div class="flex-1 text-sm text-slate-600">คุณยังไม่มี${M.label}${LB_PERIOD[LBA.period]}${sel.value !== 'ALL' && sel.value !== `${currentUser.class}/${currentUser.room}` ? 'ในห้องนี้' : ''} ผ่านด่านบนแผนที่เพื่อขึ้นอันดับ!</div><button onclick="navigateTo('adventure')" class="adv-btn bg-gradient-to-b from-green-500 to-green-600 text-white font-game px-4 py-2 rounded-xl shadow-[0_4px_0_#15803d]">🗺️ ไปฝึกเลย</button></div>`;
             } else me.innerHTML = currentUser ? '' : `<div class="text-center text-sm text-slate-500 bg-white rounded-2xl border border-slate-200 py-3">เข้าสู่ระบบด้วยรหัสนักเรียนเพื่อดูอันดับของคุณ <button onclick="openLoginModal()" class="ml-2 text-indigo-600 font-bold">เข้าสู่ระบบ</button></div>`;
             // รายการทั้งหมด
-            list.innerHTML = rows.length ? rows.slice(0, 50).map(r => `<div class="flex items-center gap-3 px-3 py-2.5 ${r.is_me ? 'bg-sky-50 ring-2 ring-sky-300 rounded-xl' : ''}">
-                    <div class="w-10 text-center font-game ${r._rank <= 3 ? 'text-2xl' : 'text-slate-500'}">${LB_MEDAL[r._rank - 1] || '#' + r._rank}</div>
-                    ${lbAvatar(r, 'w-10 h-10')}
-                    <div class="flex-1 min-w-0"><div class="font-semibold text-slate-800 truncate">${esc(r.display_name)}${r.is_me ? ' <span class="text-xs text-sky-600">(คุณ)</span>' : ''}</div>
-                        <div class="text-[11px] text-slate-500">ห้อง ${esc(r.class_room)} · 🗺️ ${r.stages} ด่าน${r.bosses ? ` · 🏆 บอส ${r.bosses}` : ''}</div>
-                        <div class="h-1.5 bg-slate-100 rounded-full mt-1 overflow-hidden"><div class="h-full rounded-full bg-gradient-to-r from-amber-300 to-orange-500" style="width:${Math.round(r[m] / top * 100)}%"></div></div></div>
-                    <div class="text-right font-game"><div class="text-lg text-slate-800">${r[m].toLocaleString()}</div><div class="text-[10px] text-slate-400">${M.unit}</div></div></div>`).join('')
+            list.innerHTML = rows.length ? rows.slice(0, 50).map(r => `<div class="hof-row ${r._rank <= 3 ? 'r' + r._rank : ''} ${r.is_me ? 'me' : ''}">
+                    <div class="hof-medal ${r._rank <= 3 ? 'm' + r._rank : ''}">${r._rank}</div>
+                    <div class="hof-ava">${lbAvatar(r, 'w-full h-full')}</div>
+                    <div class="flex-1 min-w-0"><b class="nm">${esc(r.display_name)}${r.is_me ? ' <span class="text-xs text-sky-600">(คุณ)</span>' : ''}</b>
+                        <div class="sb">ห้อง ${esc(r.class_room)} · 🗺️ ${r.stages} ด่าน${r.bosses ? ` · 🏆 บอส ${r.bosses}` : ''}</div>
+                        <div class="hof-bar2"><i style="width:${Math.max(3, Math.round(r[m] / top * 100))}%"></i></div></div>
+                    <div class="hof-score"><b>${r[m].toLocaleString()}</b><small>${M.unit}</small></div>
+                    <div class="hof-gift" aria-hidden="true">${['🎁', '💎', '🪙'][r._rank - 1] || ''}</div></div>`).join('')
                 + (rows.length > 50 ? `<div class="text-center text-xs text-slate-400 py-2">แสดง 50 อันดับแรกจาก ${rows.length} คน</div>` : '')
                 : '<div class="text-center text-sm text-slate-400 py-8">ยังไม่มีข้อมูลอันดับ</div>';
         }
-        // Top 5 บนหน้าแรก
+        // Top 10 นักผจญภัยบนหน้าแรก (เลือกห้องได้ · นักเรียนเปิดมาเจอห้องตัวเอง)
+        const HOME_LB_TOP = 10;
         function homeLbSetPeriod(p) { LBA.homePeriod = p; homeLbRender(); }
+        // "ดูทั้งหมด →": เปิดหน้าจัดอันดับที่ห้องของฉัน (นักเรียน) ถ้าจะดูรวมค่อยเลือก "ทุกห้อง" เอง
+        // ครู/ผู้เยี่ยมชมไม่มีห้อง → ใช้ห้องที่เลือกอยู่บนการ์ดหน้าแรก
+        function homeLbOpenFull() {
+            LBA.openRoom = lbMyRoomName() || LBA.homeRoom || 'ALL';
+            LBA.period = LBA.homePeriod; LBA.metric = 'xp'; // ให้ตรงกับที่เห็นบนการ์ด
+            navigateTo('leaderboard');
+        }
         async function homeLbRender(force) {
             const box = advEl('home-lb'); if (!box) return;
+            const note = advEl('home-lb-note');
             document.querySelectorAll('#home-lb-period [data-period]').forEach(b => b.classList.toggle('lb-on', b.dataset.period === LBA.homePeriod));
             if (!LBA.at) box.innerHTML = '<div class="col-span-full text-center text-xs text-slate-400 py-6">กำลังโหลดอันดับ...</div>';
             await lbLoad(force);
-            if (LBA.err) { box.innerHTML = `<div class="col-span-full text-center text-xs text-slate-400 py-6">${esc(LBA.err)}</div>`; return; }
-            const rows = lbRows(LBA.homePeriod, 'xp', 'ALL').slice(0, 5);
-            const crown = hvCrown;
-            box.innerHTML = rows.length ? rows.map((r, i) => `<div class="hv-lb-card ${r.is_me ? 'me' : ''}" title="${esc(r.display_name)} · ${esc(r.class_room || '')}">
-                    ${crown(r._rank - 1)}<div class="hv-lb-av">${lbAvatar(r, 'w-full h-full')}</div>
+            if (LBA.err) { box.innerHTML = `<div class="col-span-full text-center text-xs text-slate-400 py-6">${esc(LBA.err)}</div>`; if (note) note.textContent = ''; requestAnimationFrame(() => lbNavUpdate('home-lb')); return; }
+            // ห้อง: ตั้งค่าเริ่มต้นตามผู้ใช้ (เปลี่ยนคน → ตั้งใหม่) แล้วเติมตัวเลือกจากข้อมูลทุกช่วงเวลา
+            const mine = lbMyRoomName(), who = currentUser ? currentUser.uid : null;
+            if (LBA.homeRoomWho !== who || !LBA.homeRoom) { LBA.homeRoomWho = who; LBA.homeRoom = mine || 'ALL'; }
+            const all = ['week', 'month', 'all'].flatMap(p => LBA.data[p] || []);
+            const rooms = [...new Set(all.map(r => r.class_room).filter(Boolean).concat(mine ? [mine] : []))].sort(lbRoomSort);
+            if (LBA.homeRoom !== 'ALL' && !rooms.includes(LBA.homeRoom)) rooms.push(LBA.homeRoom);
+            const sel = advEl('home-lb-room');
+            if (sel) {
+                sel.innerHTML = '<option value="ALL">ทุกห้อง</option>' + rooms.map(r => `<option value="${esc(r)}">${esc(r)}${r === mine ? ' (ห้องฉัน)' : ''}</option>`).join('');
+                sel.value = LBA.homeRoom;
+            }
+            const room = LBA.homeRoom;
+            const rows = lbRows(LBA.homePeriod, 'xp', room).slice(0, HOME_LB_TOP);
+            const key = LBA.homePeriod + '|' + room; if (LBA.homeKey !== key) { LBA.homeKey = key; box.scrollTo({ left: 0, behavior: 'instant' }); }
+            box.innerHTML = rows.length ? rows.map(r => `<div class="hv-lb-card ${r.is_me ? 'me' : ''}" title="${esc(r.display_name)} · ${esc(r.class_room || '')}">
+                    ${hvCrown(r._rank - 1)}<div class="hv-lb-av">${lbAvatar(r, 'w-full h-full')}</div>
                     <div class="hv-lb-name">${esc(r.display_name)}${r.is_me ? ' (คุณ)' : ''}</div>
+                    ${room === 'ALL' ? `<div class="text-[10px] text-slate-400 font-game">🏫 ${esc(r.class_room || '-')}</div>` : ''}
                     <div class="hv-lb-xp">${r.xp.toLocaleString()} XP</div></div>`).join('')
-                : `<div class="col-span-full text-center py-6"><div class="text-4xl">🏝️</div><div class="font-game text-slate-600 mt-1">ยังไม่มีใครสะสมคะแนน${LB_PERIOD[LBA.homePeriod]} — มาเป็นคนแรกกันเลย!</div></div>`;
+                : `<div class="col-span-full text-center py-6"><div class="text-4xl">🏝️</div><div class="font-game text-slate-600 mt-1">${room === 'ALL' ? 'ยังไม่มีใครสะสมคะแนน' : 'ห้อง ' + esc(room) + ' ยังไม่มีใครสะสมคะแนน'}${LB_PERIOD[LBA.homePeriod]} — มาเป็นคนแรกกันเลย!</div></div>`;
+            if (note) note.textContent = rows.length ? `${room === 'ALL' ? 'อันดับรวมทุกห้อง' : 'อันดับภายในห้อง ' + room}${rows.length > 5 ? ' · เลื่อนซ้าย-ขวาเพื่อดูอันดับอื่น' : ''}` : '';
+            requestAnimationFrame(() => lbNavUpdate('home-lb'));
         }
 
         // ---------- ตัวแก้ไขโค้ด ----------
