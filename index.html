@@ -898,6 +898,11 @@
         .reg-sec{background:#f8fbff;border:2px solid #e0f2fe;border-radius:18px;padding:12px}
         .reg-sec h4{display:flex;align-items:center;gap:8px;font-family:'Mitr';font-size:15px;color:#1e3a8a;margin-bottom:8px}
         .reg-n{width:22px;height:22px;border-radius:50%;background:#2563eb;color:#fff;display:grid;place-items:center;font-size:12px}
+        .sid-hint{display:block;font-size:12px;font-weight:600;line-height:1.5;margin-top:4px;color:#64748b}
+        .sid-hint:empty{display:none}
+        .sid-hint.err{color:#be123c}
+        .sid-hint.ok{color:#047857}
+        .reg-in.sid-bad,.reg-in.sid-bad:focus{border-color:#e11d48;background:#fff1f2}
         .reg-l{display:block;font-size:12px;font-weight:600;color:#475569}
         .reg-in{display:block;width:100%;margin-top:3px;background:#fff;border:2px solid #e2e8f0;border-radius:12px;padding:9px 11px;font-size:16px;font-weight:400;color:#0f172a;outline:none}
         .reg-in:focus{border-color:#3b82f6;box-shadow:0 0 0 3px rgba(59,130,246,.15)}
@@ -1676,7 +1681,7 @@
                             <label class="reg-l">เลขที่<input type="number" id="reg-number" required min="1" max="60" placeholder="1" class="reg-in" oninput="updateRegPreview()" inputmode="numeric"></label>
                         </div>
                         <label class="reg-l mt-2">รหัสเข้าร่วมวิชา <span class="text-[10px] text-slate-400 font-normal">(ถ้ามี · สำหรับวิชาเลือกที่ครูให้รหัส · ไม่ต้องกรอกถ้าเรียนตามห้อง)</span><input type="text" id="reg-joincode" maxlength="16" placeholder="เช่น PY-4K7Q9M" class="reg-in uppercase font-mono tracking-wider" autocomplete="off" autocapitalize="characters" spellcheck="false"></label>
-                        <label class="reg-l mt-2">รหัสนักเรียน <span class="text-[10px] text-slate-400 font-normal">(ใช้เข้าสู่ระบบ · ตัวเลข 5 หลัก)</span><input type="text" id="reg-studentid" required placeholder="กรอกรหัสนักเรียน 5 หลัก เช่น 45999" class="reg-in" autocomplete="username" autocapitalize="off" spellcheck="false" inputmode="numeric" maxlength="5" pattern="[0-9]{5}" title="รหัสนักเรียนเป็นตัวเลข 5 หลัก เช่น 45999" oninput="this.value = this.value.replace(/[^0-9]/g, '').slice(0, 5)"></label>
+                        <label class="reg-l mt-2">รหัสนักเรียน <span class="text-[10px] text-slate-400 font-normal">(ใช้เข้าสู่ระบบ · ตัวเลข 5 หลัก)</span><input type="text" id="reg-studentid" required placeholder="กรอกรหัสนักเรียน 5 หลัก เช่น 45999" class="reg-in" autocomplete="username" autocapitalize="off" spellcheck="false" inputmode="numeric" pattern="[0-9]{5}" title="รหัสนักเรียนเป็นตัวเลข 5 หลัก เช่น 45999" aria-describedby="reg-sid-hint" oninput="sidHint(this, 'reg-sid-hint')"><span id="reg-sid-hint" class="sid-hint" role="status"></span></label>
                     </section>
 
                     <!-- 3. ข้อมูลติดต่อ -->
@@ -2808,7 +2813,7 @@
         const safeCls = v => /^[\w-]+$/.test(v || '') ? v : '';
         function shuffleInPlace(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
         const sidEmail = sid => String(sid).trim().toLowerCase() + '@' + EMAIL_DOMAIN;
-        const ERR = { exam_closed: 'ข้อสอบนี้ถูกปิดอยู่', pre_already_done: 'ทำแบบทดสอบก่อนเรียนได้เพียง 1 ครั้ง', no_questions: 'หน่วยนี้ยังไม่มีข้อสอบ', not_student: 'ต้องเข้าสู่ระบบด้วยบัญชีนักเรียน', unit_not_found: 'ไม่พบหน่วยการเรียนรู้', session_not_found: 'ไม่พบรอบการสอบนี้', already_submitted: 'ส่งข้อสอบรอบนี้ไปแล้ว', forbidden: 'ไม่มีสิทธิ์ทำรายการนี้', not_authenticated: 'กรุณาเข้าสู่ระบบก่อน', password_too_short: 'รหัสผ่านต้องมีอย่างน้อย 6 ตัวอักษร', cannot_delete_teacher: 'ลบบัญชีครูไม่ได้' };
+        const ERR = { exam_closed: 'ข้อสอบนี้ถูกปิดอยู่', pre_already_done: 'ทำแบบทดสอบก่อนเรียนได้เพียง 1 ครั้ง', no_questions: 'หน่วยนี้ยังไม่มีข้อสอบ', not_student: 'ต้องเข้าสู่ระบบด้วยบัญชีนักเรียน', unit_not_found: 'ไม่พบหน่วยการเรียนรู้', session_not_found: 'ไม่พบรอบการสอบนี้', already_submitted: 'ส่งข้อสอบรอบนี้ไปแล้ว', forbidden: 'ไม่มีสิทธิ์ทำรายการนี้', not_authenticated: 'กรุณาเข้าสู่ระบบก่อน', password_too_short: 'รหัสผ่านต้องมีอย่างน้อย 6 ตัวอักษร', cannot_delete_teacher: 'ลบบัญชีครูไม่ได้', invalid_student_id: 'รหัสนักเรียนต้องเป็นตัวเลข 5 หลัก', student_id_taken: 'รหัสนักเรียนนี้มีคนใช้แล้ว', student_not_found: 'ไม่พบบัญชีนักเรียน', cannot_change_teacher: 'แก้รหัสของบัญชีครูไม่ได้' };
         const friendly = m => ERR[String(m || '').trim()] || String(m || 'เกิดข้อผิดพลาด');
         const dbErr = e => showToast('บันทึกไม่สำเร็จ: ' + friendly(e && e.message), 'error');
 
@@ -2982,7 +2987,7 @@
             e.preventDefault(); if (!sbReady()) return;
             const g = id => document.getElementById(id).value.trim();
             const pw = document.getElementById('reg-password').value, sid = g('reg-studentid');
-            if (!/^[0-9]{5}$/.test(sid)) { showToast('รหัสนักเรียนต้องเป็นตัวเลข 5 หลัก เช่น 45999', 'warning'); document.getElementById('reg-studentid').focus(); return; }
+            if (!sidCheck(sid).ok) { showToast(sid.length > 5 ? sidCheck(sid).msg : 'รหัสนักเรียนต้องเป็นตัวเลข 5 หลัก เช่น 45999', 'warning'); document.getElementById('reg-studentid').focus(); return; }
             if (pw.length < 6) { showToast('รหัสผ่านต้องมีอย่างน้อย 6 ตัวอักษร', 'warning'); return; }
             if (!document.getElementById('reg-consent').checked) { showToast('กรุณาติ๊กยินยอมการเก็บข้อมูลส่วนบุคคล', 'warning'); return; }
             const meta = { student_id: sid, firstname: g('reg-firstname'), lastname: g('reg-lastname'), class: document.getElementById('reg-class').value, room: document.getElementById('reg-room').value, number: document.getElementById('reg-number').value, dob: g('reg-dob'), phone: g('reg-phone'), email: g('reg-email'), line_id: g('reg-line'), avatar_type: selectedAvatarType, avatar_icon: selectedAvatarIcon, avatar_bg: selectedAvatarBg, avatar_src: uploadedAvatarBase64 || (isAv(selectedAvatarIcon) ? avStorageUrl(selectedAvatarIcon) : null) };
@@ -3027,6 +3032,61 @@
                 <div id="reset-code" class="text-3xl font-mono tracking-widest text-center bg-slate-100 rounded-xl py-3 select-all">${code}</div>
                 <p class="text-xs text-slate-500 leading-relaxed">แจ้งนักเรียนให้ใช้รหัสนี้เป็นรหัสผ่านตอนเข้าสู่ระบบ ระบบจะบังคับให้ตั้งรหัสผ่านใหม่ทันที รหัสผ่านเดิมใช้ไม่ได้อีกแล้ว และรหัสนี้แสดงครั้งเดียวเท่านั้น</p>
                 <button onclick="closeDlg()" class="w-full py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg text-sm font-bold">ปิด</button>`);
+        }
+        // ---------- ตรวจรหัสนักเรียน (ตัวเลข 5 หลัก) : ใช้ทั้งหน้าสมัครและกล่องแก้รหัสของครู ----------
+        // ไม่ตัดตัวเลขที่เกินทิ้งเงียบ ๆ เพราะจะได้รหัสผิดโดยนักเรียนไม่รู้ตัว
+        function sidCheck(v) {
+            if (!v) return { ok: false, level: '', msg: '' };
+            if (/[^0-9]/.test(v)) return { ok: false, level: 'err', msg: 'รหัสนักเรียนใช้ได้เฉพาะตัวเลข 0-9' };
+            if (v.length > 5) return { ok: false, level: 'err', msg: `พิมพ์เกิน ${v.length - 5} ตัว (พิมพ์ไป ${v.length} ตัว) รหัสนักเรียนต้องมี 5 หลัก` };
+            if (v.length < 5) return { ok: false, level: 'info', msg: `พิมพ์แล้ว ${v.length} จาก 5 หลัก` };
+            return { ok: true, level: 'ok', msg: 'ครบ 5 หลัก ตรวจอีกครั้งว่าตรงกับบัตรนักเรียน' };
+        }
+        function sidHint(input, hintId, extra) {
+            const thai = input.value.replace(/[๐-๙]/g, d => '๐๑๒๓๔๕๖๗๘๙'.indexOf(d)).replace(/\s/g, '');
+            if (thai !== input.value) input.value = thai;
+            let r = sidCheck(input.value); if (r.ok && extra) r = extra(input.value) || r;
+            const h = document.getElementById(hintId);
+            if (h) { h.textContent = (r.level === 'err' ? '⚠️ ' : r.level === 'ok' ? '✅ ' : '') + r.msg; h.className = 'sid-hint ' + r.level; }
+            input.classList.toggle('sid-bad', r.level === 'err'); input.setAttribute('aria-invalid', String(r.level === 'err'));
+            return r;
+        }
+        // ---------- ครูแก้รหัสนักเรียน ----------
+        function askChangeStudentId(uid) {
+            if (!CAN_EDIT) { showToast('เฉพาะครูผู้สอนเท่านั้น', 'error'); return; }
+            const s = studentsData.find(x => x.uid === uid); if (!s) return;
+            showDlg(`<form onsubmit="doChangeStudentId(event, '${esc(uid)}')" class="space-y-3" novalidate>
+                <div class="font-bold text-slate-900"><i class="fa-solid fa-id-card text-sky-600 mr-1"></i>แก้รหัสนักเรียน</div>
+                <div class="text-sm text-slate-700">${s.firstname} ${s.lastname} · ${s.class}/${s.room} เลขที่ ${s.number}<br>รหัสเดิม <b class="font-mono">${s.studentId}</b></div>
+                <label class="reg-l">รหัสใหม่ (ตัวเลข 5 หลัก)<input type="text" id="chg-sid" class="reg-in" inputmode="numeric" autocomplete="off" placeholder="เช่น 45999" aria-describedby="chg-sid-hint" oninput="chgSidCheck('${esc(uid)}')"></label>
+                <div id="chg-sid-hint" class="sid-hint" role="status"></div>
+                <p class="text-xs text-slate-500 leading-relaxed">ผลสอบ ความคืบหน้า และรหัสผ่านเดิมยังอยู่ครบ หลังบันทึก นักเรียนต้องเข้าสู่ระบบด้วยรหัสใหม่</p>
+                <div class="flex gap-2"><button type="submit" id="chg-sid-save" disabled class="flex-1 py-2 bg-indigo-600 hover:bg-indigo-700 disabled:opacity-40 text-white rounded-lg text-sm font-bold">บันทึกรหัสใหม่</button>
+                <button type="button" onclick="closeDlg()" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 rounded-lg text-sm">ยกเลิก</button></div></form>`);
+            document.getElementById('chg-sid').focus();
+        }
+        function chgSidCheck(uid) {
+            const r = sidHint(document.getElementById('chg-sid'), 'chg-sid-hint', v => {
+                const o = studentsData.find(x => x.studentId === v);
+                if (!o) return { ok: true, level: 'ok', msg: 'ใช้รหัสนี้ได้' };
+                if (o.uid === uid) return { ok: false, level: 'info', msg: 'เป็นรหัสเดิมของนักเรียนคนนี้' };
+                const d = document.createElement('textarea'); d.innerHTML = `${o.firstname} ${o.lastname} (${o.class}/${o.room})`;
+                return { ok: false, level: 'err', msg: `รหัสนี้เป็นของ ${d.value} แล้ว` };
+            });
+            document.getElementById('chg-sid-save').disabled = !r.ok; return r;
+        }
+        async function doChangeStudentId(e, uid) {
+            e.preventDefault(); if (!CAN_EDIT || !chgSidCheck(uid).ok) return;
+            const sid = document.getElementById('chg-sid').value, btn = document.getElementById('chg-sid-save');
+            btn.disabled = true; btn.textContent = 'กำลังบันทึก...';
+            let error; try { ({ error } = await sb.rpc('admin_change_student_id', { p_user: uid, p_student_id: sid })); } catch (x) { error = x; }
+            if (error) {
+                const miss = error.code === 'PGRST202' || /could not find the function/i.test(error.message || '');
+                showToast('แก้รหัสไม่สำเร็จ: ' + (miss ? 'ยังไม่ได้รันไฟล์ sql/change-student-id.sql ใน Supabase' : friendly(error.message)), 'error');
+                if (btn.isConnected) { btn.disabled = false; btn.textContent = 'บันทึกรหัสใหม่'; }
+                return;
+            }
+            closeDlg(); showToast(`เปลี่ยนเป็นรหัส ${sid} แล้ว แจ้งนักเรียนให้เข้าสู่ระบบด้วยรหัสใหม่`, 'success'); await loadAll();
         }
         function askDeleteStudent(uid, sid) {
             showDlg(`<div class="font-bold text-rose-700"><i class="fa-solid fa-triangle-exclamation mr-1"></i>ลบนักเรียนรหัส ${esc(sid)}?</div>
@@ -6455,7 +6515,8 @@
                         <td class="px-4 py-3 font-game text-amber-600 whitespace-nowrap">🗺️ ${advCountFor(s.uid)}/${ADV_STAGES.length} ด่าน</td>
                         <td class="px-4 py-3 text-center">
                             <button onclick="openStudentReport('${s.uid}')" class="px-3 py-1 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 rounded-lg text-xs font-bold">📋 รายงาน</button>
-                            <button onclick="resetStudentPassword('${s.uid}','${s.studentId}')" class="ml-1 px-3 py-1 bg-amber-50 hover:bg-amber-100 text-amber-700 rounded-lg text-xs font-bold"><i class="fa-solid fa-key mr-1"></i>รีเซ็ตรหัส</button>
+                            <button onclick="askChangeStudentId('${s.uid}')" class="ml-1 px-3 py-1 bg-sky-50 hover:bg-sky-100 text-sky-700 rounded-lg text-xs font-bold"><i class="fa-solid fa-id-card mr-1"></i>แก้รหัสนักเรียน</button>
+                            <button onclick="resetStudentPassword('${s.uid}','${s.studentId}')" class="ml-1 px-3 py-1 bg-amber-50 hover:bg-amber-100 text-amber-700 rounded-lg text-xs font-bold"><i class="fa-solid fa-key mr-1"></i>รีเซ็ตรหัสผ่าน</button>
                             <button onclick="askDeleteStudent('${s.uid}','${s.studentId}')" class="ml-1 px-3 py-1 bg-rose-50 hover:bg-rose-100 text-rose-700 rounded-lg text-xs font-bold"><i class="fa-solid fa-trash mr-1"></i>ลบ</button>
                         </td>
                     </tr>
