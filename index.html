@@ -52,6 +52,26 @@
         .sr-say{text-align:center;font-size:15px;line-height:1.7;color:#334155}
         .sr-say b{color:#0f172a}
         .sr-say .sr-big{font:700 24px/1.2 'Mitr',sans-serif}
+        .ce-mytags{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:.75rem;margin-top:.5rem;text-align:left}
+        .ce-mt-h{font-weight:700;font-size:14px;color:#0f172a;margin-bottom:.5rem}
+        .ce-mt-h small{font-weight:500;color:#64748b}
+        .ce-mt-list{display:grid;gap:.6rem}
+        .ce-mt-r{display:flex;justify-content:space-between;gap:.5rem;font-size:13px;align-items:baseline}
+        .ce-mt-n{color:#1e293b;font-weight:600;min-width:0;overflow-wrap:anywhere}
+        .ce-mt-n small{color:#94a3b8;font-weight:500}
+        .ce-mt-r b{font-size:15px;white-space:nowrap}
+        .ce-mt-s{display:flex;justify-content:space-between;font-size:11px;color:#64748b;margin-top:2px}
+        .ce-mt-s span:last-child{font-weight:700}
+        .ce-tip{margin-top:.6rem;font-size:12px;line-height:1.5;border-radius:10px;padding:.45rem .6rem}
+        .ce-tip.bad{background:#fff1f2;color:#9f1239}
+        .ce-tip.mid{background:#fffbeb;color:#92400e}
+        .ce-tip.ok{background:#ecfdf5;color:#065f46}
+        .ce-mt-d{margin-top:.5rem}
+        .ce-mt-d>summary{cursor:pointer;font-size:12px;font-weight:700;color:#4f46e5;list-style:none}
+        .ce-mt-d>summary::-webkit-details-marker{display:none}
+        .ce-mt-d>summary::after{content:' ▾'}
+        .ce-mt-d[open]>summary::after{content:' ▴'}
+        #pyx-dlg>div:has(.ce-mytags){max-height:92vh;overflow-y:auto}
         .sr-rows{background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:.25rem .75rem}
         .sr-rows>div{display:flex;justify-content:space-between;gap:.75rem;padding:.4rem 0;font-size:13px;color:#334155}
         .sr-rows>div+div{border-top:1px dashed #e2e8f0}
@@ -1448,6 +1468,25 @@
         .ce-score{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;background:#f8fafc;border-radius:12px;padding:6px 10px;margin-top:2px}
         .ce-score b{font-family:'Mitr',sans-serif;font-size:26px;color:#1e1b4b}.ce-score b small{font-size:14px;color:#64748b}
         .ce-score span{font-size:13px;color:#475569}
+        /* สีคะแนนตามระดับ (--sc มาจาก ceLv) */
+        .ce-score[style*="--sc"]{border:1px solid color-mix(in srgb,var(--sc) 30%,transparent);background:color-mix(in srgb,var(--sc) 7%,#fff)}
+        .ce-score[style*="--sc"] b{color:var(--sc)}
+        .ce-sc-p{font-style:normal;font-weight:700;color:#fff;background:var(--sc);border-radius:999px;padding:1px 8px}
+        /* สอบแก้ (Retake) */
+        .ce-card.retake{border-left-color:#d97706;background:linear-gradient(180deg,#fffbeb,#fff 60%)}
+        .ce-card.retake .ce-kind{background:#fef3c7;color:#92400e}
+        .ce-rt-of{font-size:12.5px;color:#92400e;background:#fffbeb;border:1px dashed #fcd34d;border-radius:10px;padding:5px 10px;line-height:1.5}
+        .ce-used{font-size:13px;color:#065f46;background:#ecfdf5;border:1px solid #a7f3d0;border-radius:10px;padding:5px 10px;line-height:1.55}
+        .ce-used small{color:#64748b}
+        .ce-btn.rt{background:#fffbeb;color:#92400e;border-color:#fcd34d}
+        .ce-rt-sec{background:#fffbeb;border:1px solid #fde68a;border-radius:14px;padding:12px}
+        .ce-inl{width:64px!important;display:inline-block!important;padding:2px 6px!important;margin:0 4px}
+        .ce-pk-list{max-height:55vh;overflow-y:auto;border:1px solid #e2e8f0;border-radius:12px}
+        .ce-pk-row{display:flex;align-items:center;gap:8px;padding:7px 10px;border-bottom:1px solid #f1f5f9;font-size:13px;cursor:pointer}
+        .ce-pk-row:hover{background:#f8fafc}.ce-pk-row.auto{background:#fffbeb}
+        .ce-pk-n{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#1e293b}
+        .ce-pk-s{font-weight:700;color:#047857;font-size:12px}.ce-pk-s.low{color:#be123c}.ce-pk-s.miss{color:#94a3b8;font-weight:500}
+        .ce-pk-row em{font-style:normal;font-size:10.5px;color:#92400e;background:#fef3c7;border-radius:999px;padding:1px 7px}
         .ce-act{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:auto;padding-top:6px}
         .ce-go{font-family:'Mitr',sans-serif;font-size:15px;color:#fff;padding:8px 18px;border-radius:12px;background:linear-gradient(180deg,#f43f5e,#be123c);box-shadow:0 4px 0 #881337}
         .ce-go:active{transform:translateY(2px);box-shadow:0 2px 0 #881337}
@@ -3194,7 +3233,7 @@
             const answered = a.questions.filter((_, i) => { const v = a.userAnswers[i]; return !(v === undefined || v === null || String(v).trim() === ''); }).length;
             await loadAll(); navigateTo(a.kind === 'course' ? 'units' : 'analytics');
             showScoreResult({ kind: a.kind, title: a.unitTitle, type: data.exam_type, score: +data.score, total: +data.total, fullScore: a.kind === 'course' && data.full_score != null ? +data.full_score : null,
-                answered, count: a.questions.length, pre: pre && +pre.total ? +pre.score / +pre.total : null, attemptId: data.attempt_id,
+                answered, count: a.questions.length, pre: pre && +pre.total ? +pre.score / +pre.total : null, attemptId: data.attempt_id, examId: a.kind === 'course' ? a.unitId : null,
                 review: a.kind === 'course' ? !!data.show_review : data.exam_type === 'post' });
         }
 
@@ -3204,16 +3243,26 @@
             const lv = r.type === 'pre' ? ['บันทึกพื้นฐานของคุณแล้ว', '🌱', '#0284c7'] : pct >= 80 ? ['ยอดเยี่ยม!', '🏆', '#059669'] : pct >= 60 ? ['ทำได้ดี!', '🎉', '#2563eb'] : pct >= 50 ? ['ผ่านเกณฑ์ครึ่งหนึ่ง', '👍', '#d97706'] : ['พยายามอีกนิดนะ', '💪', '#e11d48'];
             const typeName = { pre: 'แบบทดสอบก่อนเรียน', post: 'แบบทดสอบหลังเรียน', midterm: 'สอบกลางภาค', final: 'สอบปลายภาค' }[r.type] || 'แบบทดสอบ';
             const rows = [];
-            if (r.fullScore != null && r.total > 0) rows.push(['คะแนนเก็บ', `<b>${ceFmt(r.score / r.total * r.fullScore)}</b> / ${ceFmt(r.fullScore)} คะแนน`]);
+            // สอบแก้: คะแนนที่ใช้ถูกจำกัดไม่เกินเพดาน และไม่ต่ำกว่าคะแนนเดิม
+            const rx = r.kind === 'course' && typeof COURSE_EXAMS !== 'undefined' ? COURSE_EXAMS.find(x => x.id === r.examId) : null;
+            const rpar = rx && ceIsRetake(rx) ? ceParent(rx) : null;
+            let rtNote = '';
+            if (rx && ceIsRetake(rx)) {
+                const cap = rx.retakeCap ?? 70, capped = Math.min(pct, cap), fin = rpar && currentUser ? ceFinal(rpar.id, currentUser.uid) : null;
+                rows.push(['สอบแก้ได้', `${ceFmt(Math.round(pct * 10) / 10)}% → ใช้ <b>${ceFmt(Math.round(capped * 10) / 10)}%</b>${pct > cap ? ` <small>(สูงสุดของการสอบแก้ ${ceFmt(cap)}%)</small>` : ''}`]);
+                if (fin && fin.orig) rows.push(['คะแนนสอบครั้งแรก', `${ceFmt(Math.round(fin.origPct * 10) / 10)}%`]);
+                if (fin) rows.push(['คะแนนที่ใช้จริง', `<b>${ceFmt(Math.round(fin.used * 10) / 10)}%</b>${rpar.fullScore ? ` · <b>${ceFmt(ceUsedScaled(rpar, fin))}</b> / ${ceFmt(rpar.fullScore)} คะแนน` : ''}`]);
+                rtNote = fin && fin.orig && !fin.fromRetake ? 'คะแนนสอบแก้ไม่สูงกว่าคะแนนเดิม ระบบจึงใช้คะแนนเดิมของคุณ' : '';
+            } else if (r.fullScore != null && r.total > 0) rows.push(['คะแนนเก็บ', `<b>${ceFmt(r.score / r.total * r.fullScore)}</b> / ${ceFmt(r.fullScore)} คะแนน`]);
             rows.push(['ตอบแล้ว', `${r.answered} / ${r.count} ข้อ`]);
             if (r.pre != null) {
                 const d = Math.round(pct - r.pre * 100);
                 rows.push(['เทียบก่อนเรียน', `${Math.round(r.pre * 100)}% → ${p}% <b style="color:${d > 0 ? '#059669' : d < 0 ? '#e11d48' : '#64748b'}">(${d > 0 ? '+' : ''}${d}%)</b>`]);
             }
             const note = r.type === 'pre' ? 'แบบทดสอบก่อนเรียนใช้วัดพื้นฐาน ไม่ต้องกังวลกับคะแนน ตั้งใจเรียนแล้วไปทำหลังเรียนกันต่อ!'
-                : r.review ? 'กด "ดูเฉลย" เพื่อทบทวนข้อที่ตอบผิด' : r.kind === 'course' ? 'ครูจะเปิดให้ดูเฉลยภายหลัง' : '';
+                : rtNote ? rtNote : r.review ? 'กด "ดูเฉลย" เพื่อทบทวนข้อที่ตอบผิด' : r.kind === 'course' ? 'ครูจะเปิดให้ดูเฉลยภายหลัง' : '';
             showDlg(`<div class="text-center space-y-1" role="status" aria-live="polite">
-                    <div class="text-xs font-bold text-slate-500">${esc(typeName)} · ส่งเรียบร้อยแล้ว</div>
+                    <div class="text-xs font-bold text-slate-500">${rx && ceIsRetake(rx) ? '🔁 สอบแก้ · ' : ''}${esc(typeName)} · ส่งเรียบร้อยแล้ว</div>
                     <div class="font-bold text-slate-900 leading-snug">${esc(r.title || '')}</div>
                 </div>
                 <div class="sr-ring" style="--p:${p};--c:${lv[2]};color:${lv[2]}" aria-label="ได้ ${ceFmt(r.score)} จาก ${ceFmt(r.total)} คะแนน ร้อยละ ${p}">
@@ -3221,6 +3270,7 @@
                 <div class="sr-say">ได้ <b>${ceFmt(r.score)}</b> คะแนน จากคะแนนเต็ม <b>${ceFmt(r.total)}</b> คะแนน<br>คิดเป็น <b class="sr-big" style="color:${lv[2]}">${ceFmt(Math.round(pct * 10) / 10)}%</b></div>
                 <div class="text-center font-bold" style="color:${lv[2]}">${lv[1]} ${lv[0]}</div>
                 <div class="sr-rows">${rows.map(x => `<div><span>${x[0]}</span><span>${x[1]}</span></div>`).join('')}</div>
+                ${r.kind === 'course' ? ceMyTagsHTML((CE_RESULTS || []).find(x => x.rid === r.attemptId), true) : ''}
                 ${note ? `<p class="text-xs text-slate-500 text-center leading-relaxed">${note}</p>` : ''}
                 <div class="flex gap-2">${r.review ? `<button onclick="closeDlg(); ${r.kind === 'course' ? 'openCourseReview' : 'openReview'}('${esc(r.attemptId)}')" class="flex-1 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-sm font-bold"><i class="fa-solid fa-book-open mr-1"></i>ดูเฉลย</button>` : ''}
                 <button onclick="closeDlg()" class="${r.review ? 'px-5 bg-slate-100 hover:bg-slate-200 text-slate-700' : 'flex-1 bg-indigo-600 hover:bg-indigo-700 text-white'} py-2.5 rounded-xl text-sm font-bold">ตกลง</button></div>`);
@@ -3410,7 +3460,7 @@
         // ===================== สอบกลางภาค / ปลายภาค (Midterm / Final) =====================
         // ใช้คลังข้อสอบเดิม (questions) + หน้าทำข้อสอบเดิม · ตาราง/ฟังก์ชันอยู่ใน sql/course-exams.sql
         // คะแนนสอบใช้วัดผลสัมฤทธิ์ทางการเรียนเท่านั้น — แยกจาก XP / เหรียญในเกมโดยสมบูรณ์
-        let COURSE_EXAMS = [], CE_RESULTS = [], CE_OK = false;
+        let COURSE_EXAMS = [], CE_RESULTS = [], CE_OK = false, CE_RETAKE = [], CE_RETAKE_OK = false;
         const CE = { sel: null, room: 'ALL', chart: null };
         const CE_KIND = { midterm: ['สอบกลางภาค', 'Midterm', '📘'], final: ['สอบปลายภาค', 'Final', '📕'] };
         const CE_TYPES = [['choice', 'ปรนัย'], ['subjective', 'อัตนัย'], ['coding', 'เขียนโปรแกรม']];
@@ -3432,6 +3482,32 @@
         const ceAttempts = (examId, uid) => CE_RESULTS.filter(r => r.examId === examId && r.uid === uid);
         const ceBest = (examId, uid) => ceAttempts(examId, uid).sort((a, b) => (cePct(b) - cePct(a)) || String(a.timestamp).localeCompare(String(b.timestamp)))[0];
 
+        // ---------- สอบแก้ (Retake) ----------
+        // รอบสอบแก้ = ข้อสอบอีกชุดที่มี retakeOf = id ชุดเดิม · คะแนนที่ใช้ = max(เดิม, min(สอบแก้, เพดาน %))
+        const ceIsRetake = x => !!(x && x.retakeOf);
+        const ceRetakesOf = id => COURSE_EXAMS.filter(x => x.retakeOf === id);
+        const ceParent = x => x && x.retakeOf ? COURSE_EXAMS.find(e => e.id === x.retakeOf) : null;
+        const ceRetakeListed = (examId, uid) => CE_RETAKE.some(r => r.examId === examId && r.uid === uid);
+        // มีสิทธิ์สอบแก้ (ตรงกับ _course_exam_retake_ok ฝั่งเซิร์ฟเวอร์)
+        function ceRetakeEligible(x, uid) {
+            if (!ceIsRetake(x)) return true;
+            if (ceRetakeListed(x.id, uid)) return true;
+            if (x.retakeBelow == null) return false;
+            const b = ceBest(x.retakeOf, uid);
+            return !!b && cePct(b) < x.retakeBelow;
+        }
+        // คะแนนที่ใช้จริงของชุดเดิม (รวมผลสอบแก้ทุกรอบ) → { orig, rt, rtExam, origPct, rtPct, used, fromRetake }
+        function ceFinal(parentId, uid) {
+            const orig = ceBest(parentId, uid), origPct = orig ? cePct(orig) : null;
+            let rt = null, rtExam = null, rtUsed = null;
+            ceRetakesOf(parentId).forEach(x => { const b = ceBest(x.id, uid); if (!b) return; const u = Math.min(cePct(b), x.retakeCap ?? 70);
+                if (rtUsed == null || u > rtUsed) { rt = b; rtExam = x; rtUsed = u; } });
+            if (!orig && !rt) return null;
+            const used = Math.max(origPct ?? 0, rtUsed ?? 0);
+            return { orig, rt, rtExam, origPct, rtPct: rt ? cePct(rt) : null, used, fromRetake: rtUsed != null && rtUsed > (origPct ?? -1) };
+        }
+        const ceUsedScaled = (x, f) => x.fullScore ? f.used / 100 * x.fullScore : null;
+
         async function loadCourseExams() {
             try {
                 const r = await sb.from('course_exams').select('*').order('created_at');
@@ -3439,7 +3515,12 @@
                 COURSE_EXAMS = (r.data || []).map(x => ({ id: x.id, courseId: x.course_id, kind: x.kind === 'final' ? 'final' : 'midterm', title: x.title, description: x.description || '',
                     questionCount: x.question_count || 0, totalPoints: +x.total_points || 0, timeLimit: x.time_limit_minutes || 60, isOpen: !!x.is_open, openAt: x.open_at, closeAt: x.close_at,
                     shuffleQuestions: x.shuffle_questions !== false, shuffleOptions: x.shuffle_options !== false, maxAttempts: x.max_attempts || 1, showReview: !!x.show_review,
-                    fullScore: x.full_score == null ? null : +x.full_score, createdAt: x.created_at }));
+                    fullScore: x.full_score == null ? null : +x.full_score, createdAt: x.created_at,
+                    retakeOf: x.retake_of || null, retakeCap: x.retake_cap == null ? null : +x.retake_cap, retakeBelow: x.retake_below == null ? null : +x.retake_below }));
+                // รายชื่อผู้มีสิทธิ์สอบแก้ที่ครูเลือก (นักเรียนเห็นเฉพาะของตัวเอง) — ยังไม่ได้รัน SQL รุ่นใหม่ = ไม่มีระบบสอบแก้
+                try { const rr = await fetchAll((a, b) => sb.from('course_exam_retake_students').select('exam_id,user_id').range(a, b));
+                    CE_RETAKE = rr.map(r => ({ examId: r.exam_id, uid: r.user_id })); CE_RETAKE_OK = 'retake_of' in ((r.data || [])[0] || { retake_of: null }); }
+                catch (_) { CE_RETAKE = []; CE_RETAKE_OK = false; }
                 const sel = 'id,user_id,exam_id,score,total,duration_sec,tab_switches,late,created_at,profiles(student_id,firstname,lastname,class,room,number,avatar_type,avatar_icon,avatar_bg),course_exam_answers(position,unit_id,question_id,question_type,tag,is_correct,score,max_score)';
                 const rows = await fetchAll((a, b) => sb.from('course_exam_attempts').select(sel).order('created_at').range(a, b));
                 CE_RESULTS = rows.map(a => { const p = a.profiles || {};
@@ -3481,7 +3562,9 @@
         // ---------- ฝั่งนักเรียน: การ์ดสอบกลางภาค/ปลายภาค ในหน้าแบบทดสอบ ----------
         function renderCourseExamsStudent(cid) {
             const box = document.getElementById('ce-student'); if (!box) return;
-            const list = CE_OK ? COURSE_EXAMS.filter(x => x.courseId === cid && (CAN_EDIT || ceCount(x) > 0 || (currentUser && ceAttempts(x.id, currentUser.uid).length))).sort((a, b) => (a.kind === b.kind ? 0 : a.kind === 'midterm' ? -1 : 1) || String(a.createdAt).localeCompare(String(b.createdAt))) : [];
+            const me = currentUser && currentUser.uid;
+            const list = CE_OK ? ceSorted(COURSE_EXAMS.filter(x => x.courseId === cid && (CAN_EDIT || (me && ceAttempts(x.id, me).length)
+                || (ceCount(x) > 0 && (!ceIsRetake(x) || (me && ceRetakeEligible(x, me))))))) : [];
             box.classList.toggle('hidden', !list.length);
             if (!list.length) { box.innerHTML = ''; return; }
             const stu = currentUser && !isTeacher;
@@ -3489,12 +3572,17 @@
                 <div class="ce-grid">${list.map(x => {
                     const st = ceStatus(x), K = CE_KIND[x.kind], mine = stu ? ceAttempts(x.id, currentUser.uid) : [], best = stu ? ceBest(x.id, currentUser.uid) : null;
                     const left = x.maxAttempts - mine.length, canStart = stu && st[0] === 'open' && left > 0;
-                    const res = best ? `<div class="ce-score"><b>${ceFmt(best.score)}<small>/${ceFmt(best.total)}</small></b><span>${Math.round(cePct(best))}%${x.fullScore ? ` · คิดเป็น <b>${ceFmt(ceScaled(x, best))}/${ceFmt(x.fullScore)}</b> คะแนน` : ''}</span></div>` : '';
-                    return `<div class="ce-card ${x.kind}">
-                        <div class="ce-top"><span class="ce-kind">${K[2]} ${K[0]} <small>${K[1]}</small></span><span class="ce-st ${st[0]}">${st[1]}</span></div>
-                        <h4>${esc(x.title)}</h4>${x.description ? `<p>${esc(x.description)}</p>` : ''}
-                        <div class="ce-meta"><span>📝 ${ceCount(x)} ข้อ</span><span>⏱️ ${x.timeLimit} นาที</span><span>🔁 สอบได้ ${x.maxAttempts} ครั้ง${stu && mine.length ? ` (ใช้แล้ว ${mine.length})` : ''}</span>${x.fullScore ? `<span>🎯 คะแนนเต็ม ${ceFmt(x.fullScore)}</span>` : ''}</div>
-                        ${res}
+                    const rtx = ceIsRetake(x), par = ceParent(x), cap = x.retakeCap ?? 70;
+                    const fin = stu && !rtx ? ceFinal(x.id, currentUser.uid) : null;
+                    const lv = best ? ceLv(cePct(best)) : null;   // สีตามระดับ: <50% แดง · <70% ส้ม · ≥70% เขียว
+                    const res = best ? `<div class="ce-score ${lv[0] || 'ok'}" style="--sc:${lv[2]}"><b>${ceFmt(best.score)}<small>/${ceFmt(best.total)}</small></b><span><em class="ce-sc-p">${Math.round(cePct(best))}%</em>${!rtx && x.fullScore ? ` · คิดเป็น <b>${ceFmt(ceScaled(x, best))}/${ceFmt(x.fullScore)}</b> คะแนน` : ''}</span></div>
+                        ${rtx ? `<div class="ce-used">✅ คะแนนที่ใช้ <b>${ceFmt(Math.min(cePct(best), cap))}%</b>${cePct(best) > cap ? ` <small>(สอบแก้ได้สูงสุด ${ceFmt(cap)}%)</small>` : ''}</div>` : ''}` : '';
+                    const used = fin && fin.fromRetake ? `<div class="ce-used">🔁 หลังสอบแก้ คะแนนที่ใช้ <b>${ceFmt(fin.used)}%</b>${x.fullScore ? ` · <b>${ceFmt(ceUsedScaled(x, fin))}/${ceFmt(x.fullScore)}</b> คะแนน` : ''}</div>` : '';
+                    return `<div class="ce-card ${x.kind} ${rtx ? 'retake' : ''}">
+                        <div class="ce-top"><span class="ce-kind">${rtx ? '🔁 สอบแก้' : K[2]} ${K[0]} <small>${rtx ? 'Retake' : K[1]}</small></span><span class="ce-st ${st[0]}">${st[1]}</span></div>
+                        <h4>${esc(x.title)}</h4>${rtx && par ? `<div class="ce-rt-of">แก้คะแนน “${esc(par.title)}” · <b>ได้คะแนนสูงสุด ${ceFmt(cap)}%</b></div>` : ''}${x.description ? `<p>${esc(x.description)}</p>` : ''}
+                        <div class="ce-meta"><span>📝 ${ceCount(x)} ข้อ</span><span>⏱️ ${x.timeLimit} นาที</span><span>🔁 สอบได้ ${x.maxAttempts} ครั้ง${stu && mine.length ? ` (ใช้แล้ว ${mine.length})` : ''}</span>${x.fullScore && !rtx ? `<span>🎯 คะแนนเต็ม ${ceFmt(x.fullScore)}</span>` : ''}</div>
+                        ${res}${used}
                         <div class="ce-act">
                             ${canStart ? `<button class="ce-go" onclick="startCourseExam('${esc(x.id)}')">▶ ${mine.length ? `สอบอีกครั้ง (เหลือ ${left} ครั้ง)` : 'เริ่มสอบ'}</button>` : ''}
                             ${best && x.showReview ? `<button class="ce-rev" onclick="openCourseReview('${best.rid}')">📖 ดูเฉลย</button>` : ''}
@@ -3502,11 +3590,16 @@
                         </div></div>`; }).join('')}</div>
                 <div class="ce-note">🎮 คะแนนสอบกลางภาค/ปลายภาคใช้วัดผลการเรียนเท่านั้น <b>ไม่นำไปคิด XP หรือเหรียญในเกม</b> · เมื่อเริ่มสอบแล้วเวลาจะเดินทันที ถ้าออกจากหน้าแล้วกลับมาทำต่อได้ภายในเวลาที่เหลือ</div></div>`;
         }
+        // เรียงข้อสอบ: กลางภาคก่อนปลายภาค · รอบสอบแก้อยู่ต่อจากชุดเดิม
+        function ceSorted(list) {
+            const key = x => { const p = ceParent(x) || x; return [p.kind === 'midterm' ? 0 : 1, String(p.createdAt), ceIsRetake(x) ? 1 : 0, String(x.createdAt)]; };
+            return list.slice().sort((a, b) => { const A = key(a), B = key(b); for (let i = 0; i < A.length; i++) { if (A[i] < B[i]) return -1; if (A[i] > B[i]) return 1; } return 0; });
+        }
         function startCourseExam(id) {
             if (!currentUser || currentUser.isTeacher) { showToast('กรุณาเข้าสู่ระบบด้วยบัญชีนักเรียนก่อนสอบ', 'warning'); return; }
             const x = COURSE_EXAMS.find(e => e.id === id); if (!x) return;
-            showDlg(`<div class="font-game text-lg text-slate-900">${CE_KIND[x.kind][2]} ${esc(x.title)}</div>
-                <ul class="text-sm text-slate-600 space-y-1 list-disc pl-5"><li>จำนวน <b>${ceCount(x)}</b> ข้อ · เวลา <b>${x.timeLimit}</b> นาที</li><li>เมื่อกดเริ่ม เวลาจะเดินทันที และหมดเวลาแล้วระบบส่งคำตอบอัตโนมัติ</li>
+            showDlg(`<div class="font-game text-lg text-slate-900">${ceIsRetake(x) ? '🔁' : CE_KIND[x.kind][2]} ${esc(x.title)}</div>
+                <ul class="text-sm text-slate-600 space-y-1 list-disc pl-5">${ceIsRetake(x) ? `<li class="text-rose-700"><b>สอบแก้: คะแนนสูงสุดที่ได้ ${ceFmt(x.retakeCap ?? 70)}%</b> ถ้าได้ต่ำกว่าคะแนนเดิม ระบบใช้คะแนนเดิม</li>` : ''}<li>จำนวน <b>${ceCount(x)}</b> ข้อ · เวลา <b>${x.timeLimit}</b> นาที</li><li>เมื่อกดเริ่ม เวลาจะเดินทันที และหมดเวลาแล้วระบบส่งคำตอบอัตโนมัติ</li>
                 <li>ห้ามสลับหน้าจอระหว่างสอบ ระบบบันทึกจำนวนครั้งที่สลับ</li><li>สอบได้ ${x.maxAttempts} ครั้ง${x.maxAttempts > 1 ? ' (ใช้คะแนนครั้งที่ดีที่สุด)' : ''}</li></ul>
                 <div class="flex gap-2"><button onclick="ceGo('${esc(id)}')" class="flex-1 py-2 bg-rose-600 hover:bg-rose-700 text-white rounded-lg text-sm font-bold">▶ เริ่มสอบ</button>
                 <button onclick="closeDlg()" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 rounded-lg text-sm">ยกเลิก</button></div>`);
@@ -3515,7 +3608,7 @@
             closeDlg();
             const { data, error } = await sb.rpc('start_course_exam', { p_exam: id });
             if (error) { const m = String(error.message || '');
-                showToast(/exam_closed/.test(m) ? 'ข้อสอบนี้ยังไม่เปิดให้สอบ หรือหมดเวลาสอบแล้ว' : /no_attempts_left/.test(m) ? 'ใช้สิทธิ์สอบครบแล้ว' : /no_questions/.test(m) ? 'ข้อสอบนี้ยังไม่มีคำถาม (รอครูกำหนดผังข้อสอบ)' : friendly(m), 'warning');
+                showToast(/exam_closed/.test(m) ? 'ข้อสอบนี้ยังไม่เปิดให้สอบ หรือหมดเวลาสอบแล้ว' : /no_attempts_left/.test(m) ? 'ใช้สิทธิ์สอบครบแล้ว' : /not_eligible/.test(m) ? 'คุณไม่มีสิทธิ์สอบแก้ในรอบนี้ (สอบถามครูผู้สอน)' : /no_questions/.test(m) ? 'ข้อสอบนี้ยังไม่มีคำถาม (รอครูกำหนดผังข้อสอบ)' : friendly(m), 'warning');
                 debLoad(); return; }
             beginFromPayload(data);
         }
@@ -3540,16 +3633,21 @@
         function ceProgressHTML(s) {
             if (!CE_OK || !s) return '';
             const mineCourses = studentCourses(s).map(c => c.id);
-            const exams = COURSE_EXAMS.filter(x => (!mineCourses.length || mineCourses.includes(x.courseId)) && (ceAttempts(x.id, s.uid).length || x.isOpen));
+            // รอบสอบแก้ไม่แยกการ์ด — รวมผลไว้ในการ์ดของข้อสอบชุดเดิม
+            const exams = ceSorted(COURSE_EXAMS.filter(x => !ceIsRetake(x) && (!mineCourses.length || mineCourses.includes(x.courseId))
+                && (ceAttempts(x.id, s.uid).length || x.isOpen || ceRetakesOf(x.id).some(t => ceAttempts(t.id, s.uid).length))));
             if (!exams.length) return '';
             return `<div class="rp-card mp-panel"><div class="hd font-game">📝 ผลสอบกลางภาค / ปลายภาค <small>คะแนนวัดผลสัมฤทธิ์ · ไม่นำไปคิด XP</small></div>
                 <div class="ce-prog">${exams.map(x => { const b = ceBest(x.id, s.uid), K = CE_KIND[x.kind];
                     const cls = CE_RESULTS.filter(r => r.examId === x.id), uids = [...new Set(cls.map(r => r.uid))], avg = uids.length ? uids.reduce((t, u) => t + cePct(ceBest(x.id, u)), 0) / uids.length : null;
-                    const p = b ? cePct(b) : null;
+                    const p = b ? cePct(b) : null, f = ceRetakesOf(x.id).length ? ceFinal(x.id, s.uid) : null;
+                    const rtLine = f && f.rt ? `<div class="ce-used">🔁 สอบแก้ได้ ${ceFmt(Math.round(f.rtPct * 10) / 10)}%${f.rtPct > (f.rtExam.retakeCap ?? 70) ? ` → ใช้ ${ceFmt(f.rtExam.retakeCap ?? 70)}% <small>(สูงสุดของการสอบแก้)</small>` : ''}<br>✅ คะแนนที่ใช้ <b>${ceFmt(Math.round(f.used * 10) / 10)}%</b>${x.fullScore ? ` · <b>${ceFmt(ceUsedScaled(x, f))}</b> / ${ceFmt(x.fullScore)} คะแนน` : ''}${!f.fromRetake ? ' <small>(ใช้คะแนนเดิมที่สูงกว่า)</small>' : ''}</div>` : '';
                     return `<div class="ce-pi ${x.kind}"><div class="ce-pk">${K[2]} ${K[0]}</div><div class="ce-pt">${esc(x.title)}</div>
-                        ${b ? `<div class="ce-pv"><b>${ceFmt(b.score)}</b>/${ceFmt(b.total)} <span>(${Math.round(p)}%)</span></div>${x.fullScore ? `<div class="ce-ps">คิดเป็น <b>${ceFmt(ceScaled(x, b))}</b> / ${ceFmt(x.fullScore)} คะแนน</div>` : ''}
-                            <div class="ce-ubar"><i class="${p < 50 ? 'low' : p < 70 ? 'mid' : ''}" style="width:${Math.round(p)}%"></i></div><div class="ce-ps">${avg == null ? '' : `เฉลี่ยผู้สอบทั้งหมด ${Math.round(avg)}% · `}สอบเมื่อ ${thDate(b.timestamp)}</div>`
-                        : `<div class="ce-ps">ยังไม่ได้สอบ · ${ceStatus(x)[1]}</div>`}</div>`; }).join('')}</div></div>`;
+                        ${!b && f && f.rt ? `<div class="ce-ps">ขาดสอบครั้งแรก</div>${rtLine}` : ''}
+                        ${b ? `<div class="ce-pv"><b>${ceFmt(b.score)}</b>/${ceFmt(b.total)} <span>(${Math.round(p)}%)</span></div>${x.fullScore && !(f && f.rt) ? `<div class="ce-ps">คิดเป็น <b>${ceFmt(ceScaled(x, b))}</b> / ${ceFmt(x.fullScore)} คะแนน</div>` : ''}${rtLine}
+                            <div class="ce-ubar"><i class="${p < 50 ? 'low' : p < 70 ? 'mid' : ''}" style="width:${Math.round(p)}%"></i></div><div class="ce-ps">${avg == null || uids.length < 2 ? '' : `เฉลี่ยผู้สอบทั้งหมด ${Math.round(avg)}% · `}สอบเมื่อ ${thDate(b.timestamp)}</div>
+                            ${ceMyTags(b).length ? `<details class="ce-mt-d" ${ceMyTags(b).some(t => t.pct < 50) ? 'open' : ''}><summary>🎯 ดูคะแนนรายหัวข้อ</summary>${ceMyTagsHTML(b, true)}</details>` : ''}`
+                        : f && f.rt ? '' : `<div class="ce-ps">ยังไม่ได้สอบ · ${ceStatus(x)[1]}</div>`}</div>`; }).join('')}</div></div>`;
         }
 
         // ---------- ฝั่งครู: จัดการข้อสอบ ----------
@@ -3559,26 +3657,31 @@
             if (!CE_OK) { root.innerHTML = `<div class="tp-card"><div class="p-6 text-center space-y-2"><div class="text-4xl">🛠️</div><div class="font-game text-lg text-slate-800">ยังไม่ได้ติดตั้งตารางสอบกลางภาค / ปลายภาค</div>
                 <p class="text-sm text-slate-600">เปิด Supabase → SQL Editor แล้วรันไฟล์ <code class="px-1.5 py-0.5 bg-slate-100 rounded">sql/course-exams.sql</code> จากนั้นรีเฟรชหน้านี้</p>
                 <button onclick="loadAll().then(ceTeacherRender)" class="px-4 py-2 bg-indigo-600 text-white rounded-xl text-sm font-bold">↻ ตรวจอีกครั้ง</button></div></div>`; return; }
-            const list = COURSE_EXAMS.filter(x => x.courseId === cid).sort((a, b) => (a.kind === b.kind ? 0 : a.kind === 'midterm' ? -1 : 1) || String(a.createdAt).localeCompare(String(b.createdAt)));
-            const pool = cid && courseConfigured(cid) ? courseStudents(cid) : studentsData;
+            const list = ceSorted(COURSE_EXAMS.filter(x => x.courseId === cid));
+            const pool0 = cid && courseConfigured(cid) ? courseStudents(cid) : studentsData;
             if (CE.sel && !list.some(x => x.id === CE.sel)) CE.sel = null;
             root.innerHTML = `<div class="tp-card"><div class="tp-card-h"><div class="tp-tab-title"><span>📝</span><h3>ข้อสอบกลางภาค / ปลายภาค</h3><b>${list.length} ชุด</b></div>
                     <div class="tp-tools"><button onclick="ceEdit(null,'midterm')" class="ce-new mid">＋ สร้างข้อสอบกลางภาค</button><button onclick="ceEdit(null,'final')" class="ce-new fin">＋ สร้างข้อสอบปลายภาค</button></div></div>
                 <div class="text-xs text-slate-500 px-1 pb-2">ครูออกข้อสอบเองในแต่ละชุด (ปรนัย · อัตนัย · เขียนโค้ด Python) แยกจากคลังข้อสอบรายหน่วย · ตรวจคะแนนที่เซิร์ฟเวอร์ · ผลสอบแยกจากแบบทดสอบรายหน่วยและจาก XP ในเกม</div>
                 ${list.length ? `<div class="ce-grid">${list.map(x => { const st = ceStatus(x), K = CE_KIND[x.kind], qs = x.questions || [], n = qs.length;
+                    const rtx = ceIsRetake(x), par = ceParent(x), pool = rtx ? pool0.filter(s => ceRetakeEligible(x, s.uid)) : pool0;
                     const uids = [...new Set(CE_RESULTS.filter(r => r.examId === x.id).map(r => r.uid))], ps = uids.map(u => cePct(ceBest(x.id, u)));
                     const avg = ps.length ? ps.reduce((a, b) => a + b, 0) / ps.length : null;
                     const byT = CE_TYPES.map(([k, l]) => [l, qs.filter(q => (q.type || 'choice') === k).length]).filter(([, c]) => c).map(([l, c]) => `${l} ${c}`).join(' · ');
-                    return `<div class="ce-card ${x.kind} ${CE.sel === x.id ? 'sel' : ''}" data-id="${esc(x.id)}">
-                        <div class="ce-top"><span class="ce-kind">${K[2]} ${K[0]} <small>${K[1]}</small></span><span class="ce-st ${st[0]}">${st[1]}</span></div>
+                    const nPick = CE_RETAKE.filter(r => r.examId === x.id).length;
+                    return `<div class="ce-card ${x.kind} ${rtx ? 'retake' : ''} ${CE.sel === x.id ? 'sel' : ''}" data-id="${esc(x.id)}">
+                        <div class="ce-top"><span class="ce-kind">${rtx ? '🔁 สอบแก้' : K[2]} ${K[0]} <small>${rtx ? 'Retake' : K[1]}</small></span><span class="ce-st ${st[0]}">${st[1]}</span></div>
                         <h4>${esc(x.title)}</h4>
+                        ${rtx ? `<div class="ce-rt-of">แก้คะแนน “${esc(par ? par.title : '-')}” · คะแนนสูงสุด <b>${ceFmt(x.retakeCap ?? 70)}%</b><br>สิทธิ์สอบแก้: ${x.retakeBelow != null ? `คะแนนเดิม &lt; ${ceFmt(x.retakeBelow)}%` : ''}${x.retakeBelow != null && nPick ? ' + ' : ''}${nPick ? `ครูเลือก ${nPick} คน` : x.retakeBelow == null ? '<b class="text-rose-600">ยังไม่ได้เลือกนักเรียน</b>' : ''} → มีสิทธิ์ <b>${pool.length}</b> คน</div>` : ''}
                         <button class="ce-qz ${n ? '' : 'empty'}" onclick="ceOpenQuestions('${esc(x.id)}')"><span>📝</span><div><b>${n ? `ข้อสอบ ${n} ข้อ · ${ceFmt(qs.reduce((t, q) => t + qePtsOf(q), 0))} คะแนน` : 'ยังไม่มีข้อสอบ — กดเพื่อออกข้อสอบ'}</b><small>${n ? byT : 'ปรนัย · อัตนัย · เขียนโค้ด Python'}</small></div><em>${n ? 'แก้ไขข้อสอบ ›' : 'ออกข้อสอบ ›'}</em></button>
-                        <div class="ce-meta"><span>⏱️ ${x.timeLimit} นาที</span><span>🔁 ${x.maxAttempts} ครั้ง</span>${x.fullScore ? `<span>🎯 เก็บ ${ceFmt(x.fullScore)} คะแนน</span>` : ''}<span>${x.showReview ? '📖 เปิดเฉลย' : '🙈 ปิดเฉลย'}</span></div>
+                        <div class="ce-meta"><span>⏱️ ${x.timeLimit} นาที</span><span>🔁 ${x.maxAttempts} ครั้ง</span>${x.fullScore && !rtx ? `<span>🎯 เก็บ ${ceFmt(x.fullScore)} คะแนน</span>` : ''}<span>${x.showReview ? '📖 เปิดเฉลย' : '🙈 ปิดเฉลย'}</span></div>
                         <div class="ce-meta"><span>👥 ส่งแล้ว <b>${uids.length}</b>/${pool.length} คน</span><span>📊 เฉลี่ย <b>${avg == null ? '-' : Math.round(avg) + '%'}</b></span></div>
                         <div class="ce-act">
                             <label class="ce-sw" title="เปิด/ปิดให้นักเรียนสอบ"><input type="checkbox" ${x.isOpen ? 'checked' : ''} onchange="cePatch('${esc(x.id)}',{is_open:this.checked})"><i></i>${x.isOpen ? 'เปิดสอบ' : 'ปิดสอบ'}</label>
                             <label class="ce-sw" title="ให้นักเรียนดูเฉลยหลังสอบ"><input type="checkbox" ${x.showReview ? 'checked' : ''} onchange="cePatch('${esc(x.id)}',{show_review:this.checked})"><i></i>เฉลย</label>
                             <button class="ce-btn" onclick="ceShowResults('${esc(x.id)}')">📊 ผลสอบ</button>
+                            ${rtx ? `<button class="ce-btn" onclick="ceRetakePick('${esc(x.id)}')" title="เลือกนักเรียนที่มีสิทธิ์สอบแก้">👥 ผู้มีสิทธิ์</button>`
+                                : `<button class="ce-btn rt" onclick="ceNewRetake('${esc(x.id)}')" title="เปิดสอบแก้ให้นักเรียนที่คะแนนไม่ถึงเกณฑ์ (จำกัดคะแนนสูงสุด เช่น 70%)">🔁 เปิดสอบแก้</button>`}
                             <button class="ce-btn" onclick="ceEdit('${esc(x.id)}')" title="ตั้งค่าเวลา การเปิด–ปิด และคะแนน">⚙️ ตั้งค่า</button>
                             <button class="ce-btn del" onclick="ceAskDelete('${esc(x.id)}')" title="ลบข้อสอบชุดนี้">🗑️</button>
                         </div></div>`; }).join('')}</div>`
@@ -3596,9 +3699,9 @@
         }
         function ceAskDelete(id) {
             const x = COURSE_EXAMS.find(e => e.id === id); if (!x) return;
-            const n = CE_RESULTS.filter(r => r.examId === id).length;
+            const n = CE_RESULTS.filter(r => r.examId === id).length, rts = ceRetakesOf(id);
             showDlg(`<div class="font-bold text-rose-700"><i class="fa-solid fa-triangle-exclamation mr-1"></i>ลบข้อสอบ “${esc(x.title)}”?</div>
-                <p class="text-xs text-slate-500 leading-relaxed">ข้อสอบทั้ง ${ceCount(x)} ข้อในชุดนี้จะถูกลบ${n ? ` และ<b class="text-rose-600">ผลสอบของนักเรียน ${n} ครั้งจะถูกลบไปด้วย</b>` : ''} กู้คืนไม่ได้ · คลังข้อสอบของหน่วยการเรียนรู้ไม่ได้รับผลกระทบ</p>
+                <p class="text-xs text-slate-500 leading-relaxed">ข้อสอบทั้ง ${ceCount(x)} ข้อในชุดนี้จะถูกลบ${n ? ` และ<b class="text-rose-600">ผลสอบของนักเรียน ${n} ครั้งจะถูกลบไปด้วย</b>` : ''}${rts.length ? ` · <b class="text-rose-600">รอบสอบแก้ ${rts.length} ชุดของข้อสอบนี้จะถูกลบด้วย</b>` : ''} กู้คืนไม่ได้ · คลังข้อสอบของหน่วยการเรียนรู้ไม่ได้รับผลกระทบ</p>
                 <div class="flex gap-2"><button onclick="ceDelete('${esc(id)}')" class="flex-1 py-2 bg-rose-600 hover:bg-rose-700 text-white rounded-lg text-sm font-bold">ยืนยันลบ</button>
                 <button onclick="closeDlg()" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 rounded-lg text-sm">ยกเลิก</button></div>`);
         }
@@ -3611,13 +3714,25 @@
 
         // ---------- หน้าต่างตั้งค่าข้อสอบ (ข้อมูล · เวลา/เปิด–ปิด · คะแนน) — ตัวข้อสอบออกในหน้า "ออกข้อสอบ" ----------
         const ceLocal = t => { if (!t) return ''; const d = new Date(t); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 16); };
-        function ceEdit(id, kind) {
+        // เปิดสอบแก้ของข้อสอบชุดเดิม → สร้างข้อสอบชุดใหม่ที่ผูกกับชุดเดิม (retake_of)
+        function ceNewRetake(pid) {
+            const p = COURSE_EXAMS.find(e => e.id === pid); if (!p) return;
+            if (!CE_RETAKE_OK) { showDlg(`<div class="font-bold text-slate-900">🛠️ ต้องอัปเดตฐานข้อมูลก่อนใช้การสอบแก้</div>
+                <p class="text-xs text-slate-600 leading-relaxed">เปิด Supabase → SQL Editor แล้วรันไฟล์ <code class="px-1 bg-slate-100 rounded">sql/course-exams.sql</code> (รุ่นใหม่) อีกครั้งทั้งไฟล์ จากนั้นรีเฟรชหน้านี้ · ข้อสอบและผลสอบเดิมไม่หาย</p>
+                <button onclick="closeDlg()" class="w-full py-2 bg-indigo-600 text-white rounded-lg text-sm font-bold">ตกลง</button>`); return; }
+            ceEdit(null, p.kind, pid);
+        }
+        function ceEdit(id, kind, retakeOf) {
             const cid = document.getElementById('teacher-course-select')?.value;
-            const x = id ? COURSE_EXAMS.find(e => e.id === id) : { kind: kind || 'midterm', title: '', description: '', questions: [], timeLimit: 60, isOpen: false, openAt: null, closeAt: null, shuffleQuestions: true, shuffleOptions: true, maxAttempts: 1, showReview: false, fullScore: kind === 'final' ? 30 : 20 };
+            const par0 = retakeOf ? COURSE_EXAMS.find(e => e.id === retakeOf) : null;
+            const x = id ? COURSE_EXAMS.find(e => e.id === id) : par0
+                ? { kind: par0.kind, title: 'สอบแก้ ' + par0.title, description: '', questions: [], timeLimit: par0.timeLimit, isOpen: false, openAt: null, closeAt: null, shuffleQuestions: true, shuffleOptions: true, maxAttempts: 1, showReview: false, fullScore: null, retakeOf: par0.id, retakeCap: 70, retakeBelow: 50, courseId: par0.courseId }
+                : { kind: kind || 'midterm', title: '', description: '', questions: [], timeLimit: 60, isOpen: false, openAt: null, closeAt: null, shuffleQuestions: true, shuffleOptions: true, maxAttempts: 1, showReview: false, fullScore: kind === 'final' ? 30 : 20 };
             if (!x) return;
-            const course = coursesData.find(c => c.id === (id ? x.courseId : cid));
+            const rtx = ceIsRetake(x), par = rtx ? ceParent(x) : null;
+            const course = coursesData.find(c => c.id === (id || rtx ? x.courseId : cid));
             if (!course) { showToast('เลือกรายวิชาก่อน', 'warning'); return; }
-            CE.edit = { id, courseId: course.id };
+            CE.edit = { id, courseId: course.id, retakeOf: rtx ? x.retakeOf : null, kind: x.kind };
             const n = ceCount(x), qs = x.questions || [], pts = qs.reduce((t, q) => t + qePtsOf(q), 0);
             const had = id && CE_RESULTS.some(r => r.examId === id);
             let box = document.getElementById('ce-modal');
@@ -3628,10 +3743,18 @@
                 <div class="p-4 space-y-5">
                     ${had ? '<div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-xs">⚠️ มีนักเรียนสอบข้อสอบนี้แล้ว การแก้ไขมีผลกับคนที่สอบหลังจากนี้เท่านั้น (ผลสอบและเฉลยของคนที่ส่งแล้วไม่เปลี่ยน)</div>' : ''}
                     <section><h5>1. ข้อมูลข้อสอบ</h5><div class="ce-f2">
-                        <label>ประเภท<select id="ce-kind"><option value="midterm" ${x.kind === 'midterm' ? 'selected' : ''}>📘 สอบกลางภาค (Midterm)</option><option value="final" ${x.kind === 'final' ? 'selected' : ''}>📕 สอบปลายภาค (Final)</option></select></label>
+                        <label>ประเภท<select id="ce-kind" ${rtx ? 'disabled title="สอบแก้ใช้ประเภทเดียวกับข้อสอบชุดเดิม"' : ''}><option value="midterm" ${x.kind === 'midterm' ? 'selected' : ''}>📘 สอบกลางภาค (Midterm)</option><option value="final" ${x.kind === 'final' ? 'selected' : ''}>📕 สอบปลายภาค (Final)</option></select></label>
                         <label>ชื่อข้อสอบ<input id="ce-title" required maxlength="120" value="${esc(x.title)}" placeholder="เช่น สอบกลางภาค ${esc(course.code)} ภาค ${esc(course.semester || '1')}/${esc(course.year || '')}"></label>
                         <label class="ce-span">คำชี้แจง (ไม่บังคับ)<textarea id="ce-desc" rows="2" maxlength="600" placeholder="เช่น ห้ามใช้อุปกรณ์อื่น อ่านโจทย์ให้ครบก่อนตอบ">${esc(x.description)}</textarea></label>
                     </div></section>
+                    ${rtx ? `<section class="ce-rt-sec"><h5>🔁 การสอบแก้ <small>แก้คะแนน “${esc(par ? par.title : '')}”</small></h5><div class="ce-f2">
+                        <label>คะแนนสูงสุดที่ได้จากการสอบแก้ (%)<input id="ce-rtcap" type="number" min="1" max="100" step="1" value="${ceFmt(x.retakeCap ?? 70)}" required></label>
+                        <div class="text-xs text-slate-500 self-end pb-2">คะแนนที่ใช้ = ค่าที่มากกว่าระหว่าง <b>คะแนนเดิม</b> กับ <b>คะแนนสอบแก้ (ไม่เกินเพดานนี้)</b> — ไม่มีใครได้คะแนนลดลง</div>
+                        <label class="ce-chk ce-span"><input id="ce-rtauto" type="checkbox" ${x.retakeBelow != null ? 'checked' : ''} onchange="document.getElementById('ce-rtbelow').disabled=!this.checked">
+                            <span>ให้สิทธิ์อัตโนมัติกับนักเรียนที่คะแนนเดิม <b>ต่ำกว่า</b> <input id="ce-rtbelow" type="number" min="1" max="100" step="1" value="${ceFmt(x.retakeBelow ?? 50)}" ${x.retakeBelow != null ? '' : 'disabled'} class="ce-inl">%</span></label>
+                        <div class="text-xs text-slate-500 ce-span">นอกจากนี้ครูเลือกรายชื่อเพิ่มได้ (เช่น คนที่ขาดสอบ) ด้วยปุ่ม “👥 ผู้มีสิทธิ์” บนการ์ด · นักเรียนที่ไม่มีสิทธิ์จะไม่เห็นข้อสอบสอบแก้</div>
+                        ${!id && par && (par.questions || []).length ? `<label class="ce-chk ce-span"><input id="ce-rtcopy" type="checkbox" checked> <span>คัดลอกข้อสอบจากชุดเดิม (${(par.questions || []).length} ข้อ) มาใช้ — แก้ไข/สลับข้อได้ภายหลัง · ถ้าไม่เลือก ครูออกข้อสอบชุดใหม่เอง</span></label>` : ''}
+                    </div></section>` : ''}
                     <section><h5>2. ข้อสอบ <small>ครูออกข้อสอบเองในชุดนี้ (ไม่ดึงจากคลังข้อสอบรายหน่วย)</small></h5>
                         ${id ? `<div class="ce-qz static ${n ? '' : 'empty'}"><span>📝</span><div><b>${n ? `${n} ข้อ · ${ceFmt(pts)} คะแนน` : 'ยังไม่มีข้อสอบ'}</b><small>ปรนัย · อัตนัย (เติมคำ) · เขียนโค้ด Python พร้อม Test Case · กำหนดคะแนนและระดับความยากรายข้อได้</small></div>
                             <button type="button" class="ce-btn" onclick="ceSave(true)">${n ? 'บันทึกแล้วไปแก้ข้อสอบ ›' : 'บันทึกแล้วไปออกข้อสอบ ›'}</button></div>`
@@ -3644,8 +3767,9 @@
                         <label class="ce-chk ce-span"><input id="ce-isopen" type="checkbox" ${x.isOpen ? 'checked' : ''} ${n ? '' : 'disabled'}> <span><b>เปิดให้นักเรียนสอบ</b>${n ? '' : ' <i class="text-rose-600 not-italic">(ออกข้อสอบก่อนจึงเปิดสอบได้)</i>'} — ถ้ากำหนดเวลาไว้ นักเรียนเข้าสอบได้เฉพาะในช่วงเวลานั้น (คนที่เริ่มสอบใกล้เวลาปิดจะมีเวลาถึงเวลาปิดเท่านั้น)</span></label>
                     </div></section>
                     <section><h5>4. การให้คะแนนและการแสดงผล</h5><div class="ce-f2">
-                        <label>คะแนนเต็มที่ใช้เก็บ (ไม่บังคับ)<input id="ce-full" type="number" min="1" max="1000" step="0.5" value="${x.fullScore ?? ''}" placeholder="เช่น 20 (เว้นว่าง = ใช้คะแนนดิบ)"></label>
-                        <div class="text-xs text-slate-500 self-end pb-2">ระบบแปลงคะแนนดิบเป็นสัดส่วนของคะแนนเต็มนี้ เช่น ได้ 30/40 คะแนน เก็บ 20 → 15 คะแนน</div>
+                        ${rtx ? `<div class="text-xs text-slate-500 ce-span">คะแนนเก็บใช้คะแนนเต็มของข้อสอบชุดเดิม${par && par.fullScore ? ` (${ceFmt(par.fullScore)} คะแนน)` : ''} เช่น สอบแก้ได้ 70% → ${par && par.fullScore ? ceFmt(par.fullScore * 0.7) : '70% ของคะแนนเต็ม'}</div><input id="ce-full" type="hidden" value="">`
+                        : `<label>คะแนนเต็มที่ใช้เก็บ (ไม่บังคับ)<input id="ce-full" type="number" min="1" max="1000" step="0.5" value="${x.fullScore ?? ''}" placeholder="เช่น 20 (เว้นว่าง = ใช้คะแนนดิบ)"></label>
+                        <div class="text-xs text-slate-500 self-end pb-2">ระบบแปลงคะแนนดิบเป็นสัดส่วนของคะแนนเต็มนี้ เช่น ได้ 30/40 คะแนน เก็บ 20 → 15 คะแนน</div>`}
                         <label class="ce-chk"><input id="ce-shq" type="checkbox" ${x.shuffleQuestions ? 'checked' : ''}> สุ่มลำดับข้อ</label>
                         <label class="ce-chk"><input id="ce-sho" type="checkbox" ${x.shuffleOptions ? 'checked' : ''}> สุ่มลำดับตัวเลือก</label>
                         <label class="ce-chk ce-span"><input id="ce-rev" type="checkbox" ${x.showReview ? 'checked' : ''}> ให้นักเรียนดูเฉลยหลังส่งข้อสอบ (แนะนำให้เปิดหลังทุกคนสอบเสร็จ)</label>
@@ -3661,16 +3785,30 @@
             const openAt = v('ce-open').value ? new Date(v('ce-open').value).toISOString() : null, closeAt = v('ce-close').value ? new Date(v('ce-close').value).toISOString() : null;
             if (openAt && closeAt && Date.parse(closeAt) <= Date.parse(openAt)) { showToast('เวลาปิดสอบต้องอยู่หลังเวลาเปิดสอบ', 'warning'); return; }
             const full = v('ce-full').value ? +v('ce-full').value : null;
-            const row = { id: E.id || ('cx_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6)), course_id: E.courseId, kind: v('ce-kind').value, title: v('ce-title').value.trim(), description: v('ce-desc').value.trim(),
+            const row = { id: E.id || ('cx_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6)), course_id: E.courseId, kind: E.retakeOf ? E.kind : v('ce-kind').value, title: v('ce-title').value.trim(), description: v('ce-desc').value.trim(),
                 time_limit_minutes: Math.min(240, Math.max(5, +v('ce-time').value || 60)), is_open: !v('ce-isopen').disabled && v('ce-isopen').checked, open_at: openAt, close_at: closeAt,
                 shuffle_questions: v('ce-shq').checked, shuffle_options: v('ce-sho').checked, max_attempts: +v('ce-max').value || 1, show_review: v('ce-rev').checked, full_score: full && full > 0 ? full : null };
             if (!row.title) { showToast('ใส่ชื่อข้อสอบ', 'warning'); v('ce-title').focus(); return; }
+            let copyFrom = null;
+            if (E.retakeOf) {   // ส่งคอลัมน์สอบแก้เฉพาะรอบสอบแก้ (ข้อสอบปกติใช้ได้แม้ยังไม่ได้รัน SQL รุ่นใหม่)
+                const cap = +v('ce-rtcap').value, below = v('ce-rtauto').checked ? +v('ce-rtbelow').value : null;
+                if (!(cap > 0 && cap <= 100)) { showToast('เพดานคะแนนสอบแก้ต้องอยู่ระหว่าง 1–100%', 'warning'); v('ce-rtcap').focus(); return; }
+                if (below != null && !(below > 0 && below <= 100)) { showToast('เกณฑ์สิทธิ์สอบแก้ต้องอยู่ระหว่าง 1–100%', 'warning'); v('ce-rtbelow').focus(); return; }
+                Object.assign(row, { retake_of: E.retakeOf, retake_cap: cap, retake_below: below, full_score: null });
+                if (!E.id && v('ce-rtcopy')?.checked) copyFrom = COURSE_EXAMS.find(e => e.id === E.retakeOf);
+            }
             const btn = v('ce-save'); if (btn) btn.disabled = true;
             const r = await sb.from('course_exams').upsert(row);
             if (btn) btn.disabled = false;
             if (r.error) { dbErr(r.error); return; }
+            if (copyFrom && (copyFrom.questions || []).length) {
+                // คัดลอกข้อสอบชุดเดิม (ใช้ id ใหม่ เพื่อไม่ให้ชนกันระหว่างชุด)
+                const qs = copyFrom.questions.map((q, i) => ({ ...JSON.parse(JSON.stringify(q)), id: 'q' + Date.now().toString(36) + i.toString(36) + Math.random().toString(36).slice(2, 5) }));
+                if (!(await ceSaveQuestions(row.id, qs))) { showToast('สร้างรอบสอบแก้แล้ว แต่คัดลอกข้อสอบไม่สำเร็จ — ออกข้อสอบเองได้', 'warning'); copyFrom = null; }
+            }
             ceClose();
             await loadCourseExams(); ceTeacherRender();
+            if (copyFrom && !E.id) { showToast('สร้างรอบสอบแก้และคัดลอกข้อสอบแล้ว — ตรวจรายชื่อผู้มีสิทธิ์ แล้วเปิดสอบได้เลย', 'success'); ceRetakePick(row.id); return; }
             // กำลังเปิดหน้าออกข้อสอบของชุดนี้อยู่ (กด "ตั้งค่าการสอบ") → อัปเดตชื่อและสถานะเปิดสอบ
             if (qeIsCourse() && activeUnitForModal.id === row.id) {
                 const K = CE_KIND[row.kind]; activeUnitForModal.title = `${K[2]} ${K[0]} · ${row.title}`; activeUnitForModal.isPreOpen = row.is_open;
@@ -3679,6 +3817,66 @@
             if (!E.id || toQuestions === true) { if (!E.id) showToast('สร้างข้อสอบแล้ว — เริ่มออกข้อสอบได้เลย', 'success'); ceOpenQuestions(row.id); return; }
             showToast('บันทึกการตั้งค่าแล้ว', 'success');
         }
+        // ---------- ครู: เลือกนักเรียนที่มีสิทธิ์สอบแก้ ----------
+        function ceRetakePick(id) {
+            const x = COURSE_EXAMS.find(e => e.id === id), p = ceParent(x); if (!x || !p) return;
+            const pool = (courseConfigured(p.courseId) ? courseStudents(p.courseId) : studentsData).slice()
+                .sort((a, b) => String(a.class + '/' + a.room).localeCompare(String(b.class + '/' + b.room), 'th', { numeric: true }) || (+a.number || 0) - (+b.number || 0));
+            CE.pick = { id, sel: new Set(CE_RETAKE.filter(r => r.examId === id).map(r => r.uid)) };
+            const rows = pool.map(s => { const b = ceBest(p.id, s.uid), pc = b ? cePct(b) : null, auto = x.retakeBelow != null && pc != null && pc < x.retakeBelow;
+                return `<label class="ce-pk-row ${auto ? 'auto' : ''}" data-room="${esc(s.class + '/' + s.room)}" data-pct="${pc == null ? '' : pc}">
+                    <input type="checkbox" value="${esc(s.uid)}" ${CE.pick.sel.has(s.uid) || auto ? 'checked' : ''} ${auto ? 'disabled' : ''} onchange="ceRetakeTick(this)">
+                    <span class="ce-pk-n">${esc(s.class)}/${esc(s.room)} #${esc(s.number)} ${esc(s.firstname)} ${esc(s.lastname)}</span>
+                    <span class="ce-pk-s ${pc == null ? 'miss' : pc < 50 ? 'low' : ''}">${pc == null ? 'ขาดสอบ' : Math.round(pc) + '%'}</span>
+                    ${auto ? '<em>อัตโนมัติ</em>' : ''}</label>`; }).join('');
+            const rooms = [...new Set(pool.map(s => s.class + '/' + s.room))];
+            let box = document.getElementById('ce-modal');
+            if (!box) { box = document.createElement('div'); box.id = 'ce-modal'; box.className = 'fixed inset-0 z-[60] bg-black/60 overflow-y-auto p-3 sm:p-4'; document.body.appendChild(box); }
+            box.innerHTML = `<div class="bg-white rounded-2xl w-full max-w-xl mx-auto my-4 shadow-2xl">
+                <div class="p-4 border-b border-slate-200 flex items-start justify-between gap-3"><div><div class="font-game text-lg text-slate-900">👥 ผู้มีสิทธิ์สอบแก้</div>
+                    <div class="text-xs text-slate-500">${esc(x.title)} · คะแนนเดิมจาก “${esc(p.title)}”</div></div>
+                    <button type="button" onclick="ceClose()" class="px-3 py-1 text-xs font-bold bg-slate-100 hover:bg-slate-200 rounded-lg">ปิด ✕</button></div>
+                <div class="p-4 space-y-3">
+                    <div class="text-xs text-slate-600 leading-relaxed">${x.retakeBelow != null ? `นักเรียนที่คะแนนเดิม <b>ต่ำกว่า ${ceFmt(x.retakeBelow)}%</b> มีสิทธิ์อัตโนมัติ (ติ๊กไว้ให้แล้ว) · ` : ''}ติ๊กเพิ่มเพื่อให้สิทธิ์รายคน เช่น คนที่ขาดสอบ</div>
+                    <div class="flex flex-wrap gap-2 items-center">
+                        ${rooms.length > 1 ? `<label class="tp-filter"><span>🏫</span><select onchange="ceRetakeFilter(this.value)"><option value="ALL">ทุกห้อง</option>${rooms.map(r => `<option value="${esc(r)}">${esc(r)}</option>`).join('')}</select></label>` : ''}
+                        <button type="button" class="ce-mini" onclick="ceRetakeQuick('miss')">＋ คนที่ขาดสอบ</button>
+                        <button type="button" class="ce-mini" onclick="ceRetakeQuick('low')">＋ คะแนน &lt; 50%</button>
+                        <button type="button" class="ce-mini" onclick="ceRetakeQuick('none')">ล้างที่เลือก</button>
+                        <span id="ce-pk-count" class="ml-auto text-xs font-bold text-slate-600"></span></div>
+                    <div class="ce-pk-list custom-scrollbar">${rows || '<div class="text-xs text-slate-400 p-4 text-center">ยังไม่มีนักเรียนในรายวิชานี้</div>'}</div>
+                </div>
+                <div class="p-4 border-t border-slate-200 flex gap-2 justify-end"><button type="button" onclick="ceClose()" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 rounded-xl text-sm">ยกเลิก</button>
+                    <button type="button" id="ce-pk-save" onclick="ceRetakeSave()" class="px-5 py-2 bg-rose-600 hover:bg-rose-700 text-white rounded-xl text-sm font-bold">💾 บันทึกรายชื่อ</button></div></div>`;
+            ceRetakeCount();
+        }
+        function ceRetakeTick(el) { if (!CE.pick) return; el.checked ? CE.pick.sel.add(el.value) : CE.pick.sel.delete(el.value); ceRetakeCount(); }
+        function ceRetakeCount() {
+            const n = document.querySelectorAll('#ce-modal .ce-pk-row input:checked').length, el = document.getElementById('ce-pk-count');
+            if (el) el.textContent = `มีสิทธิ์ ${n} คน`;
+        }
+        function ceRetakeFilter(room) { document.querySelectorAll('#ce-modal .ce-pk-row').forEach(r => { r.style.display = room === 'ALL' || r.dataset.room === room ? '' : 'none'; }); }
+        function ceRetakeQuick(k) {
+            document.querySelectorAll('#ce-modal .ce-pk-row').forEach(r => { if (r.style.display === 'none') return; const i = r.querySelector('input'); if (i.disabled) return;
+                const pc = r.dataset.pct === '' ? null : +r.dataset.pct;
+                if (k === 'none') i.checked = false; else if (k === 'miss' ? pc == null : pc != null && pc < 50) i.checked = true;
+                i.checked ? CE.pick.sel.add(i.value) : CE.pick.sel.delete(i.value); });
+            ceRetakeCount();
+        }
+        async function ceRetakeSave() {
+            const P = CE.pick; if (!P) return;
+            const old = new Set(CE_RETAKE.filter(r => r.examId === P.id).map(r => r.uid));
+            const add = [...P.sel].filter(u => !old.has(u)), del = [...old].filter(u => !P.sel.has(u));
+            const btn = document.getElementById('ce-pk-save'); if (btn) btn.disabled = true;
+            let err = null;
+            if (del.length) { const r = await sb.from('course_exam_retake_students').delete().eq('exam_id', P.id).in('user_id', del); err = err || r.error; }
+            if (add.length) { const r = await sb.from('course_exam_retake_students').upsert(add.map(u => ({ exam_id: P.id, user_id: u }))); err = err || r.error; }
+            if (btn) btn.disabled = false;
+            if (err) { dbErr(err); return; }
+            ceClose(); await loadCourseExams(); ceTeacherRender();
+            showToast(`บันทึกรายชื่อผู้มีสิทธิ์สอบแก้แล้ว (เพิ่ม ${add.length} · ลบ ${del.length})`, 'success');
+        }
+
         // ---------- ผลสอบรายชุด (ครู) ----------
         // [[tag (escape แล้ว), %, จำนวนข้อ], ...] เรียงจาก % ต่ำ → สูง
         function ceTagStats(results) {
@@ -3686,11 +3884,34 @@
             results.forEach(r => (r.answers || []).forEach(a => { const k = a.tag || 'ทั่วไป', b = T[k] = T[k] || [0, 0, new Set()]; b[0] += a.points || 0; b[1] += a.maxPoints || 0; b[2].add(a.questionId); }));
             return Object.entries(T).filter(([, b]) => b[1] > 0).map(([k, b]) => [k, b[0] / b[1] * 100, b[2].size]).sort((a, b) => a[1] - b[1]);
         }
+        // ---------- นักเรียน: วิเคราะห์คะแนนรายหัวข้อของตัวเอง (ชี้จุดที่ควรทบทวน / สอนซ่อมเสริม) ----------
+        // เรียงตามลำดับข้อในข้อสอบ (หน่วยที่ 1, 2, 3 ...) · tag มาจาก cleanResult (escape แล้ว)
+        function ceMyTags(r) {
+            const T = new Map();
+            (r && r.answers || []).forEach(a => { const k = a.tag || 'ทั่วไป', b = T.get(k) || [0, 0, 0]; b[0] += a.points || 0; b[1] += a.maxPoints || 0; b[2]++; T.set(k, b); });
+            return [...T].filter(([, b]) => b[1] > 0).map(([k, b]) => ({ tag: k, pct: b[0] / b[1] * 100, n: b[2], got: b[0], max: b[1] }));
+        }
+        const ceLv = p => p < 50 ? ['low', 'ควรทบทวน', '#be123c'] : p < 70 ? ['mid', 'ควรฝึกเพิ่ม', '#b45309'] : ['', 'ดี', '#047857'];
+        function ceMyTagsHTML(r, compact) {
+            const t = ceMyTags(r); if (!t.length) return '';
+            const weak = t.filter(x => x.pct < 50).sort((a, b) => a.pct - b.pct);
+            const tip = weak.length ? `<div class="ce-tip bad">📌 ควรทบทวน: ${weak.map(x => `<b>${x.tag}</b> (${Math.round(x.pct)}%)`).join(', ')}</div>`
+                : t.some(x => x.pct < 70) ? `<div class="ce-tip mid">👍 ไม่มีหัวข้อต่ำกว่า 50% ฝึกเพิ่มในหัวข้อสีส้มจะดียิ่งขึ้น</div>` : `<div class="ce-tip ok">🌟 ทำได้ดีทุกหัวข้อ</div>`;
+            return `<div class="ce-mytags ${compact ? 'compact' : ''}"><div class="ce-mt-h">🎯 วิเคราะห์คะแนนรายหัวข้อ <small>(จุดที่ควรทบทวน)</small></div>
+                <div class="ce-mt-list">${t.map(x => { const L = ceLv(x.pct), p = Math.round(x.pct);
+                    return `<div class="ce-mt"><div class="ce-mt-r"><span class="ce-mt-n">${x.tag} <small>(${x.n} ข้อ)</small></span><b style="color:${L[2]}">${p}%</b></div>
+                        <div class="ce-ubar"><i class="${L[0]}" style="width:${p}%"></i></div><div class="ce-mt-s"><span>ได้ ${ceFmt(x.got)}/${ceFmt(x.max)} คะแนน</span><span style="color:${L[2]}">${L[1]}</span></div></div>`; }).join('')}</div>${tip}</div>`;
+        }
         function ceRows(x, room) {
-            const pool = courseConfigured(x.courseId) ? courseStudents(x.courseId) : studentsData;
+            const base = courseConfigured(x.courseId) ? courseStudents(x.courseId) : studentsData;
+            // รอบสอบแก้: นับเฉพาะผู้มีสิทธิ์ · ชุดเดิมที่มีรอบสอบแก้: รวมคนที่ขาดสอบแต่มาสอบแก้ (best = null) และคำนวณคะแนนที่ใช้ (fin)
+            const pool = ceIsRetake(x) ? base.filter(s => ceRetakeEligible(x, s.uid)) : base;
+            const rtIds = ceIsRetake(x) ? [] : ceRetakesOf(x.id).map(t => t.id);
             const inRoom = s => room === 'ALL' || `${s.class}/${s.room}` === room;
-            const done = [...new Set(CE_RESULTS.filter(r => r.examId === x.id).map(r => r.uid))].map(uid => ({ uid, best: ceBest(x.id, uid), n: ceAttempts(x.id, uid).length, s: studentsData.find(s => s.uid === uid) }))
-                .filter(o => !o.s || inRoom(o.s)).sort((a, b) => cePct(b.best) - cePct(a.best));
+            const key = o => o.fin ? o.fin.used : o.best ? cePct(o.best) : -1;
+            const done = [...new Set(CE_RESULTS.filter(r => r.examId === x.id || rtIds.includes(r.examId)).map(r => r.uid))]
+                .map(uid => ({ uid, best: ceBest(x.id, uid), n: ceAttempts(x.id, uid).length, s: studentsData.find(s => s.uid === uid), fin: rtIds.length ? ceFinal(x.id, uid) : null }))
+                .filter(o => !o.s || inRoom(o.s)).sort((a, b) => key(b) - key(a));
             const missing = pool.filter(s => inRoom(s) && !done.some(o => o.uid === s.uid)).sort((a, b) => String(a.class + a.room).localeCompare(String(b.class + b.room), 'th', { numeric: true }) || (+a.number || 0) - (+b.number || 0));
             return { pool, done, missing };
         }
@@ -3699,12 +3920,14 @@
             if (CE.sel !== id) { CE.sel = id; CE.room = 'ALL'; document.querySelectorAll('#ce-teacher .ce-card').forEach(c => c.classList.toggle('sel', c.dataset.id === id)); }
             const all = ceRows(x, 'ALL'), rooms = [...new Set(all.pool.concat(all.done.map(o => o.s).filter(Boolean)).map(s => `${s.class}/${s.room}`))].sort((a, b) => a.localeCompare(b, 'th', { numeric: true }));
             if (!rooms.includes(CE.room)) CE.room = 'ALL';
-            const { done, missing } = ceRows(x, CE.room), ps = done.map(o => cePct(o.best));
+            const { done, missing } = ceRows(x, CE.room), took = done.filter(o => o.best), ps = took.map(o => cePct(o.best));
+            const hasRt = !ceIsRetake(x) && ceRetakesOf(x.id).length > 0, rtx = ceIsRetake(x), cap = x.retakeCap ?? 70;
             const mean = ps.length ? ps.reduce((a, b) => a + b, 0) / ps.length : null, sd = ps.length > 1 ? Math.sqrt(ps.reduce((t, p) => t + (p - mean) ** 2, 0) / (ps.length - 1)) : null;
             const pass = ps.filter(p => p >= 50).length;
             // รายหัวข้อย่อย (tag ที่ครูกำหนดในแต่ละข้อ): % คะแนนที่ได้ / คะแนนเต็มของข้อในหัวข้อนั้น — เรียงจากต่ำไปสูง
-            const tags = ceTagStats(done.map(o => o.best));
+            const tags = ceTagStats(took.map(o => o.best));
             const K = CE_KIND[x.kind];
+            const usedPs = hasRt ? done.filter(o => o.fin).map(o => o.fin.used) : [], usedMean = usedPs.length ? usedPs.reduce((a, b) => a + b, 0) / usedPs.length : null;
             const tile = (ic, l, v, sub) => `<div class="ce-kpi"><span>${ic}</span><div><small>${l}</small><b>${v}</b>${sub ? `<em>${sub}</em>` : ''}</div></div>`;
             el.innerHTML = `<div class="tp-card ce-res" id="ce-res-card"><div class="tp-card-h"><div class="tp-tab-title"><span>📊</span><h3>ผลสอบ: ${esc(x.title)}</h3><b>${K[0]}</b></div>
                     <div class="tp-tools"><label class="tp-filter"><span>🏫</span><select onchange="CE.room=this.value;ceShowResults('${esc(id)}',true)"><option value="ALL">ทุกห้อง</option>${rooms.map(r => `<option value="${esc(r)}" ${CE.room === r ? 'selected' : ''}>${esc(r)}</option>`).join('')}</select></label>
@@ -3712,17 +3935,22 @@
                 <div class="ce-kpis">${tile('👥', 'ส่งแล้ว', `${done.length}<small>/${done.length + missing.length}</small>`, missing.length ? `ยังไม่ส่ง ${missing.length} คน` : 'ครบทุกคน')}
                     ${tile('📊', 'เฉลี่ย', mean == null ? '-' : Math.round(mean) + '%', sd == null ? '' : 'SD ' + sd.toFixed(1))}
                     ${tile('🏆', 'สูงสุด', ps.length ? Math.round(Math.max(...ps)) + '%' : '-')}${tile('📉', 'ต่ำสุด', ps.length ? Math.round(Math.min(...ps)) + '%' : '-')}
-                    ${tile('✅', 'ได้ ≥ 50%', ps.length ? `${pass}<small> คน</small>` : '-', ps.length ? Math.round(pass / ps.length * 100) + '% ของผู้สอบ' : '')}</div>
+                    ${tile('✅', 'ได้ ≥ 50%', ps.length ? `${pass}<small> คน</small>` : '-', ps.length ? Math.round(pass / ps.length * 100) + '% ของผู้สอบ' : '')}
+                    ${hasRt ? tile('🔁', 'เฉลี่ยหลังสอบแก้', usedMean == null ? '-' : Math.round(usedMean) + '%', `ใช้คะแนนสอบแก้ ${done.filter(o => o.fin && o.fin.fromRetake).length} คน`) : ''}</div>
+                ${rtx ? `<div class="ce-rt-of mt-2">🔁 รอบสอบแก้ของ “${esc(ceParent(x)?.title || '-')}” · คะแนนที่ใช้ไม่เกิน <b>${ceFmt(cap)}%</b> · สถิติด้านบนเป็นคะแนนดิบของรอบนี้ — ดูคะแนนที่ใช้จริงได้ที่ผลสอบของชุดเดิม</div>` : ''}
                 ${done.length ? `<div class="grid lg:grid-cols-2 gap-4 mt-3">
                     <div><h5 class="ce-h5">📈 การกระจายคะแนน (%)</h5><div class="relative h-56"><canvas id="ce-hist"></canvas></div></div>
                     <div><h5 class="ce-h5">🎯 คะแนนเฉลี่ยรายหัวข้อ (ชี้จุดที่ควรสอนซ่อมเสริม)</h5><div class="space-y-2 max-h-56 overflow-y-auto custom-scrollbar pr-1">${tags.map(([tag, p, n]) => {
                         return `<div><div class="flex justify-between text-xs"><span class="truncate pr-2">${tag} <small class="text-slate-400">(${n} ข้อ)</small></span><b class="${p < 50 ? 'text-rose-600' : p < 70 ? 'text-amber-600' : 'text-emerald-600'}">${Math.round(p)}%</b></div><div class="ce-ubar"><i class="${p < 50 ? 'low' : p < 70 ? 'mid' : ''}" style="width:${Math.round(p)}%"></i></div></div>`; }).join('') || '<div class="text-xs text-slate-400">-</div>'}</div></div></div>` : ''}
-                <h5 class="ce-h5 mt-4">🧑‍🎓 คะแนนรายบุคคล <small>${x.maxAttempts > 1 ? 'ใช้ครั้งที่ได้คะแนนสูงสุด' : ''}</small></h5>
-                ${done.length ? `<div class="overflow-x-auto"><table class="ce-tbl"><thead><tr><th>#</th><th>รหัส</th><th>ชื่อ-นามสกุล</th><th>ห้อง</th><th>เลขที่</th><th>คะแนน</th><th>%</th>${x.fullScore ? `<th>คิดเป็น /${ceFmt(x.fullScore)}</th>` : ''}<th>เวลา</th><th>สลับจอ</th><th>ครั้ง</th><th></th></tr></thead><tbody>
-                    ${done.map((o, i) => { const r = o.best, p = cePct(r); return `<tr><td>${i + 1}</td><td>${r.studentId}</td><td class="text-left">${r.studentName}${r.late ? ' <span class="text-[10px] text-rose-600">(ส่งช้า)</span>' : ''}</td><td>${r.studentClass}</td><td>${r.studentNumber}</td>
-                        <td><b>${ceFmt(r.score)}</b>/${ceFmt(r.total)}</td><td class="${p < 50 ? 'text-rose-600 font-bold' : ''}">${Math.round(p)}%</td>${x.fullScore ? `<td><b>${ceFmt(ceScaled(x, r))}</b></td>` : ''}<td>${ceDur(r.timeTaken)}</td>
-                        <td class="${r.tabSwitchCount >= 3 ? 'text-rose-600 font-bold' : ''}">${r.tabSwitchCount}</td><td>${o.n}</td>
-                        <td class="whitespace-nowrap"><button class="ce-mini" onclick="openCourseReview('${r.rid}')">📖 คำตอบ</button><button class="ce-mini del" onclick="ceAskReset('${r.rid}')" title="ลบผลสอบครั้งนี้ เพื่อให้นักเรียนสอบใหม่">↺</button></td></tr>`; }).join('')}</tbody></table></div>`
+                <h5 class="ce-h5 mt-4">🧑‍🎓 คะแนนรายบุคคล <small>${x.maxAttempts > 1 ? 'ใช้ครั้งที่ได้คะแนนสูงสุด' : ''}${hasRt ? ` · คะแนนที่ใช้ = max(คะแนนเดิม, สอบแก้ไม่เกินเพดาน)` : ''}</small></h5>
+                ${done.length ? `<div class="overflow-x-auto"><table class="ce-tbl"><thead><tr><th>#</th><th>รหัส</th><th>ชื่อ-นามสกุล</th><th>ห้อง</th><th>เลขที่</th><th>คะแนน</th><th>%</th>${hasRt ? '<th>สอบแก้ (%)</th><th>ใช้ (%)</th>' : ''}${rtx ? '<th>ใช้ (%)</th>' : ''}${x.fullScore ? `<th>คิดเป็น /${ceFmt(x.fullScore)}</th>` : ''}<th>เวลา</th><th>สลับจอ</th><th>ครั้ง</th><th></th></tr></thead><tbody>
+                    ${done.map((o, i) => { const r = o.best, f = o.fin, id0 = r || (f && f.rt), p = r ? cePct(r) : null;
+                        const rtCell = hasRt ? `<td>${f && f.rt ? `${Math.round(f.rtPct)}%${f.rtPct > (f.rtExam.retakeCap ?? 70) ? ` <small class="text-slate-400">→${ceFmt(f.rtExam.retakeCap ?? 70)}</small>` : ''}` : '-'}</td><td class="${f && f.fromRetake ? 'text-emerald-700 font-bold' : ''}">${f ? Math.round(f.used * 10) / 10 + '%' : '-'}</td>` : '';
+                        const usedScaled = f ? ceUsedScaled(x, f) : r ? ceScaled(x, r) : null;
+                        return `<tr><td>${i + 1}</td><td>${id0.studentId}</td><td class="text-left">${id0.studentName}${r && r.late ? ' <span class="text-[10px] text-rose-600">(ส่งช้า)</span>' : ''}</td><td>${id0.studentClass}</td><td>${id0.studentNumber}</td>
+                        ${r ? `<td><b>${ceFmt(r.score)}</b>/${ceFmt(r.total)}</td><td class="${p < 50 ? 'text-rose-600 font-bold' : ''}">${Math.round(p)}%</td>` : '<td colspan="2" class="text-slate-400">ขาดสอบ</td>'}${rtCell}${rtx ? `<td><b>${ceFmt(Math.round(Math.min(p, cap) * 10) / 10)}%</b></td>` : ''}${x.fullScore ? `<td><b>${usedScaled == null ? '-' : ceFmt(usedScaled)}</b></td>` : ''}<td>${r ? ceDur(r.timeTaken) : '-'}</td>
+                        <td class="${r && r.tabSwitchCount >= 3 ? 'text-rose-600 font-bold' : ''}">${r ? r.tabSwitchCount : '-'}</td><td>${o.n}</td>
+                        <td class="whitespace-nowrap">${r ? `<button class="ce-mini" onclick="openCourseReview('${r.rid}')">📖 คำตอบ</button><button class="ce-mini del" onclick="ceAskReset('${r.rid}')" title="ลบผลสอบครั้งนี้ เพื่อให้นักเรียนสอบใหม่">↺</button>` : ''}</td></tr>`; }).join('')}</tbody></table></div>`
                 : '<div class="text-sm text-slate-400 py-4 text-center">ยังไม่มีนักเรียนส่งข้อสอบ</div>'}
                 ${missing.length ? `<h5 class="ce-h5 mt-4">⏳ ยังไม่ส่ง (${missing.length} คน)</h5><div class="flex flex-wrap gap-1.5">${missing.map(s => `<span class="ce-chip">${esc(s.class)}/${esc(s.room)} #${esc(s.number)} ${esc(s.firstname)} ${esc(s.lastname)}</span>`).join('')}</div>` : ''}</div>`;
             if (CE.chart) { CE.chart.destroy(); CE.chart = null; }
@@ -3751,12 +3979,16 @@
             if (typeof XLSX === 'undefined') { showToast('โหลดไลบรารี Excel ไม่สำเร็จ', 'error'); return; }
             const un = v => String(v ?? '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&');
             const { done, missing } = ceRows(x, CE.room);
-            const tagStats = ceTagStats(done.map(o => o.best)), tags = tagStats.map(t => t[0]);
-            const rows = done.map((o, i) => { const r = o.best, row = { 'อันดับ': i + 1, 'รหัสนักเรียน': un(r.studentId), 'ชื่อ-นามสกุล': un(r.studentName), 'ชั้น/ห้อง': un(r.studentClass), 'เลขที่': un(r.studentNumber),
-                'คะแนนดิบ': +ceFmt(r.score), 'คะแนนเต็ม (ดิบ)': +ceFmt(r.total), 'ร้อยละ': Math.round(cePct(r) * 10) / 10 };
-                if (x.fullScore) row[`คะแนนที่ได้ (เต็ม ${ceFmt(x.fullScore)})`] = +ceFmt(ceScaled(x, r));
-                tags.forEach(tg => { const as = (r.answers || []).filter(a => (a.tag || 'ทั่วไป') === tg), mx = as.reduce((t, a) => t + (a.maxPoints || 0), 0); row[un(tg) + ' (%)'] = mx ? Math.round(as.reduce((t, a) => t + (a.points || 0), 0) / mx * 1000) / 10 : ''; });
-                return Object.assign(row, { 'เวลาที่ใช้ (นาที)': Math.round(r.timeTaken / 6) / 10, 'สลับหน้าจอ (ครั้ง)': r.tabSwitchCount, 'จำนวนครั้งที่สอบ': o.n, 'ส่งช้า': r.late ? 'ใช่' : '', 'ส่งเมื่อ': new Date(r.timestamp).toLocaleString('th-TH') }); });
+            const tagStats = ceTagStats(done.filter(o => o.best).map(o => o.best)), tags = tagStats.map(t => t[0]);
+            const hasRt = !ceIsRetake(x) && ceRetakesOf(x.id).length > 0, rtx = ceIsRetake(x), cap = x.retakeCap ?? 70, r1 = v => Math.round(v * 10) / 10;
+            const rows = done.map((o, i) => { const r = o.best, f = o.fin, id0 = r || (f && f.rt);
+                const row = { 'อันดับ': i + 1, 'รหัสนักเรียน': un(id0.studentId), 'ชื่อ-นามสกุล': un(id0.studentName), 'ชั้น/ห้อง': un(id0.studentClass), 'เลขที่': un(id0.studentNumber),
+                    'คะแนนดิบ': r ? +ceFmt(r.score) : 'ขาดสอบ', 'คะแนนเต็ม (ดิบ)': r ? +ceFmt(r.total) : '', [hasRt ? 'ร้อยละ (สอบครั้งแรก)' : 'ร้อยละ']: r ? r1(cePct(r)) : '' };
+                if (hasRt) Object.assign(row, { 'ร้อยละสอบแก้ (ดิบ)': f && f.rt ? r1(f.rtPct) : '', 'เพดานสอบแก้ (%)': f && f.rtExam ? (f.rtExam.retakeCap ?? 70) : '', 'ร้อยละที่ใช้': f ? r1(f.used) : '', 'ใช้คะแนนจาก': f && f.fromRetake ? 'สอบแก้' : 'สอบครั้งแรก' });
+                if (rtx) row[`ร้อยละที่ใช้ (ไม่เกิน ${ceFmt(cap)}%)`] = r1(Math.min(cePct(r), cap));
+                if (x.fullScore) { const sv = f ? ceUsedScaled(x, f) : r ? ceScaled(x, r) : null; row[`คะแนนที่ได้ (เต็ม ${ceFmt(x.fullScore)})`] = sv == null ? '' : +ceFmt(sv); }
+                tags.forEach(tg => { const as = (r && r.answers || []).filter(a => (a.tag || 'ทั่วไป') === tg), mx = as.reduce((t, a) => t + (a.maxPoints || 0), 0); row[un(tg) + ' (%)'] = mx ? Math.round(as.reduce((t, a) => t + (a.points || 0), 0) / mx * 1000) / 10 : ''; });
+                return Object.assign(row, { 'เวลาที่ใช้ (นาที)': r ? Math.round(r.timeTaken / 6) / 10 : '', 'สลับหน้าจอ (ครั้ง)': r ? r.tabSwitchCount : '', 'จำนวนครั้งที่สอบ': o.n, 'ส่งช้า': r && r.late ? 'ใช่' : '', 'ส่งเมื่อ': r ? new Date(r.timestamp).toLocaleString('th-TH') : '' }); });
             const wb = XLSX.utils.book_new();
             XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(rows.length ? rows : [{ 'ข้อมูล': 'ยังไม่มีผลสอบ' }]), 'คะแนน');
             if (tagStats.length) XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(tagStats.map(([tg, p, n]) => ({ 'หัวข้อ': un(tg), 'จำนวนข้อ': n, 'คะแนนเฉลี่ย (%)': Math.round(p * 10) / 10, 'ข้อเสนอแนะ': p < 50 ? 'ควรสอนซ่อมเสริม' : p < 70 ? 'ควรทบทวน' : 'ดี' }))), 'รายหัวข้อ');
@@ -3769,11 +4001,11 @@
         function ceTaRender() {
             const el = document.getElementById('ta-ce'); if (!el) return;
             const cid = document.getElementById('ta-course')?.value, room = document.getElementById('ta-room')?.value || 'ALL';
-            const exams = CE_OK ? COURSE_EXAMS.filter(x => x.courseId === cid) : [];
+            const exams = CE_OK ? ceSorted(COURSE_EXAMS.filter(x => x.courseId === cid && !ceIsRetake(x))) : [];
             if (!exams.length) { el.innerHTML = ''; return; }
             el.innerHTML = `<div class="bg-white p-5 rounded-2xl shadow-sm border-2 border-rose-100"><div class="flex flex-wrap items-center gap-2 mb-3"><h4 class="font-bold text-slate-800 text-sm">📝 ผลสอบกลางภาค / ปลายภาค ${room === 'ALL' ? '' : '· ห้อง ' + esc(room)}</h4>
                 <span class="text-[11px] text-slate-400">ผลสัมฤทธิ์ทางการเรียน (แยกจาก XP ในเกม)</span><button onclick="switchTeacherTab('cexam')" class="ml-auto text-xs font-bold text-rose-600 hover:underline">ดูรายละเอียด →</button></div>
-                <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">${exams.map(x => { const { done, missing } = ceRows(x, room), ps = done.map(o => cePct(o.best)), K = CE_KIND[x.kind];
+                <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">${exams.map(x => { const { done, missing } = ceRows(x, room), ps = done.filter(o => o.best).map(o => cePct(o.best)), K = CE_KIND[x.kind];
                     const mean = ps.length ? ps.reduce((a, b) => a + b, 0) / ps.length : null;
                     return `<div class="ce-pi ${x.kind}"><div class="ce-pk">${K[2]} ${K[0]}</div><div class="ce-pt">${esc(x.title)}</div><div class="ce-pv"><b>${mean == null ? '-' : Math.round(mean) + '%'}</b> <span>เฉลี่ย</span></div>
                         <div class="ce-ubar"><i class="${mean == null ? '' : mean < 50 ? 'low' : mean < 70 ? 'mid' : ''}" style="width:${mean == null ? 0 : Math.round(mean)}%"></i></div><div class="ce-ps">ส่งแล้ว ${done.length}/${done.length + missing.length} คน${ps.length ? ` · สูงสุด ${Math.round(Math.max(...ps))}% · ต่ำสุด ${Math.round(Math.min(...ps))}%` : ''}</div></div>`; }).join('')}</div></div>`;
