@@ -1533,7 +1533,9 @@
         .ce-mini{font-size:12px;padding:3px 8px;border-radius:8px;background:#eef2ff;color:#3730a3;margin-left:4px}
         .ce-mini.del{background:#fff1f2;color:#be123c}
         .ce-chip{font-size:12px;padding:3px 10px;border-radius:999px;background:#fff7ed;color:#9a3412;border:1px solid #fed7aa}
-        .ce-prog{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+        .ce-prog{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+        /* รายหัวข้อในการ์ด My Progress: เรียงหลายคอลัมน์เมื่อการ์ดกว้าง */
+        .ce-pi .ce-mt-list{grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:.6rem 1.25rem}
         .ce-pi{border:1px solid #e2e8f0;border-left:6px solid #2563eb;border-radius:14px;padding:10px 12px;background:#fff}
         .ce-pi.final{border-left-color:#dc2626}
         .ce-pk{font-size:12px;font-weight:700;color:#1d4ed8}.ce-pi.final .ce-pk{color:#b91c1c}
@@ -3889,7 +3891,9 @@
         function ceMyTags(r) {
             const T = new Map();
             (r && r.answers || []).forEach(a => { const k = a.tag || 'ทั่วไป', b = T.get(k) || [0, 0, 0]; b[0] += a.points || 0; b[1] += a.maxPoints || 0; b[2]++; T.set(k, b); });
-            return [...T].filter(([, b]) => b[1] > 0).map(([k, b]) => ({ tag: k, pct: b[0] / b[1] * 100, n: b[2], got: b[0], max: b[1] }));
+            // เรียงตามชื่อหัวข้อแบบเลขธรรมชาติ (หน่วยที่ 1, 2, ... 10) — ลำดับข้อของนักเรียนแต่ละคนถูกสุ่ม จึงใช้เรียงไม่ได้
+            return [...T].filter(([, b]) => b[1] > 0).map(([k, b]) => ({ tag: k, pct: b[0] / b[1] * 100, n: b[2], got: b[0], max: b[1] }))
+                .sort((a, b) => a.tag.localeCompare(b.tag, 'th', { numeric: true }));
         }
         const ceLv = p => p < 50 ? ['low', 'ควรทบทวน', '#be123c'] : p < 70 ? ['mid', 'ควรฝึกเพิ่ม', '#b45309'] : ['', 'ดี', '#047857'];
         function ceMyTagsHTML(r, compact) {
