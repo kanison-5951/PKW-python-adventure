@@ -1472,6 +1472,11 @@
         .ce-score[style*="--sc"]{border:1px solid color-mix(in srgb,var(--sc) 30%,transparent);background:color-mix(in srgb,var(--sc) 7%,#fff)}
         .ce-score[style*="--sc"] b{color:var(--sc)}
         .ce-sc-p{font-style:normal;font-weight:700;color:#fff;background:var(--sc);border-radius:999px;padding:1px 8px}
+        .ce-pass,.ce-fail{display:inline-block;border-radius:999px;padding:1px 9px;font-weight:700;white-space:nowrap}
+        .ce-pass{background:#d1fae5;color:#047857}.ce-pass b{color:#047857}
+        .ce-fail{background:#ffe4e6;color:#be123c}.ce-fail b{color:#be123c}
+        .ce-legend{display:inline-flex;gap:6px;align-items:center;margin-left:10px;font-size:11px;font-weight:400;vertical-align:middle}
+        .ce-legend em{font-style:normal;color:#64748b}
         /* สอบแก้ (Retake) */
         .ce-card.retake{border-left-color:#d97706;background:linear-gradient(180deg,#fffbeb,#fff 60%)}
         .ce-card.retake .ce-kind{background:#fef3c7;color:#92400e}
@@ -2821,6 +2826,7 @@
                 <button type="button" data-tab="list" onclick="qeTab('list')"><i class="fa-solid fa-list-ul"></i> รายการข้อสอบ (<span id="qe-count">0</span>)</button>
                 <button type="button" data-tab="preview" onclick="qeTab('preview')"><i class="fa-solid fa-eye"></i> ตัวอย่าง (Preview)</button>
                 <button type="button" onclick="qeUnitSettings()"><i class="fa-solid fa-gear"></i> ตั้งค่าหน่วยเรียน</button>
+                <button type="button" id="qe-checkall" onclick="qeCheckAllTests(this)" title="รันโค้ดเฉลยของทุกข้อแบบเขียนโปรแกรมกับ Test Case (รวมเคสที่ซ่อน)"><i class="fa-solid fa-flask-vial"></i> ทดสอบเฉลยทุกข้อ</button>
             </div>
             <!-- เนื้อหา -->
             <div class="qe-body">
@@ -3405,6 +3411,42 @@
                 say('❌ รันโค้ดไม่สำเร็จ: ' + esc(String(e && e.message || e)), 'bg-rose-50 border-rose-300 text-rose-800');
             } finally { if (btn) btn.disabled = false; }
         }
+        // รันโค้ดเฉลยของ "ทุกข้อ" แบบเขียนโปรแกรมกับ Test Case ทั้งหมด (รวมเคสซ่อน) — หาเคสที่ผลลัพธ์ที่คาดหวังไม่ตรงกับเฉลยก่อนให้นักเรียนสอบ
+        async function qeCheckAllTests(btn) {
+            if (typeof updateQuestionRichText === 'function') try { updateQuestionRichText(QE.cur); } catch (_) {}
+            const list = tempQuestions.map((q, i) => ({ q, i })).filter(o => o.q.type === 'coding');
+            if (!list.length) { showToast('ชุดนี้ไม่มีข้อแบบเขียนโปรแกรม', 'info'); return; }
+            const wide = () => { const d = document.querySelector('#pyx-dlg > div'); if (d) { d.classList.remove('max-w-sm'); d.classList.add('max-w-2xl'); } };
+            if (btn) btn.disabled = true;
+            showDlg(`<div class="font-bold text-slate-800">🧪 กำลังทดสอบโค้ดเฉลย...</div><div id="qe-ca-prog" class="text-sm text-slate-500">0/${list.length} ข้อ</div>`); wide();
+            const out = [];
+            try {
+                for (const [n, { q, i }] of list.entries()) {
+                    const code = String(q.correctAnswer || ''), tests = parseTests(q.testText), fails = [];
+                    if (code.trim() && tests.length) for (const [k, t] of tests.entries()) {
+                        const r = await runPy(code, t.input);
+                        if (r.err || normOut(r.out) !== normOut(t.expected)) fails.push({ k, t, err: r.err ? String(r.err).slice(0, 200) : '', got: String(r.out || '').slice(0, 300) });
+                    }
+                    out.push({ i, code: !!code.trim(), total: tests.length, fails });
+                    const p = document.getElementById('qe-ca-prog'); if (p) p.textContent = `${n + 1}/${list.length} ข้อ`;
+                }
+            } catch (e) { showDlg(`<div class="font-bold text-rose-700">❌ รันโค้ดไม่สำเร็จ</div><div class="text-sm">${esc(String(e && e.message || e))}</div><button class="ce-btn" onclick="closeDlg()">ปิด</button>`); if (btn) btn.disabled = false; return; }
+            if (btn) btn.disabled = false;
+            const bad = out.filter(o => !o.code || !o.total || o.fails.length), okN = out.length - bad.length;
+            const pre = s => `<pre class="whitespace-pre-wrap m-0 font-mono text-[11px] bg-slate-50 rounded px-1.5 py-0.5">${esc(s)}</pre>`;
+            const rows = bad.map(o => `<div class="border border-rose-200 bg-rose-50/60 rounded-xl p-2.5 text-xs space-y-1.5">
+                <div class="flex items-center justify-between gap-2"><b class="text-rose-800">ข้อที่ ${o.i + 1}</b><button class="ce-mini" onclick="closeDlg();qeGo(${o.i})">✏️ ไปแก้ข้อนี้</button></div>
+                ${!o.code ? '<div class="text-amber-800">⚠️ ยังไม่มีโค้ดเฉลย</div>' : !o.total ? '<div class="text-amber-800">⚠️ ยังไม่มี Test Case (ระบบจะเทียบข้อความโค้ดกับเฉลยแทน)</div>'
+                : `<div class="text-rose-700">เฉลยผ่าน ${o.total - o.fails.length}/${o.total} เคส</div>` + o.fails.map(f => `<div class="pl-2 border-l-2 border-rose-300"><div class="font-semibold text-rose-700">❌ เคส ${f.k + 1}${f.t.hidden ? ' (ซ่อน)' : ''}</div>
+                    ${f.t.input ? `<div class="grid grid-cols-[5.5rem,1fr] gap-x-2 gap-y-1 mt-1"><span class="text-slate-500">Input</span>${pre(f.t.input)}</div>` : ''}
+                    ${f.err ? `<div class="text-rose-600 mt-1">ข้อผิดพลาด: ${esc(f.err)}</div>` : `<div class="grid grid-cols-[5.5rem,1fr] gap-x-2 gap-y-1 mt-1"><span class="text-slate-500">เฉลยได้</span>${pre(f.got || '(ไม่มีผลลัพธ์)')}<span class="text-slate-500">ที่ตั้งไว้</span>${pre(f.t.expected)}</div>`}</div>`).join('')}</div>`).join('');
+            showDlg(`<div class="font-bold text-lg ${bad.length ? 'text-rose-700' : 'text-emerald-700'}">${bad.length ? '⚠️' : '🎉'} ทดสอบโค้ดเฉลย ${out.length} ข้อ</div>
+                <div class="text-sm text-slate-600">ผ่านทุกเคส <b class="text-emerald-700">${okN}</b> ข้อ${bad.length ? ` · ต้องตรวจ <b class="text-rose-700">${bad.length}</b> ข้อ` : ''}</div>
+                ${bad.length ? `<div class="space-y-2 max-h-[60vh] overflow-y-auto pr-1">${rows}</div><div class="text-[11px] text-slate-500">ถ้าเฉลยไม่ผ่านเคสใด แปลว่าผลลัพธ์ที่ตั้งไว้ในเคสนั้นไม่ตรงกับเฉลย (พิมพ์ผิด/สลับ input) หรือโค้ดเฉลยผิด — นักเรียนที่ตอบถูกจะไม่ผ่านเคสนั้นด้วย</div>` : '<div class="text-sm text-emerald-700">โค้ดเฉลยผ่าน Test Case ครบทุกเคส (รวมเคสที่ซ่อน)</div>'}
+                <div class="text-[11px] text-amber-700 bg-amber-50 rounded-lg p-2">💡 ระวังค่าที่อยู่ตรงขอบเงื่อนไขพอดีกับการคำนวณทศนิยม (เช่น BMI = 25.0) สูตรที่เขียนต่างกันอาจได้ 24.999999… กับ 25.0 — ควรเลือก Input ที่ห่างจากขอบ</div>
+                <div class="text-right"><button class="ce-btn" onclick="closeDlg()">ปิด</button></div>`); wide();
+            showToast(bad.length ? `มี ${bad.length} ข้อที่เฉลยไม่ผ่าน Test Case` : `เฉลยผ่านครบทั้ง ${out.length} ข้อ`, bad.length ? 'warning' : 'success');
+        }
         const shw = v => esc(String(v).replace(/\n/g, '⏎'));
         function gradeHTML(g) {
             return `<div class="mt-1 text-[11px]"><span class="font-semibold text-slate-600">ผลตรวจอัตโนมัติ (Grader):</span> ผ่าน ${g.passed}/${g.total} เคส<div class="mt-1 space-y-0.5">` +
@@ -3463,6 +3505,7 @@
         // ใช้คลังข้อสอบเดิม (questions) + หน้าทำข้อสอบเดิม · ตาราง/ฟังก์ชันอยู่ใน sql/course-exams.sql
         // คะแนนสอบใช้วัดผลสัมฤทธิ์ทางการเรียนเท่านั้น — แยกจาก XP / เหรียญในเกมโดยสมบูรณ์
         let COURSE_EXAMS = [], CE_RESULTS = [], CE_OK = false, CE_RETAKE = [], CE_RETAKE_OK = false;
+        const CE_PASS = 70; // เกณฑ์ผ่าน (%) สำหรับไฮไลท์เขียว/แดงในตารางคะแนนรายบุคคล
         const CE = { sel: null, room: 'ALL', chart: null };
         const CE_KIND = { midterm: ['สอบกลางภาค', 'Midterm', '📘'], final: ['สอบปลายภาค', 'Final', '📕'] };
         const CE_TYPES = [['choice', 'ปรนัย'], ['subjective', 'อัตนัย'], ['coding', 'เขียนโปรแกรม']];
@@ -3946,13 +3989,16 @@
                     <div><h5 class="ce-h5">📈 การกระจายคะแนน (%)</h5><div class="relative h-56"><canvas id="ce-hist"></canvas></div></div>
                     <div><h5 class="ce-h5">🎯 คะแนนเฉลี่ยรายหัวข้อ (ชี้จุดที่ควรสอนซ่อมเสริม)</h5><div class="space-y-2 max-h-56 overflow-y-auto custom-scrollbar pr-1">${tags.map(([tag, p, n]) => {
                         return `<div><div class="flex justify-between text-xs"><span class="truncate pr-2">${tag} <small class="text-slate-400">(${n} ข้อ)</small></span><b class="${p < 50 ? 'text-rose-600' : p < 70 ? 'text-amber-600' : 'text-emerald-600'}">${Math.round(p)}%</b></div><div class="ce-ubar"><i class="${p < 50 ? 'low' : p < 70 ? 'mid' : ''}" style="width:${Math.round(p)}%"></i></div></div>`; }).join('') || '<div class="text-xs text-slate-400">-</div>'}</div></div></div>` : ''}
-                <h5 class="ce-h5 mt-4">🧑‍🎓 คะแนนรายบุคคล <small>${x.maxAttempts > 1 ? 'ใช้ครั้งที่ได้คะแนนสูงสุด' : ''}${hasRt ? ` · คะแนนที่ใช้ = max(คะแนนเดิม, สอบแก้ไม่เกินเพดาน)` : ''}</small></h5>
+                <h5 class="ce-h5 mt-4">🧑‍🎓 คะแนนรายบุคคล <small>${x.maxAttempts > 1 ? 'ใช้ครั้งที่ได้คะแนนสูงสุด' : ''}${hasRt ? ` · คะแนนที่ใช้ = max(คะแนนเดิม, สอบแก้ไม่เกินเพดาน)` : ''}</small>
+                    <span class="ce-legend"><span class="ce-pass">ผ่าน ≥ ${CE_PASS}%</span><span class="ce-fail">ไม่ผ่าน &lt; ${CE_PASS}%</span>${took.length ? `<em>ผ่าน ${done.filter(o => { const v = o.fin ? o.fin.used : o.best ? (rtx ? Math.min(cePct(o.best), cap) : cePct(o.best)) : null; return v != null && v >= CE_PASS; }).length}/${done.length} คน</em>` : ''}</span></h5>
                 ${done.length ? `<div class="overflow-x-auto"><table class="ce-tbl"><thead><tr><th>#</th><th>รหัส</th><th>ชื่อ-นามสกุล</th><th>ห้อง</th><th>เลขที่</th><th>คะแนน</th><th>%</th>${hasRt ? '<th>สอบแก้ (%)</th><th>ใช้ (%)</th>' : ''}${rtx ? '<th>ใช้ (%)</th>' : ''}${x.fullScore ? `<th>คิดเป็น /${ceFmt(x.fullScore)}</th>` : ''}<th>เวลา</th><th>สลับจอ</th><th>ครั้ง</th><th></th></tr></thead><tbody>
                     ${done.map((o, i) => { const r = o.best, f = o.fin, id0 = r || (f && f.rt), p = r ? cePct(r) : null;
-                        const rtCell = hasRt ? `<td>${f && f.rt ? `${Math.round(f.rtPct)}%${f.rtPct > (f.rtExam.retakeCap ?? 70) ? ` <small class="text-slate-400">→${ceFmt(f.rtExam.retakeCap ?? 70)}</small>` : ''}` : '-'}</td><td class="${f && f.fromRetake ? 'text-emerald-700 font-bold' : ''}">${f ? Math.round(f.used * 10) / 10 + '%' : '-'}</td>` : '';
+                        // ผ่าน/ไม่ผ่าน เกณฑ์ CE_PASS% → เขียว/แดง (คะแนน, %, ใช้ (%), คิดเป็น)
+                        const usedP = f ? f.used : rtx && p != null ? Math.min(p, cap) : p, pc = v => v == null ? '' : v >= CE_PASS ? 'ce-pass' : 'ce-fail';
+                        const rtCell = hasRt ? `<td>${f && f.rt ? `${Math.round(f.rtPct)}%${f.rtPct > (f.rtExam.retakeCap ?? 70) ? ` <small class="text-slate-400">→${ceFmt(f.rtExam.retakeCap ?? 70)}</small>` : ''}` : '-'}</td><td>${f ? `<span class="${pc(f.used)}">${Math.round(f.used * 10) / 10}%${f.fromRetake ? ' 🔁' : ''}</span>` : '-'}</td>` : '';
                         const usedScaled = f ? ceUsedScaled(x, f) : r ? ceScaled(x, r) : null;
                         return `<tr><td>${i + 1}</td><td>${id0.studentId}</td><td class="text-left">${id0.studentName}${r && r.late ? ' <span class="text-[10px] text-rose-600">(ส่งช้า)</span>' : ''}</td><td>${id0.studentClass}</td><td>${id0.studentNumber}</td>
-                        ${r ? `<td><b>${ceFmt(r.score)}</b>/${ceFmt(r.total)}</td><td class="${p < 50 ? 'text-rose-600 font-bold' : ''}">${Math.round(p)}%</td>` : '<td colspan="2" class="text-slate-400">ขาดสอบ</td>'}${rtCell}${rtx ? `<td><b>${ceFmt(Math.round(Math.min(p, cap) * 10) / 10)}%</b></td>` : ''}${x.fullScore ? `<td><b>${usedScaled == null ? '-' : ceFmt(usedScaled)}</b></td>` : ''}<td>${r ? ceDur(r.timeTaken) : '-'}</td>
+                        ${r ? `<td><span class="${pc(p)}"><b>${ceFmt(r.score)}</b>/${ceFmt(r.total)}</span></td><td><span class="${pc(p)}">${Math.round(p)}%</span></td>` : '<td colspan="2" class="text-slate-400">ขาดสอบ</td>'}${rtCell}${rtx ? `<td><span class="${pc(usedP)}"><b>${ceFmt(Math.round(Math.min(p, cap) * 10) / 10)}%</b></span></td>` : ''}${x.fullScore ? `<td>${usedScaled == null ? '-' : `<span class="${pc(usedP)}"><b>${ceFmt(usedScaled)}</b></span>`}</td>` : ''}<td>${r ? ceDur(r.timeTaken) : '-'}</td>
                         <td class="${r && r.tabSwitchCount >= 3 ? 'text-rose-600 font-bold' : ''}">${r ? r.tabSwitchCount : '-'}</td><td>${o.n}</td>
                         <td class="whitespace-nowrap">${r ? `<button class="ce-mini" onclick="openCourseReview('${r.rid}')">📖 คำตอบ</button><button class="ce-mini del" onclick="ceAskReset('${r.rid}')" title="ลบผลสอบครั้งนี้ เพื่อให้นักเรียนสอบใหม่">↺</button>` : ''}</td></tr>`; }).join('')}</tbody></table></div>`
                 : '<div class="text-sm text-slate-400 py-4 text-center">ยังไม่มีนักเรียนส่งข้อสอบ</div>'}
