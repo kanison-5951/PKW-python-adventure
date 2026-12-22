@@ -574,8 +574,6 @@
         .qe-pv{max-width:900px;margin:0 auto}
         .qe-pv-note{margin-bottom:.8rem;padding:.5rem .8rem;border-radius:12px;background:#fef9c3;color:#854d0e;font:500 13px/1.3 'Mitr',sans-serif}
         .qe-pv .ex-q{padding:1rem .2rem .4rem}
-        .qe-pv-key{display:inline-flex;align-items:center;gap:.4rem;font:500 14px/1 'Mitr',sans-serif;color:#334155;cursor:pointer}
-        .qe-pv-ans{margin-top:.8rem;padding:.7rem .9rem;border-radius:14px;background:#ecfdf5;border:1.5px solid #a7f3d0;color:#065f46;font-size:14px}
         .qe-foot{display:flex;align-items:center;flex-wrap:wrap;gap:.7rem;padding:.8rem 1.2rem;background:#fff;border-top:1px solid #e5eaf3}
         .qe-btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;height:48px;padding:0 1.3rem;border-radius:14px;font:500 15.5px/1 'Mitr',sans-serif;white-space:nowrap;transition:background .15s,transform .1s}
         .qe-btn:active:not(:disabled){transform:translateY(2px)}
@@ -1490,7 +1488,23 @@
         .run-in{display:inline-block;width:min(260px,70%);height:28px;padding:0 8px;font:inherit;line-height:1.2;color:#0f172a;background:#e0f2fe;border:2px solid #38bdf8;border-radius:6px;outline:none;vertical-align:middle}
         .run-in:focus{box-shadow:0 0 0 3px rgba(56,189,248,.35)}.run-in::placeholder{color:#64748b;font-size:12px}
         .run-typed{color:#fde68a}
-        .ce-pk-list{max-height:55vh;overflow-y:auto;border:1px solid #e2e8f0;border-radius:12px}
+        /* ช่องเขียนโค้ด Python แบบแยกสี (โทนสี VS Code Dark+): ชั้นสีอยู่หลัง textarea ตัวอักษรโปร่งใส ทั้งสองชั้นต้องใช้ฟอนต์/ระยะเท่ากันทุกค่า */
+        .pyed{display:flex;background:#1e1e1e;border:2px solid #334155;border-radius:12px;overflow:hidden}
+        .pyed:focus-within{border-color:#38bdf8;box-shadow:0 0 0 3px rgba(56,189,248,.25)}
+        .pyed.bare{flex:1;min-width:0;background:none;border:0;border-radius:0;box-shadow:none}
+        .pyed-gut{position:relative;flex:none;width:3.2em;overflow:hidden;background:#181818;color:#858585;user-select:none;text-align:right}
+        .pyed-gut>div{position:absolute;top:0;left:0;right:0;padding:12px 10px 12px 0;white-space:pre}
+        .pyed-body{position:relative;flex:1;min-width:0;overflow:hidden;display:flex}
+        .pyed-hl{position:absolute;inset:0;margin:0;overflow:hidden;pointer-events:none;color:#d4d4d4}
+        .pyed-hl>code{display:block;width:max-content;min-width:100%;padding:12px;font:inherit;white-space:pre}
+        .pyed .pyed-ta{position:relative;display:block;flex:1;width:100%;min-width:0;margin:0;padding:12px;border:0!important;outline:0!important;box-shadow:none!important;border-radius:0;background:transparent!important;color:transparent!important;caret-color:#fff;white-space:pre;overflow:auto;color-scheme:dark}
+        .pyed .pyed-ta::placeholder{color:#7d8590;opacity:1}
+        .pyed .pyed-ta::selection{background:rgba(38,119,203,.55);color:transparent}
+        .pyed,.pyed .pyed-ta,.pyed-hl{font-family:Consolas,'Cascadia Mono',Menlo,'Courier New',monospace;font-size:15px;line-height:1.6;letter-spacing:0;tab-size:4;font-variant-ligatures:none;text-align:left}
+        .pyed.bare,.pyed.bare .pyed-ta,.pyed.bare .pyed-hl{font-size:14px;line-height:1.625}
+        .pyed .pyed-gut{text-align:right}
+        .py-k{color:#c586c0}.py-b{color:#569cd6}.py-f{color:#dcdcaa}.py-t{color:#4ec9b0}.py-v{color:#9cdcfe}.py-s{color:#ce9178}.py-n{color:#b5cea8}.py-c{color:#6a9955}.py-p{color:#ffd700}
+        @media (forced-colors:active){.pyed-hl{display:none}.pyed .pyed-ta{color:CanvasText!important}}        .ce-pk-list{max-height:55vh;overflow-y:auto;border:1px solid #e2e8f0;border-radius:12px}
         .ce-pk-row{display:flex;align-items:center;gap:8px;padding:7px 10px;border-bottom:1px solid #f1f5f9;font-size:13px;cursor:pointer}
         .ce-pk-row:hover{background:#f8fafc}.ce-pk-row.pass{background:#f0fdf4;box-shadow:inset 4px 0 #10b981}.ce-pk-row.fail{background:#fff1f2;box-shadow:inset 4px 0 #f43f5e}.ce-pk-row.pass:hover{background:#dcfce7}.ce-pk-row.fail:hover{background:#ffe4e6}
         .ce-pk-n{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#1e293b}
@@ -2512,7 +2526,7 @@
                                 <span id="adv-saved" class="ml-auto text-[11px] text-slate-400"></span>
                             </div>
                             <div class="flex bg-[#1e2433] h-72">
-                                <div id="adv-gutter" class="font-code py-3 px-3 text-right text-slate-500 select-none bg-[#181d2a] min-w-[42px] text-sm leading-relaxed overflow-hidden">1</div>
+                                <div id="adv-gutter" class="font-code py-3 px-3 text-right text-slate-500 select-none bg-[#181d2a] min-w-[42px] text-sm leading-relaxed overflow-hidden" style="padding-bottom:48px">1</div>
                                 <textarea id="adv-code" class="font-code flex-1 bg-transparent text-slate-100 p-3 outline-none resize-none text-sm leading-relaxed whitespace-pre" style="tab-size:4" spellcheck="false"></textarea>
                             </div>
                         </div>
@@ -3481,11 +3495,90 @@
             }
             return g;
         }
+        // ===== ช่องเขียนโค้ดแบบแยกสี =====
+        const PY_CTRL = new Set('if elif else for while break continue return try except finally raise with as import from pass yield assert del'.split(' '));
+        const PY_WORD = new Set('def class lambda and or not in is True False None global nonlocal'.split(' '));
+        const PY_TYPE = new Set('int float str bool list dict set tuple range object bytes complex frozenset'.split(' '));
+        const PY_TOK = /(#[^\n]*)|([rbfuRBFU]{0,2})("""[\s\S]*?(?:"""|$)|'''[\s\S]*?(?:'''|$)|"(?:\\[\s\S]|[^"\\\n])*"?|'(?:\\[\s\S]|[^'\\\n])*'?)|(\d[\d_]*(?:\.\d*)?(?:[eE][+-]?\d+)?|\.\d+)|([\p{L}_][\p{L}\p{M}\p{N}_]*)|([()[\]{}])/gu;
+        function pyHL(src) {
+            let out = '', at = 0, prev = '';
+            const w = (c, s) => `<span class="py-${c}">${esc(s)}</span>`;
+            for (const m of src.matchAll(PY_TOK)) {
+                out += esc(src.slice(at, m.index)); at = m.index + m[0].length;
+                if (m[1]) out += w('c', m[1]);
+                else if (m[3]) {
+                    if (/f/i.test(m[2])) { // f-string: ส่วนใน { } เป็นโค้ด
+                        out += w('b', m[2]);
+                        out += m[3].split(/(\{\{|\}\}|\{[^{}\n]*\})/).map(x => /^\{[^{]/.test(x) && x.endsWith('}') ? w('b', '{') + pyHL(x.slice(1, -1)) + w('b', '}') : x ? w('s', x) : '').join('');
+                    } else out += (m[2] ? w('b', m[2]) : '') + w('s', m[3]);
+                } else if (m[4]) out += w('n', m[4]);
+                else if (m[5]) {
+                    const x = m[5], dot = src[m.index - 1] === '.', call = /^[ \t]*\(/.test(src.slice(at, at + 20));
+                    out += w(!dot && PY_CTRL.has(x) ? 'k' : !dot && PY_WORD.has(x) ? 'b' : prev === 'class' || !dot && PY_TYPE.has(x) ? 't' : prev === 'def' || call ? 'f' : 'v', x);
+                    prev = x; continue;
+                } else out += w('p', m[6]);
+                prev = '';
+            }
+            return out + esc(src.slice(at));
+        }
+        // ครอบ textarea ด้วยชั้นสี + เลขบรรทัด (bare = ไม่มีกรอบ/เลขบรรทัด เพราะหน้าฝึกมีของตัวเอง) · ค่าและ event ของ textarea เดิมไม่เปลี่ยน
+        function pyEditor(ta, bare) {
+            if (!ta || ta._hl) return;
+            const box = document.createElement('div'), body = document.createElement('div'), pre = document.createElement('pre'), code = document.createElement('code');
+            box.className = 'pyed' + (bare ? ' bare' : ''); body.className = 'pyed-body'; pre.className = 'pyed-hl'; pre.setAttribute('aria-hidden', 'true');
+            let nums = null;
+            if (!bare) { const g = document.createElement('div'); g.className = 'pyed-gut'; g.setAttribute('aria-hidden', 'true'); nums = document.createElement('div'); g.appendChild(nums); box.appendChild(g); }
+            ta.replaceWith(box); pre.appendChild(code); body.append(pre, ta); box.appendChild(body);
+            ta.classList.add('pyed-ta'); ta.setAttribute('wrap', 'off'); ta.setAttribute('autocapitalize', 'off'); ta.setAttribute('autocomplete', 'off'); ta.setAttribute('autocorrect', 'off');
+            const sync = () => { code.style.transform = `translate(${-ta.scrollLeft}px,${-ta.scrollTop}px)`; if (nums) nums.style.transform = `translateY(${-ta.scrollTop}px)`; };
+            ta._hl = () => { const v = ta.value; code.innerHTML = v.length > 30000 ? esc(v) : pyHL(v); if (nums) nums.textContent = v.split('\n').map((_, i) => i + 1).join('\n'); sync(); };
+            ta.addEventListener('input', ta._hl); ta.addEventListener('scroll', sync); ta.addEventListener('keydown', pyKeys);
+            ta._hl();
+        }
+        // แทนที่ข้อความที่เลือก โดยยังกด Ctrl+Z ย้อนได้ (execCommand ส่ง event input ให้เอง)
+        function pyPut(ta, s) {
+            if (document.execCommand && document.execCommand(s ? 'insertText' : 'delete', false, s)) return;
+            ta.setRangeText(s, ta.selectionStart, ta.selectionEnd, 'end'); ta.dispatchEvent(new Event('input', { bubbles: true }));
+        }
+        function pyKeys(e) {
+            if (e.isComposing || e.ctrlKey || e.metaKey || e.altKey) return;
+            const ta = e.currentTarget, v = ta.value, a = ta.selectionStart, b = ta.selectionEnd, ls = v.lastIndexOf('\n', a - 1) + 1, head = v.slice(ls, a);
+            if (e.key === 'Tab') {
+                const multi = v.slice(a, b).includes('\n');
+                if (!multi && !e.shiftKey) { e.preventDefault(); pyPut(ta, '    '); return; }
+                const end = multi && v[b - 1] === '\n' ? b - 1 : (v.indexOf('\n', b) + 1 || v.length + 1) - 1, old = v.slice(ls, end);
+                const neu = old.split('\n').map(l => e.shiftKey ? l.replace(/^( {1,4}|\t)/, '') : l ? '    ' + l : l).join('\n');
+                if (neu === old) { if (multi) e.preventDefault(); return; }
+                e.preventDefault(); ta.setSelectionRange(ls, end); pyPut(ta, neu);
+                if (multi) ta.setSelectionRange(ls, ls + neu.length); else { const c = Math.max(ls, a - (old.length - neu.length)); ta.setSelectionRange(c, c); }
+            } else if (e.key === 'Enter' && !e.shiftKey) { // ขึ้นบรรทัดใหม่แล้วย่อหน้าให้เอง (+4 ช่องหลัง :)
+                e.preventDefault();
+                pyPut(ta, '\n' + head.match(/^[ \t]*/)[0] + (/:[ \t]*(#.*)?$/.test(head) && !/^\s*#/.test(head) ? '    ' : ''));
+                const lh = parseFloat(getComputedStyle(ta).lineHeight) || 24, y = 12 + lh * (ta.value.slice(0, ta.selectionStart).split('\n').length - 1); // เลื่อนให้เห็นบรรทัดใหม่
+                ta.scrollLeft = 0; if (y + lh + 12 > ta.scrollTop + ta.clientHeight) ta.scrollTop = y + lh + 12 - ta.clientHeight; else if (y < ta.scrollTop) ta.scrollTop = y;
+            } else if (e.key === 'Backspace' && a === b && head.length >= 4 && /^ +$/.test(head)) { // ลบย่อหน้าทีละระดับ
+                e.preventDefault(); ta.setSelectionRange(a - ((head.length % 4) || 4), a); pyPut(ta, '');
+            }
+        }
+        // แผงรันโค้ดใต้ช่องเขียนโค้ด (หน้าสอบจริง + แท็บดูตัวอย่างของครู) · ปุ่มรันมีทุกข้อเขียนโค้ด แม้ยังไม่มี Test Case
+        function runPanelHTML(q) {
+            const tests = parseTests(q.testText), shown = tests.some(t => !t.hidden);
+            return `<div class="mt-3 p-3 bg-slate-50 border border-slate-200 rounded-xl space-y-2">
+                            <div class="text-[11px] font-semibold text-slate-600"><i class="fa-solid fa-flask mr-1"></i>ทดลองรันโค้ด${tests.length ? ' (ระบบตรวจอัตโนมัติจะรันกับ Test Case ตอนส่งข้อสอบ ได้คะแนนตามสัดส่วนเคสที่ผ่าน)' : ''}</div>
+                            <div class="text-[11px] text-slate-500">กด "รันโค้ด" ถ้าโปรแกรมมี <code>input()</code> จะมีช่องให้พิมพ์ในกรอบผลลัพธ์ พิมพ์แล้วกด Enter</div>
+                            <div class="flex flex-wrap gap-2"><button type="button" onclick="studentRun('run')" class="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-lg"><i class="fa-solid fa-play mr-1"></i>รันโค้ด</button>
+                            ${shown ? `<button type="button" onclick="studentRun('check')" class="px-3 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold rounded-lg"><i class="fa-solid fa-vial-circle-check mr-1"></i>ตรวจกับตัวอย่าง</button>` : ''}
+                            <button type="button" id="run-stop" onclick="cancelLive()" class="hidden px-3 py-1.5 bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold rounded-lg"><i class="fa-solid fa-stop mr-1"></i>หยุด</button>
+                            <span id="run-hint" class="hidden self-center text-xs font-semibold text-amber-700">⌨️ โปรแกรมกำลังรอรับค่า</span></div>
+                            <pre id="run-output" class="p-2.5 bg-slate-900 text-emerald-300 text-sm leading-7 rounded-lg whitespace-pre-wrap min-h-[2.5rem] max-h-72 overflow-y-auto"></pre>
+                        </div>`;
+        }
         async function studentRun(mode) {
-            const q = activeExamState.questions[activeExamState.currentIndex];
-            const code = String(activeExamState.userAnswers[activeExamState.currentIndex] || '');
+            const a = activeExamState, q = a ? a.questions[a.currentIndex] : tempQuestions[QE.cur]; // ไม่มีข้อสอบที่กำลังทำ = ครูดูตัวอย่าง
+            const code = String((a ? a.userAnswers[a.currentIndex] : QE.pv[QE.cur]) || '');
             const box = document.getElementById('run-output');
-            if (activeExamState.grading) return;
+            if (!q || !box || a && a.grading) return;
+            if (!code.trim()) { cancelLive(); box.textContent = 'ยังไม่ได้เขียนโค้ด'; return; }
             runWaitUI(false);
             if (mode === 'run') {
                 const r = await runPyLive(code, box, runWaitUI);
@@ -5029,7 +5122,7 @@
         // ===================== ตัวจัดการข้อสอบ (Question Editor) =====================
         // บันทึกผ่าน saveQuestions() → RPC replace_questions เหมือนเดิม · ฉบับร่างเก็บใน localStorage ทุกครั้งที่แก้
         // บันทึกขึ้นระบบอัตโนมัติเมื่อทุกข้อตั้งค่าครบ และหน่วยนี้ยังไม่เปิดสอบ (ถ้าเปิดสอบอยู่ ต้องกด "บันทึกข้อสอบ" เอง)
-        const QE = { cur: 0, tab: 'edit', cloudDirty: false, savedAt: 0, cloudAt: 0, saving: false, t: null, ct: null, pv: {}, pvKey: false, drag: null };
+        const QE = { cur: 0, tab: 'edit', cloudDirty: false, savedAt: 0, cloudAt: 0, saving: false, t: null, ct: null, pv: {}, drag: null };
         const QE_TYPES = { choice: ['ปรนัย (ตัวเลือก)', 'fa-list-check'], subjective: ['อัตนัย (เติมคำ)', 'fa-i-cursor'], coding: ['เขียนโค้ด Python', 'fa-code'] };
         const QE_TH = 'กขคงจฉ';
         const QE_DIFF = { easy: ['ง่าย', 'easy'], medium: ['ปานกลาง', 'medium'], hard: ['ยาก', 'hard'] };
@@ -5063,7 +5156,7 @@
             const st = document.querySelector('#modal-manage-questions .qe-tabs button[onclick="qeUnitSettings()"]');
             if (st) st.innerHTML = `<i class="fa-solid fa-gear"></i> ${C ? 'ตั้งค่าการสอบ' : 'ตั้งค่าหน่วยเรียน'}`;
             tempQuestions = JSON.parse(JSON.stringify(activeUnitForModal.questions || []));
-            Object.assign(QE, { cur: 0, tab: 'edit', cloudDirty: false, savedAt: 0, cloudAt: 0, saving: false, pv: {}, pvKey: false, drag: null });
+            Object.assign(QE, { cur: 0, tab: 'edit', cloudDirty: false, savedAt: 0, cloudAt: 0, saving: false, pv: {}, drag: null });
             let draft = null; try { draft = JSON.parse(localStorage.getItem(qeDraftKey()) || 'null'); } catch (e) {}
             document.getElementById('modal-manage-questions').classList.remove('hidden');
             document.body.classList.add('qe-open');
@@ -5798,16 +5891,8 @@
                 inputHTML = `
                     <div>
                         <label class="block text-xs font-semibold text-slate-600 mb-2">ช่องสำหรับเขียนโค้ดภาษา Python:</label>
-                        <textarea id="code-editor" rows="10" spellcheck="false" onkeydown="if(event.key==='Tab'){event.preventDefault();this.setRangeText('    ',this.selectionStart,this.selectionEnd,'end');saveCurrentStepAnswer(this.value)}" oninput="saveCurrentStepAnswer(this.value)" placeholder="${esc(q.starterCode || '# เขียนโค้ดไพทอนตรงนี้...')}" class="w-full p-3 font-mono text-xs bg-slate-900 text-amber-300 rounded-xl border border-slate-700 focus:ring-2 focus:ring-amber-400">${esc(savedAnswer || '')}</textarea>
-                        ${q.testText && q.testText.trim() ? `<div class="mt-3 p-3 bg-slate-50 border border-slate-200 rounded-xl space-y-2">
-                            <div class="text-[11px] font-semibold text-slate-600"><i class="fa-solid fa-flask mr-1"></i>ทดลองรันโค้ด (ระบบตรวจอัตโนมัติจะรันกับ Test Case ตอนส่งข้อสอบ ได้คะแนนตามสัดส่วนเคสที่ผ่าน)</div>
-                            <div class="text-[11px] text-slate-500">กด "รันโค้ด" ถ้าโปรแกรมมี <code>input()</code> จะมีช่องให้พิมพ์ในกรอบผลลัพธ์ พิมพ์แล้วกด Enter</div>
-                            <div class="flex flex-wrap gap-2"><button type="button" onclick="studentRun('run')" class="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-lg"><i class="fa-solid fa-play mr-1"></i>รันโค้ด</button>
-                            <button type="button" onclick="studentRun('check')" class="px-3 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold rounded-lg"><i class="fa-solid fa-vial-circle-check mr-1"></i>ตรวจกับตัวอย่าง</button>
-                            <button type="button" id="run-stop" onclick="cancelLive()" class="hidden px-3 py-1.5 bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold rounded-lg"><i class="fa-solid fa-stop mr-1"></i>หยุด</button>
-                            <span id="run-hint" class="hidden self-center text-xs font-semibold text-amber-700">⌨️ โปรแกรมกำลังรอรับค่า</span></div>
-                            <pre id="run-output" class="p-2.5 bg-slate-900 text-emerald-300 text-sm leading-7 rounded-lg whitespace-pre-wrap min-h-[2.5rem] max-h-72 overflow-y-auto"></pre>
-                        </div>` : ''}
+                        <textarea id="code-editor" rows="12" spellcheck="false" aria-label="ช่องเขียนโค้ด Python" oninput="saveCurrentStepAnswer(this.value)" placeholder="${esc(q.starterCode || '# เขียนโค้ดไพทอนตรงนี้...')}" class="w-full">${esc(savedAnswer || '')}</textarea>
+                        ${runPanelHTML(q)}
                     </div>
                 `;
             }
@@ -5816,6 +5901,7 @@
                 <h3 class="ex-q-text">${sanitizeQuestionHtml(q.text || '')}</h3>
                 ${inputHTML}
             `;
+            pyEditor(document.getElementById('code-editor'));
             renderExamProgress();
         }
 
@@ -6187,6 +6273,7 @@
             const none = !tempQuestions.length;
             document.getElementById('qe-dup').disabled = none; document.getElementById('qe-del').disabled = none;
             main.innerHTML = QE.tab === 'list' ? qeListTabHTML() : QE.tab === 'preview' ? qePreviewHTML() : qeEditHTML();
+            pyEditor(document.getElementById('qe-pv-code'));
             document.getElementById('qe-settings').innerHTML = QE.tab === 'edit' ? qeSettingsHTML() : '';
             qeRefreshSide();
         }
@@ -6315,18 +6402,15 @@
             let body = '';
             if (t === 'choice') body = `<div class="ex-opts" role="radiogroup">${(q.options || []).map((o, k) => `<label class="ex-opt"><input type="radio" name="qe_pv" ${QE.pv[i] === k ? 'checked' : ''} onchange="QE.pv[${i}] = ${k}"><span class="ex-dot" aria-hidden="true"></span><b class="ex-letter">${QE_TH[k] || k + 1}.</b><span class="ex-opt-t">${esc(o) || '<span class="text-slate-400">(ว่าง)</span>'}</span></label>`).join('')}</div>`;
             else if (t === 'subjective') body = `<label class="block text-xs font-semibold text-slate-600 mb-2">กรอกคำตอบข้อความสั้น:</label><input type="text" class="qe-in" placeholder="พิมพ์คำตอบของคุณ...">`;
-            else body = `<label class="block text-xs font-semibold text-slate-600 mb-2">ช่องสำหรับเขียนโค้ดภาษา Python:</label><textarea rows="8" spellcheck="false" placeholder="${esc(q.starterCode || '# เขียนโค้ดไพทอนตรงนี้...')}" class="w-full p-3 font-mono text-xs bg-slate-900 text-amber-300 rounded-xl border border-slate-700"></textarea>`;
-            const key = t === 'choice' ? (q.options && q.options[q.correctIndex] != null ? `${QE_TH[q.correctIndex] || q.correctIndex + 1}. ${esc(q.options[q.correctIndex])}` : '(ยังไม่ได้เลือก)') : `<pre class="whitespace-pre-wrap font-mono text-xs">${esc(q.correctAnswer || '(ยังไม่มีเฉลย)')}</pre>`;
+            else body = `<label class="block text-xs font-semibold text-slate-600 mb-2">ช่องสำหรับเขียนโค้ดภาษา Python:</label><textarea id="qe-pv-code" rows="12" spellcheck="false" aria-label="ช่องเขียนโค้ด Python" oninput="QE.pv[${i}] = this.value" placeholder="${esc(q.starterCode || '# เขียนโค้ดไพทอนตรงนี้...')}" class="w-full">${esc(typeof QE.pv[i] === 'string' ? QE.pv[i] : '')}</textarea>${runPanelHTML(q)}`;
             return `<div class="qe-card qe-pv">
-                <div class="qe-pv-note"><i class="fa-solid fa-eye"></i> มุมมองนักเรียน · ทดลองเลือกคำตอบได้ ไม่มีการบันทึก</div>
+                <div class="qe-pv-note"><i class="fa-solid fa-eye"></i> มุมมองนักเรียน · ทดลองตอบและรันโค้ดได้ ไม่มีการบันทึก · ดูเฉลยได้ที่แท็บแก้ไข</div>
                 <div class="ex-main-h"><span class="ex-step"><span aria-hidden="true">🗒️</span>ข้อที่ ${i + 1} จาก ${n}</span>${q.tag && q.tag !== 'ทั่วไป' ? `<span class="ex-tag">หมวด: ${esc(q.tag)}</span>` : ''}<span class="ex-tag">${qeNum(qePtsOf(q))} คะแนน · ${QE_DIFF[qeDiffOf(q)][0]}</span>
                     <div class="ex-bar"><div style="width:${(i + 1) / n * 100}%"></div></div></div>
                 <div class="ex-q"><h3 class="ex-q-text">${sanitizeQuestionHtml(q.text || '') || '<span class="text-slate-400">(ยังไม่มีโจทย์)</span>'}</h3>${body}</div>
                 <div class="ex-foot">
                     <button type="button" class="ex-btn ghost" onclick="qeGo(${i - 1})" ${i === 0 ? 'disabled' : ''}><i class="fa-solid fa-chevron-left"></i> ข้อก่อนหน้า</button>
-                    <label class="qe-pv-key"><input type="checkbox" ${QE.pvKey ? 'checked' : ''} onchange="QE.pvKey = this.checked; renderQuestionFields()"> แสดงเฉลย</label>
                     <button type="button" class="ex-btn primary" onclick="qeGo(${i + 1})" ${i === n - 1 ? 'disabled' : ''}>ข้อต่อไป <i class="fa-solid fa-chevron-right"></i></button></div>
-                ${QE.pvKey ? `<div class="qe-pv-ans"><b>เฉลย:</b> ${key}${q.explanation ? `<div class="mt-1"><b>คำอธิบาย:</b> ${esc(q.explanation)}</div>` : ''}</div>` : ''}
                 <div class="text-center mt-3"><button type="button" class="qe-btn ghost sm" onclick="qeTab('edit')"><i class="fa-solid fa-pen"></i> แก้ไขข้อนี้</button></div>
             </div>`;
         }
@@ -9235,7 +9319,8 @@
 
         // ---------- ตัวแก้ไขโค้ด ----------
         const advCodeEl = advEl('adv-code'), advGutterEl = advEl('adv-gutter');
-        function advGutter() { advGutterEl.innerHTML = advCodeEl.value.split('\n').map((_, i) => i + 1).join('<br>'); advGutterEl.scrollTop = advCodeEl.scrollTop; }
+        function advGutter() { advGutterEl.innerHTML = advCodeEl.value.split('\n').map((_, i) => i + 1).join('<br>'); advGutterEl.scrollTop = advCodeEl.scrollTop; if (advCodeEl._hl) advCodeEl._hl(); }
+        pyEditor(advCodeEl, true);
         advCodeEl.addEventListener('input', () => {
             advGutter(); clearTimeout(advDraftT);
             const id = advCurDraftId(); if (!id) return;
@@ -9249,7 +9334,6 @@
         });
         advCodeEl.addEventListener('scroll', () => { advGutterEl.scrollTop = advCodeEl.scrollTop; });
         advCodeEl.addEventListener('keydown', e => {
-            if (e.key === 'Tab') { e.preventDefault(); advCodeEl.setRangeText('    ', advCodeEl.selectionStart, advCodeEl.selectionEnd, 'end'); advCodeEl.dispatchEvent(new Event('input')); }
             if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); ADV.stage ? advCheck() : advRun(); }
         });
         advEl('adv-run').onclick = advRun;
