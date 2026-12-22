@@ -1486,11 +1486,15 @@
         .ce-btn.rt{background:#fffbeb;color:#92400e;border-color:#fcd34d}
         .ce-rt-sec{background:#fffbeb;border:1px solid #fde68a;border-radius:14px;padding:12px}
         .ce-inl{width:64px!important;display:inline-block!important;padding:2px 6px!important;margin:0 4px}
+        /* ช่องพิมพ์ค่าให้ input() ในกรอบผลลัพธ์ */
+        .run-in{display:inline-block;width:min(260px,70%);height:28px;padding:0 8px;font:inherit;line-height:1.2;color:#0f172a;background:#e0f2fe;border:2px solid #38bdf8;border-radius:6px;outline:none;vertical-align:middle}
+        .run-in:focus{box-shadow:0 0 0 3px rgba(56,189,248,.35)}.run-in::placeholder{color:#64748b;font-size:12px}
+        .run-typed{color:#fde68a}
         .ce-pk-list{max-height:55vh;overflow-y:auto;border:1px solid #e2e8f0;border-radius:12px}
         .ce-pk-row{display:flex;align-items:center;gap:8px;padding:7px 10px;border-bottom:1px solid #f1f5f9;font-size:13px;cursor:pointer}
-        .ce-pk-row:hover{background:#f8fafc}.ce-pk-row.auto{background:#fffbeb}
+        .ce-pk-row:hover{background:#f8fafc}.ce-pk-row.pass{background:#f0fdf4;box-shadow:inset 4px 0 #10b981}.ce-pk-row.fail{background:#fff1f2;box-shadow:inset 4px 0 #f43f5e}.ce-pk-row.pass:hover{background:#dcfce7}.ce-pk-row.fail:hover{background:#ffe4e6}
         .ce-pk-n{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#1e293b}
-        .ce-pk-s{font-weight:700;color:#047857;font-size:12px}.ce-pk-s.low{color:#be123c}.ce-pk-s.miss{color:#94a3b8;font-weight:500}
+        .ce-pk-row .ce-pass,.ce-pk-row .ce-fail{font-size:12px}.ce-pk-s{font-size:12px}.ce-pk-s.miss{color:#94a3b8;font-weight:500}
         .ce-pk-row em{font-style:normal;font-size:10.5px;color:#92400e;background:#fef3c7;border-radius:999px;padding:1px 7px}
         .ce-act{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:auto;padding-top:6px}
         .ce-go{font-family:'Mitr',sans-serif;font-size:15px;color:#fff;padding:8px 18px;border-radius:12px;background:linear-gradient(180deg,#f43f5e,#be123c);box-shadow:0 4px 0 #881337}
@@ -2001,14 +2005,14 @@
                         <span><strong>คำเตือนเรื่องความโปร่งใส:</strong> ตรวจพบการสลับหน้าจอออกนอกข้อสอบ <span id="tab-warning-count" class="font-bold">0</span> ครั้ง</span>
                     </div>
 
-                    <form id="exam-form" onsubmit="submitExam(event)">
+                    <form id="exam-form" onsubmit="event.preventDefault()"><!-- กด Enter ต้องไม่ส่งข้อสอบ: ส่งได้ทางปุ่ม + ยืนยัน หรือหมดเวลาเท่านั้น -->
                         <div id="single-question-container" class="ex-q"></div>
 
                         <div class="ex-foot">
                             <button type="button" id="btn-prev-question" onclick="navigateQuestion(-1)" class="ex-btn ghost"><i class="fa-solid fa-chevron-left"></i> ข้อก่อนหน้า</button>
                             <button type="button" id="btn-mark-question" onclick="toggleMarkQuestion()" class="ex-btn ghost mark"><i class="fa-regular fa-bookmark"></i> <span>ทำเครื่องหมาย</span></button>
                             <button type="button" id="btn-next-question" onclick="navigateQuestion(1)" class="ex-btn primary">ข้อต่อไป <i class="fa-solid fa-chevron-right"></i></button>
-                            <button type="submit" id="btn-submit-exam" class="hidden ex-btn send"><i class="fa-solid fa-paper-plane"></i> ส่งคำตอบทั้งหมด</button>
+                            <button type="button" id="btn-submit-exam" onclick="askSubmitExam()" class="hidden ex-btn send"><i class="fa-solid fa-paper-plane"></i> ส่งคำตอบทั้งหมด</button>
                         </div>
                     </form>
                 </div>
@@ -2512,13 +2516,12 @@
                                 <textarea id="adv-code" class="font-code flex-1 bg-transparent text-slate-100 p-3 outline-none resize-none text-sm leading-relaxed whitespace-pre" style="tab-size:4" spellcheck="false"></textarea>
                             </div>
                         </div>
-                        <textarea id="adv-stdin" rows="2" placeholder="Input สำหรับปุ่ม Run (ถ้าโปรแกรมมี input() ให้พิมพ์ทีละบรรทัด)" class="w-full p-2 font-code text-xs border-2 border-white rounded-xl bg-white/90 shadow"></textarea>
                         <div class="grid grid-cols-3 gap-3">
                             <button id="adv-run" class="adv-btn bg-gradient-to-b from-sky-500 to-sky-600 text-white font-game py-3 rounded-xl shadow-[0_4px_0_#0369a1]">▶ Run</button>
                             <button id="adv-check" class="adv-btn bg-gradient-to-b from-green-500 to-green-600 text-white font-game py-3 rounded-xl shadow-[0_4px_0_#15803d]">✅ ตรวจคำตอบ</button>
                             <button id="adv-clear" class="adv-btn bg-slate-100 text-slate-700 font-game py-3 rounded-xl shadow-[0_4px_0_#cbd5e1]">↺ เริ่มใหม่</button>
                         </div>
-                        <div class="text-[11px] text-slate-500 text-center">Run = ทดลองรันกับ Input ด้านบน · ตรวจคำตอบ = รันกับ Test Case ทั้งหมด (Ctrl+Enter)</div>
+                        <div class="text-[11px] text-slate-500 text-center">Run = ทดลองรัน ถ้ามี input() จะมีช่องให้พิมพ์ในผลลัพธ์ · ตรวจคำตอบ = รันกับ Test Case ทั้งหมด (Ctrl+Enter)</div>
                         <div id="adv-result" class="rounded-2xl border-2 border-slate-200 bg-slate-50 p-4 min-h-[10rem] overflow-auto"></div>
                     </div>
                 </div>
@@ -3070,6 +3073,8 @@
         }
         async function handleLogout(quiet) {
             try { advFlushDraft(true); ADV.stage = null; ADV.free = false; } catch (e) {}
+            hideResumeBar();
+            if (activeExamState) { try { await flushProgress(); } catch (e) {} }
             if (activeExamState) { clearInterval(activeExamState.timerInterval); try { removeAntiCheatingListeners(); } catch (e) {} activeExamState = null; }
             clearTimeout(_saveT);
             if (sb) await sb.auth.signOut();
@@ -3189,9 +3194,12 @@
             return o;
         }
         function saveDraft() { if (!activeExamState || !sb) return; clearTimeout(_saveT); _saveT = setTimeout(flushProgress, 1200); }
-        async function flushProgress() { const a = activeExamState; if (!a || a.grading) return; await sb.rpc(a.kind === 'course' ? 'save_course_exam_progress' : 'save_progress', { p_session: a.sessionId, p_answers: answersById(), p_index: a.currentIndex, p_tabs: a.tabSwitchCount || 0 }); }
+        async function flushProgress() { const a = activeExamState; if (!a || a.grading) return; return await sb.rpc(a.kind === 'course' ? 'save_course_exam_progress' : 'save_progress', { p_session: a.sessionId, p_answers: answersById(), p_index: a.currentIndex, p_tabs: a.tabSwitchCount || 0 }); }
         function clearDraft() { }
         function beginFromPayload(d) {
+            hideResumeBar();
+            // มีข้อสอบอื่นค้างอยู่ในหน้าเดียวกัน: บันทึกแล้วหยุดตัวจับเวลาเดิม ไม่ให้เวลาของชุดเก่ามาส่งชุดใหม่
+            if (activeExamState) { if (activeExamState.sessionId !== d.session_id) flushProgress(); clearInterval(activeExamState.timerInterval); clearTimeout(_saveT); }
             const ua = {};
             d.questions.forEach((q, i) => { const v = d.answers && d.answers[q.id]; if (v === undefined || v === null) return; if (q.type === 'choice') { const k = (q.optOrder || []).indexOf(Number(v)); if (k >= 0) ua[i] = k; } else ua[i] = v; });
             activeExamState = { kind: d.kind === 'course' ? 'course' : 'unit', sessionId: d.session_id, unitId: d.unit_id, unitTitle: d.unit_title, examType: d.exam_type, questions: d.questions, currentIndex: Math.min(d.current_index || 0, d.questions.length - 1), userAnswers: ua, startTime: Date.now(), endAt: Date.now() + d.seconds_left * 1000, timeLeft: d.seconds_left, tabSwitchCount: d.tab_switches || 0 };
@@ -3201,28 +3209,94 @@
             if (!currentUser || currentUser.isTeacher) { showToast('กรุณาเข้าสู่ระบบด้วยบัญชีนักเรียนก่อนทำข้อสอบ', 'warning'); openLoginModal(); return; }
             const { data, error } = await sb.rpc('start_exam', { p_unit: unitId, p_type: examType });
             if (error) { showToast(friendly(error.message), 'warning'); debLoad(); return; }
-            beginFromPayload(data);
+            openStarted(data);
         }
-        async function checkActiveExam() {
+        // กด "เริ่ม" แล้วได้รอบเดิมที่หมดเวลาไปแล้ว → บอกก่อน ไม่ส่งข้อสอบเอง (นักเรียนอาจขอให้ครูเปิดรอบใหม่)
+        function openStarted(d) {
+            if (d.seconds_left > 0) { beginFromPayload(d); return; }
+            const n = Object.values(d.answers || {}).filter(v => v !== null && String(v).trim() !== '').length, code = d.questions.some(q => q.type === 'coding');
+            d._at = Date.now(); PENDING_EXAM = d;
+            showDlg(`<div class="font-bold text-lg text-slate-900">⏰ รอบสอบเดิมหมดเวลาแล้ว</div>
+                <p class="text-sm text-slate-600">${esc(d.unit_title)} (${examTypeLabel(d.exam_type)})<br>คุณเคยเริ่มทำชุดนี้ไว้ก่อนหน้านี้แต่ยังไม่ได้ส่ง ตอบไว้ <b>${n}</b> / ${d.questions.length} ข้อ</p>
+                <p class="text-sm text-rose-700 bg-rose-50 rounded-lg p-2">ถ้าส่งตอนนี้ จะได้คะแนนจากคำตอบที่บันทึกไว้เท่านั้น${code ? ' และข้อเขียนโปรแกรมจะไม่ได้คะแนน' : ''}<br>ถ้าเข้าสอบไม่ได้เพราะระบบขัดข้อง <b>อย่าเพิ่งส่ง</b> ให้แจ้งครูก่อน</p>
+                <div class="flex gap-2"><button type="button" id="ex-back" onclick="closeDlg()" class="flex-1 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-sm font-bold">ยังไม่ส่ง</button>
+                <button type="button" onkeydown="noEnter(event)" onclick="resumePending()" class="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-sm">ส่งคำตอบที่บันทึกไว้</button></div>`);
+            document.getElementById('ex-back')?.focus();
+        }
+        async function checkActiveExam(sid) {
             if (!sb || !currentUser || currentUser.isTeacher || activeExamState) return;
-            let { data } = await sb.rpc('get_active_exam');
-            if (!data && CE_OK) { try { const r = await sb.rpc('get_active_course_exam'); if (!r.error) data = r.data; } catch (_) { } }
-            if (!data) return;
-            PENDING_EXAM = data;
+            let { data, error } = await sb.rpc('get_active_exam');
+            // มีค้างทั้งรายหน่วยและกลางภาค/ปลายภาค: เลือกชุดที่ระบุ (sid) ก่อน ไม่ระบุ = ชุดที่ยังเหลือเวลา
+            if (CE_OK) { try { const r = await sb.rpc('get_active_course_exam'); if (r.error) error = r.error; else if (r.data && (!data || (sid ? r.data.session_id === sid : !(data.seconds_left > 0) && r.data.seconds_left > 0))) data = r.data; } catch (e) { error = e; } }
+            if (sid && data && data.session_id !== sid) data = null;
+            if (!data) { if (error) { if (document.getElementById('exam-resume-bar')) showToast('เชื่อมต่อไม่สำเร็จ ลองกดทำต่ออีกครั้ง', 'error'); return; } return 'none'; }
+            if (activeExamState) return;
+            data._at = Date.now(); PENDING_EXAM = data;
             const left = data.seconds_left;
             showDlg(`<div class="font-bold text-slate-900"><i class="fa-solid fa-clock-rotate-left text-amber-500 mr-1"></i>พบข้อสอบที่ทำค้างไว้</div>
                 <p class="text-sm text-slate-600 leading-relaxed">${esc(data.unit_title)} (${examTypeLabel(data.exam_type)})<br>${left > 0 ? 'เวลาที่เหลือ ' + Math.floor(left / 60) + ' นาที ' + (left % 60) + ' วินาที' : 'หมดเวลาแล้ว ระบบจะส่งคำตอบที่บันทึกไว้'}</p>
-                <div class="flex gap-2"><button onclick="resumePending()" class="flex-1 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg text-sm font-bold">${left > 0 ? 'ทำต่อ' : 'ส่งคำตอบ'}</button>
-                <button onclick="closeDlg()" class="px-3 py-2 bg-slate-100 hover:bg-slate-200 rounded-lg text-sm">ไว้ทีหลัง</button></div>`);
+                <div class="flex gap-2"><button type="button" ${left > 0 ? '' : 'onkeydown="noEnter(event)"'} onclick="resumePending()" class="flex-1 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg text-sm font-bold">${left > 0 ? 'ทำต่อ' : 'ส่งคำตอบ'}</button>
+                <button onclick="examLater()" class="px-3 py-2 bg-slate-100 hover:bg-slate-200 rounded-lg text-sm">ไว้ทีหลัง</button></div>`);
         }
-        function resumePending() { closeDlg(); if (PENDING_EXAM) beginFromPayload(PENDING_EXAM); }
-        async function submitExam(e) {
-            if (e && e.preventDefault) e.preventDefault();
+        function resumePending() {
+            closeDlg(); const d = PENDING_EXAM; if (!d) return;
+            // หักเวลาที่ผ่านไประหว่างเปิดหน้าต่างค้างไว้
+            beginFromPayload({ ...d, seconds_left: Math.max(0, d.seconds_left - Math.floor((Date.now() - (d._at || Date.now())) / 1000)) });
+        }
+        // ---------- ออกจากหน้าสอบกลางคัน: บันทึกคำตอบแล้วหยุดที่หน้านี้ ไม่ส่งข้อสอบแทนนักเรียน ----------
+        function askLeaveExam(viewId) {
+            const a = activeExamState; if (!a) return;
+            const code = a.questions.some(q => q.type === 'coding');
+            showDlg(`<div class="font-bold text-lg text-slate-900">🚪 ออกจากหน้าสอบ?</div>
+                <ul class="text-sm text-slate-600 space-y-1 list-disc pl-5"><li>ระบบบันทึกคำตอบไว้ให้ แต่ <b>ยังไม่ส่งข้อสอบ</b></li>
+                <li class="text-rose-700"><b>เวลายังเดินต่อ</b> เหลือ ${Math.floor(a.timeLeft / 60)} นาที ต้องกลับมาส่งก่อนหมดเวลา</li>${code ? '<li>ถ้ากลับมาส่งช้าหลังหมดเวลา ข้อเขียนโปรแกรมจะไม่ได้คะแนน</li>' : ''}</ul>
+                <div class="flex gap-2"><button type="button" id="ex-back" onclick="closeDlg()" class="flex-1 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-sm font-bold">กลับไปทำต่อ</button>
+                <button type="button" onclick="leaveExam('${viewId}', this)" class="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-sm">ออกไปก่อน</button></div>`);
+            document.getElementById('ex-back')?.focus();
+        }
+        async function leaveExam(viewId, btn) {
             const a = activeExamState; if (!a || a.grading) return;
-            if (e && e.isTrusted && a.timeLeft > 0) {
-                const left = a.questions.filter((_, i) => !examAnswered(i)).length;
-                if (left && !confirm(`ยังมีอีก ${left} ข้อที่ยังไม่ได้ตอบ ต้องการส่งคำตอบเลยหรือไม่?`)) return;
-            }
+            if (btn) btn.disabled = true;
+            clearTimeout(_saveT);
+            let bad = null; try { const r = await flushProgress(); bad = r && r.error; } catch (e) { bad = e; }
+            if (activeExamState !== a || a.grading) return;
+            if (bad) { if (btn) btn.disabled = false; showToast('บันทึกคำตอบไม่สำเร็จ ยังไม่ออกจากหน้าสอบ ตรวจอินเทอร์เน็ตแล้วลองใหม่', 'error'); return; }
+            clearTimeout(_saveT); clearInterval(a.timerInterval); removeAntiCheatingListeners(); activeExamState = null;
+            closeDlg(); showResumeBar(a.unitTitle, a.examType, a.endAt, a.sessionId); navigateTo(viewId);
+        }
+        // แถบ "มีข้อสอบที่ยังไม่ได้ส่ง" ให้กลับไปทำต่อได้จากทุกหน้า
+        function showResumeBar(title, type, endAt, sid) {
+            hideResumeBar();
+            const b = document.createElement('div'); b.id = 'exam-resume-bar'; b.setAttribute('role', 'status');
+            b.className = 'fixed left-1/2 -translate-x-1/2 z-50 bg-amber-50 border-2 border-amber-400 rounded-2xl shadow-2xl p-3 flex items-center gap-3 text-sm text-amber-900';
+            b.style.cssText = 'bottom:84px;width:min(94vw,520px)';
+            b.innerHTML = `<div class="flex-1 min-w-0"><b>⏳ ยังไม่ได้ส่งข้อสอบ</b><div class="text-xs truncate">${esc(title)} (${examTypeLabel(type)}) · หมดเวลา ${new Date(endAt).toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' })} น.</div></div>
+                <button type="button" onclick="reopenExam('${esc(sid)}')" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl font-bold whitespace-nowrap">ทำต่อ</button>`;
+            document.body.appendChild(b);
+        }
+        function hideResumeBar() { document.getElementById('exam-resume-bar')?.remove(); }
+        async function reopenExam(sid) { if (await checkActiveExam(sid) === 'none') { hideResumeBar(); showToast('ข้อสอบชุดนี้ถูกส่งไปแล้ว', 'info'); loadAll(); } }
+        function examLater() { closeDlg(); const d = PENDING_EXAM; if (d) showResumeBar(d.unit_title, d.exam_type, d._at + d.seconds_left * 1000, d.session_id); }
+        // นักเรียนกดปุ่มส่ง → ถามยืนยันทุกครั้ง (แม้ตอบครบแล้ว) · โฟกัสอยู่ที่ "กลับไปทำต่อ" เพื่อไม่ให้ Enter/ดับเบิลคลิกกลายเป็นการส่ง
+        function noEnter(e) { if (e.key === 'Enter') e.preventDefault(); } // ปุ่มส่งข้อสอบไม่รับ Enter ต้องคลิก (ผู้ใช้แป้นพิมพ์ใช้ Space ได้)
+        function askSubmitExam() {
+            const a = activeExamState; if (!a || a.grading) return;
+            if (a.timeLeft <= 0) { submitExam(true); return; }
+            const left = a.questions.map((_, i) => i).filter(i => !examAnswered(i));
+            showDlg(`<div class="font-bold text-lg text-slate-900">📨 ยืนยันส่งข้อสอบ?</div>
+                <p class="text-sm text-slate-600">ตอบแล้ว <b>${a.questions.length - left.length}</b> / ${a.questions.length} ข้อ · เวลาเหลือ <b>${Math.floor(a.timeLeft / 60)}</b> นาที</p>
+                ${left.length ? `<div class="text-sm text-rose-700 bg-rose-50 border border-rose-200 rounded-lg p-2.5"><b>⚠️ ยังไม่ได้ทำ ${left.length} ข้อ</b> กดเลขข้อเพื่อกลับไปทำ
+                    <div class="flex flex-wrap gap-1.5 mt-2 max-h-40 overflow-y-auto">${left.map(i => `<button type="button" class="ex-miss min-w-[2.25rem] h-9 px-2 bg-white hover:bg-rose-100 border-2 border-rose-300 rounded-lg font-bold" onclick="closeDlg();jumpToQuestion(${i})" aria-label="ไปทำข้อที่ ${i + 1}">${i + 1}</button>`).join('')}</div></div>`
+                    : '<p class="text-sm text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-lg p-2.5">✅ ตอบครบทุกข้อแล้ว</p>'}
+                <p class="text-xs text-slate-500">ส่งแล้วจะกลับมาแก้คำตอบไม่ได้ · ต้องคลิกปุ่มยืนยันเท่านั้น (กด Enter ไม่ส่ง)</p>
+                <div class="flex gap-2"><button type="button" id="ex-back" onclick="closeDlg()" class="flex-1 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-sm font-bold">กลับไปทำต่อ</button>
+                <button type="button" id="ex-send" onkeydown="noEnter(event)" onclick="submitExam(false)" class="px-4 py-2.5 ${left.length ? 'bg-rose-600 hover:bg-rose-700' : 'bg-emerald-600 hover:bg-emerald-700'} text-white rounded-xl text-sm font-bold">${left.length ? 'ยืนยันส่งทั้งที่ไม่ครบ' : 'ยืนยันส่งข้อสอบ'}</button></div>`);
+            document.getElementById('ex-back')?.focus();
+        }
+        // auto = true เมื่อหมดเวลา
+        async function submitExam(auto) {
+            const a = activeExamState; if (!a || a.grading) return;
+            closeDlg();
             clearInterval(a.timerInterval); removeAntiCheatingListeners(); clearTimeout(_saveT);
             a.grading = true; showToast('กำลังตรวจคำตอบ...', 'info');
             const grades = await gradeAllCoding(); const coding = {};
@@ -3240,7 +3314,7 @@
                 ? examResultsData.filter(r => r.studentId === currentUser.studentId && r.unitId === a.unitId && r.examType === 'pre').sort((x, y) => String(y.timestamp).localeCompare(String(x.timestamp)))[0] : null;
             const answered = a.questions.filter((_, i) => { const v = a.userAnswers[i]; return !(v === undefined || v === null || String(v).trim() === ''); }).length;
             await loadAll(); navigateTo(a.kind === 'course' ? 'units' : 'analytics');
-            showScoreResult({ kind: a.kind, title: a.unitTitle, type: data.exam_type, score: +data.score, total: +data.total, fullScore: a.kind === 'course' && data.full_score != null ? +data.full_score : null,
+            showScoreResult({ auto: auto === true, kind: a.kind, title: a.unitTitle, type: data.exam_type, score: +data.score, total: +data.total, fullScore: a.kind === 'course' && data.full_score != null ? +data.full_score : null,
                 answered, count: a.questions.length, pre: pre && +pre.total ? +pre.score / +pre.total : null, attemptId: data.attempt_id, examId: a.kind === 'course' ? a.unitId : null,
                 review: a.kind === 'course' ? !!data.show_review : data.exam_type === 'post' });
         }
@@ -3270,7 +3344,7 @@
             const note = r.type === 'pre' ? 'แบบทดสอบก่อนเรียนใช้วัดพื้นฐาน ไม่ต้องกังวลกับคะแนน ตั้งใจเรียนแล้วไปทำหลังเรียนกันต่อ!'
                 : rtNote ? rtNote : r.review ? 'กด "ดูเฉลย" เพื่อทบทวนข้อที่ตอบผิด' : r.kind === 'course' ? 'ครูจะเปิดให้ดูเฉลยภายหลัง' : '';
             showDlg(`<div class="text-center space-y-1" role="status" aria-live="polite">
-                    <div class="text-xs font-bold text-slate-500">${rx && ceIsRetake(rx) ? '🔁 สอบแก้ · ' : ''}${esc(typeName)} · ส่งเรียบร้อยแล้ว</div>
+                    <div class="text-xs font-bold text-slate-500">${rx && ceIsRetake(rx) ? '🔁 สอบแก้ · ' : ''}${esc(typeName)} · ${r.auto ? '⏰ หมดเวลา ระบบส่งให้อัตโนมัติ' : 'ส่งเรียบร้อยแล้ว'}</div>
                     <div class="font-bold text-slate-900 leading-snug">${esc(r.title || '')}</div>
                 </div>
                 <div class="sr-ring" style="--p:${p};--c:${lv[2]};color:${lv[2]}" aria-label="ได้ ${ceFmt(r.score)} จาก ${ceFmt(r.total)} คะแนน ร้อยละ ${p}">
@@ -3321,7 +3395,52 @@
             if (Sk.builtinFiles === undefined || Sk.builtinFiles['files'][x] === undefined) throw "File not found: '" + x + "'";
             return Sk.builtinFiles['files'][x];
         }
+        // รันแบบโต้ตอบ: เจอ input() แล้วหยุดรอให้พิมพ์ในช่องที่แทรกอยู่ในผลลัพธ์ (ใช้ตอนกด "รันโค้ด")
+        // PY_LIVE = หมายเลขการรันล่าสุด · มีการรันใหม่/ตรวจ/กดหยุด → การรันที่ค้างรอ input จะถูกทิ้ง ไม่กลับมาทำงานต่อ
+        let PY_LIVE = 0, PY_CANCEL = null;
+        function cancelLive() { PY_LIVE++; const f = PY_CANCEL; PY_CANCEL = null; if (f) f(); }
+        function runPyLive(code, box, onWait) {
+            cancelLive(); const id = PY_LIVE;
+            return new Promise(res => {
+                if (typeof Sk === 'undefined') return res({ out: '', err: 'โหลดตัวรันไพทอน (Skulpt) ไม่สำเร็จ' });
+                box.textContent = '';
+                let buf = '', len = 0, over = false;
+                const flush = () => { if (buf) { box.appendChild(document.createTextNode(buf)); buf = ''; box.scrollTop = box.scrollHeight; } };
+                const done = err => { if (id !== PY_LIVE) return; flush(); onWait(false); res({ out: len ? 'x' : '', err }); };
+                Sk.configure({
+                    output: t => { if (len < 50000) { buf += t; len += t.length; } else over = true; },
+                    read: builtinRead,
+                    inputfun: () => new Promise(ok => {
+                        flush(); onWait(true);
+                        const inp = document.createElement('input');
+                        inp.type = 'text'; inp.className = 'run-in'; inp.autocomplete = 'off'; inp.spellcheck = false; inp.setAttribute('autocapitalize', 'off');
+                        inp.setAttribute('aria-label', 'พิมพ์ค่าที่ส่งให้ input() แล้วกด Enter'); inp.placeholder = 'พิมพ์แล้วกด Enter';
+                        inp.addEventListener('keydown', e => {
+                            if (e.key !== 'Enter' || e.isComposing) return;
+                            e.preventDefault();
+                            if (id !== PY_LIVE) return;
+                            const v = inp.value, sp = document.createElement('span');
+                            sp.className = 'run-typed'; sp.textContent = v + '\n'; inp.replaceWith(sp); len += v.length + 1;
+                            PY_CANCEL = null; onWait(false); Sk.execStart = new Date(); // ไม่นับเวลาที่รอพิมพ์เป็นเวลาทำงานของโปรแกรม
+                            ok(v);
+                        });
+                        PY_CANCEL = () => { inp.replaceWith(document.createTextNode('\n[หยุดการทำงานแล้ว]')); onWait(false); };
+                        box.appendChild(inp); inp.focus({ preventScroll: true }); inp.scrollIntoView({ block: 'nearest' });
+                    }),
+                    __future__: Sk.python3, execLimit: GR_LIMIT,
+                    timeoutMsg: () => 'หมดเวลา (โปรแกรมทำงานนานเกิน ' + GR_LIMIT / 1000 + ' วินาที)'
+                });
+                Sk.misceval.asyncToPromise(() => Sk.importMainWithBody('<stdin>', false, String(code), true))
+                    .then(() => done(over ? 'ผลลัพธ์ยาวเกินกำหนด' : null))
+                    .catch(e => done(String(e && e.toString ? e.toString() : e)));
+            });
+        }
+        function runWaitUI(on) {
+            document.getElementById('run-stop')?.classList.toggle('hidden', !on);
+            document.getElementById('run-hint')?.classList.toggle('hidden', !on);
+        }
         function runPy(code, stdin) {
+            cancelLive(); // ยกเลิกการรันแบบโต้ตอบที่ค้างรอ input อยู่ (ใช้ตัวรันร่วมกัน)
             return new Promise(res => {
                 if (typeof Sk === 'undefined') return res({ out: '', err: 'โหลดตัวรันไพทอน (Skulpt) ไม่สำเร็จ' });
                 let out = '', over = false, li = 0;
@@ -3331,14 +3450,14 @@
                     Sk.configure({
                         output: t => { if (out.length < 50000) out += t; else over = true; },
                         read: builtinRead,
-                        inputfun: () => { if (li < lines.length) return lines[li++]; throw new Sk.builtin.EOFError('EOF when reading a line'); },
+                        inputfun: () => { if (li < lines.length) return lines[li++]; throw new Sk.builtin.Exception('EOFError: EOF when reading a line'); } /* Skulpt 1.2 ไม่มี EOFError */,
                         __future__: Sk.python3, execLimit: GR_LIMIT,
                         timeoutMsg: () => 'หมดเวลา (โปรแกรมทำงานนานเกิน ' + GR_LIMIT / 1000 + ' วินาที)'
                     });
                 } catch (e) { return res({ out: '', err: String(e) }); }
                 Sk.misceval.asyncToPromise(() => Sk.importMainWithBody('<stdin>', false, String(code), true))
                     .then(() => res({ out, err: over ? 'ผลลัพธ์ยาวเกินกำหนด' : null }))
-                    .catch(e => res({ out, err: String(e && e.toString ? e.toString() : e) }));
+                    .catch(e => res({ out, err: String(e && e.toString ? e.toString() : e).replace(/^Exception: (?=EOFError)/, '') }));
             });
         }
         async function gradeCode(q, code) {
@@ -3366,12 +3485,15 @@
             const q = activeExamState.questions[activeExamState.currentIndex];
             const code = String(activeExamState.userAnswers[activeExamState.currentIndex] || '');
             const box = document.getElementById('run-output');
-            box.textContent = 'กำลังรัน...';
+            if (activeExamState.grading) return;
+            runWaitUI(false);
             if (mode === 'run') {
-                const r = await runPy(code, document.getElementById('run-stdin').value);
-                box.textContent = ((r.out || '') + (r.err ? '\n[ข้อผิดพลาด] ' + r.err + pyExplainText(r.err) : '')) || '(ไม่มีผลลัพธ์)';
+                const r = await runPyLive(code, box, runWaitUI);
+                if (r.err) box.appendChild(document.createTextNode('\n[ข้อผิดพลาด] ' + r.err + pyExplainText(r.err)));
+                else if (!r.out) box.textContent = '(ไม่มีผลลัพธ์)';
                 return;
             }
+            box.textContent = 'กำลังรัน...';
             const ts = parseTests(q.testText).filter(t => !t.hidden);
             if (!ts.length) { box.textContent = 'ข้อนี้ไม่มีตัวอย่างให้ทดสอบ'; return; }
             const out = [];
@@ -3644,7 +3766,7 @@
             if (!currentUser || currentUser.isTeacher) { showToast('กรุณาเข้าสู่ระบบด้วยบัญชีนักเรียนก่อนสอบ', 'warning'); return; }
             const x = COURSE_EXAMS.find(e => e.id === id); if (!x) return;
             showDlg(`<div class="font-game text-lg text-slate-900">${ceIsRetake(x) ? '🔁' : CE_KIND[x.kind][2]} ${esc(x.title)}</div>
-                <ul class="text-sm text-slate-600 space-y-1 list-disc pl-5">${ceIsRetake(x) ? `<li class="text-rose-700"><b>สอบแก้: คะแนนสูงสุดที่ได้ ${ceFmt(x.retakeCap ?? 70)}%</b> ถ้าได้ต่ำกว่าคะแนนเดิม ระบบใช้คะแนนเดิม</li>` : ''}<li>จำนวน <b>${ceCount(x)}</b> ข้อ · เวลา <b>${x.timeLimit}</b> นาที</li><li>เมื่อกดเริ่ม เวลาจะเดินทันที และหมดเวลาแล้วระบบส่งคำตอบอัตโนมัติ</li>
+                <ul class="text-sm text-slate-600 space-y-1 list-disc pl-5">${ceIsRetake(x) ? `<li class="text-rose-700"><b>สอบแก้: คะแนนสูงสุดที่ได้ ${ceFmt(x.retakeCap ?? 70)}%</b> ถ้าได้ต่ำกว่าคะแนนเดิม ระบบใช้คะแนนเดิม</li>` : ''}<li>จำนวน <b>${ceCount(x)}</b> ข้อ · เวลา <b>${x.timeLimit}</b> นาที</li><li>เมื่อกดเริ่ม เวลาจะเดินทันที และหมดเวลาแล้วระบบส่งคำตอบอัตโนมัติ</li>${x.closeAt && Date.parse(x.closeAt) < Date.now() + x.timeLimit * 60000 ? `<li class="text-rose-700"><b>ข้อสอบปิดเวลา ${new Date(x.closeAt).toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' })} น.</b> ถ้าเริ่มตอนนี้จะมีเวลาทำประมาณ ${Math.max(0, Math.floor((Date.parse(x.closeAt) - Date.now()) / 60000))} นาที</li>` : ''}
                 <li>ห้ามสลับหน้าจอระหว่างสอบ ระบบบันทึกจำนวนครั้งที่สลับ</li><li>สอบได้ ${x.maxAttempts} ครั้ง${x.maxAttempts > 1 ? ' (ใช้คะแนนครั้งที่ดีที่สุด)' : ''}</li></ul>
                 <div class="flex gap-2"><button onclick="ceGo('${esc(id)}')" class="flex-1 py-2 bg-rose-600 hover:bg-rose-700 text-white rounded-lg text-sm font-bold">▶ เริ่มสอบ</button>
                 <button onclick="closeDlg()" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 rounded-lg text-sm">ยกเลิก</button></div>`);
@@ -3655,7 +3777,7 @@
             if (error) { const m = String(error.message || '');
                 showToast(/exam_closed/.test(m) ? 'ข้อสอบนี้ยังไม่เปิดให้สอบ หรือหมดเวลาสอบแล้ว' : /no_attempts_left/.test(m) ? 'ใช้สิทธิ์สอบครบแล้ว' : /not_eligible/.test(m) ? 'คุณไม่มีสิทธิ์สอบแก้ในรอบนี้ (สอบถามครูผู้สอน)' : /no_questions/.test(m) ? 'ข้อสอบนี้ยังไม่มีคำถาม (รอครูกำหนดผังข้อสอบ)' : friendly(m), 'warning');
                 debLoad(); return; }
-            beginFromPayload(data);
+            openStarted(data);
         }
         async function openCourseReview(rid) {
             const r = CE_RESULTS.find(x => x.rid === rid), x = r ? COURSE_EXAMS.find(e => e.id === r.examId) : null;
@@ -3869,10 +3991,10 @@
                 .sort((a, b) => String(a.class + '/' + a.room).localeCompare(String(b.class + '/' + b.room), 'th', { numeric: true }) || (+a.number || 0) - (+b.number || 0));
             CE.pick = { id, sel: new Set(CE_RETAKE.filter(r => r.examId === id).map(r => r.uid)) };
             const rows = pool.map(s => { const b = ceBest(p.id, s.uid), pc = b ? cePct(b) : null, auto = x.retakeBelow != null && pc != null && pc < x.retakeBelow;
-                return `<label class="ce-pk-row ${auto ? 'auto' : ''}" data-room="${esc(s.class + '/' + s.room)}" data-pct="${pc == null ? '' : pc}">
+                return `<label class="ce-pk-row ${auto ? 'auto' : ''} ${pc == null ? '' : pc >= CE_PASS ? 'pass' : 'fail'}" data-room="${esc(s.class + '/' + s.room)}" data-pct="${pc == null ? '' : pc}">
                     <input type="checkbox" value="${esc(s.uid)}" ${CE.pick.sel.has(s.uid) || auto ? 'checked' : ''} ${auto ? 'disabled' : ''} onchange="ceRetakeTick(this)">
                     <span class="ce-pk-n">${esc(s.class)}/${esc(s.room)} #${esc(s.number)} ${esc(s.firstname)} ${esc(s.lastname)}</span>
-                    <span class="ce-pk-s ${pc == null ? 'miss' : pc < 50 ? 'low' : ''}">${pc == null ? 'ขาดสอบ' : Math.round(pc) + '%'}</span>
+                    <span class="${pc == null ? 'ce-pk-s miss' : pc >= CE_PASS ? 'ce-pass' : 'ce-fail'}">${pc == null ? 'ขาดสอบ' : Math.round(pc * 10) / 10 + '%'}</span>
                     ${auto ? '<em>อัตโนมัติ</em>' : ''}</label>`; }).join('');
             const rooms = [...new Set(pool.map(s => s.class + '/' + s.room))];
             let box = document.getElementById('ce-modal');
@@ -3889,6 +4011,7 @@
                         <button type="button" class="ce-mini" onclick="ceRetakeQuick('low')">＋ คะแนน &lt; 50%</button>
                         <button type="button" class="ce-mini" onclick="ceRetakeQuick('none')">ล้างที่เลือก</button>
                         <span id="ce-pk-count" class="ml-auto text-xs font-bold text-slate-600"></span></div>
+                    <div class="ce-legend" style="margin-left:0"><span class="ce-pass">ผ่าน ≥ ${CE_PASS}%</span><span class="ce-fail">ไม่ผ่าน &lt; ${CE_PASS}%</span></div>
                     <div class="ce-pk-list custom-scrollbar">${rows || '<div class="text-xs text-slate-400 p-4 text-center">ยังไม่มีนักเรียนในรายวิชานี้</div>'}</div>
                 </div>
                 <div class="p-4 border-t border-slate-200 flex gap-2 justify-end"><button type="button" onclick="ceClose()" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 rounded-xl text-sm">ยกเลิก</button>
@@ -4011,6 +4134,28 @@
                     options: { maintainAspectRatio: false, plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => `${c.raw} คน` } } }, scales: { y: { beginAtZero: true, ticks: { precision: 0 } }, x: { grid: { display: false } } } } });
             }
             if (!keep) document.getElementById('ce-res-card')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+        // ---------- ครู: ลบผลสอบรายหน่วย 1 ครั้ง ให้นักเรียนสอบใหม่ (sql/reset-unit-attempt.sql) ----------
+        function askResetAttempt(rid) {
+            const r = examResultsData.find(x => x.rid === rid); if (!r || !CAN_EDIT) return;
+            const u = unitsData.find(x => x.id === r.unitId), pre = r.examType === 'pre', open = u && (pre ? u.isPreOpen : u.isPostOpen);
+            showDlg(`<div class="font-bold text-rose-700">ลบผลสอบ${pre ? 'ก่อนเรียน' : 'หลังเรียน'}ของ ${r.studentName}?</div>
+                <div class="text-sm text-slate-700"><b>${u ? u.title : '(หน่วยถูกลบ)'}</b><br>คะแนน ${ceFmt(r.score)}/${ceFmt(r.total)} · ${thDateTime(r.timestamp)}</div>
+                <p class="text-xs text-slate-500 leading-relaxed">คะแนนและคำตอบครั้งนี้จะถูก<b>ลบถาวร กู้คืนไม่ได้</b> แล้วนักเรียนจะสอบใหม่ได้ ถ้านักเรียนมีสิทธิ์รับเกียรติบัตรจากคะแนนนี้ สถานะอาจเปลี่ยนจนกว่าจะสอบใหม่</p>
+                ${open ? '' : `<p class="text-xs text-amber-800 bg-amber-50 rounded-lg p-2">⚠️ ตอนนี้ปิดสอบ${pre ? 'ก่อนเรียน' : 'หลังเรียน'}ของหน่วยนี้อยู่ ต้องเปิดสอบก่อน นักเรียนจึงจะเข้าสอบใหม่ได้</p>`}
+                <div class="flex gap-2"><button onclick="resetAttempt('${rid}', this)" class="flex-1 py-2 bg-rose-600 hover:bg-rose-700 text-white rounded-lg text-sm font-bold">ยืนยันลบผลสอบ</button>
+                <button onclick="closeDlg()" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 rounded-lg text-sm">ยกเลิก</button></div>`);
+        }
+        async function resetAttempt(rid, btn) {
+            if (btn) btn.disabled = true;
+            let error; try { ({ error } = await sb.rpc('admin_delete_attempt', { p_attempt: rid })); } catch (e) { error = e; }
+            const m = String(error && error.message || '');
+            if (error && !/attempt_not_found/.test(m)) {
+                if (btn) btn.disabled = false;
+                showToast(/could not find the function|does not exist|schema cache/i.test(m) ? 'ยังไม่ได้ติดตั้งส่วนนี้: รันไฟล์ sql/reset-unit-attempt.sql ใน Supabase ก่อน' : 'ลบไม่สำเร็จ: ' + friendly(m), 'error'); return;
+            }
+            closeDlg(); showToast(error ? 'ผลสอบนี้ถูกลบไปแล้ว' : 'ลบผลสอบแล้ว นักเรียนสอบใหม่ได้', 'info');
+            await loadAll();
         }
         function ceAskReset(rid) {
             const r = CE_RESULTS.find(x => x.rid === rid); if (!r) return;
@@ -4278,6 +4423,7 @@
         function navigateTo(viewId) {
             if (viewId !== 'adventure') { try { advFlushDraft(true); } catch (e) {} }
             if (viewId === 'adventure' && activeExamState) { showToast('กำลังทำข้อสอบอยู่ ส่งข้อสอบก่อนนะ', 'warning'); return; }
+            if (activeExamState && viewId !== 'exam') { if (activeExamState.grading) showToast('กำลังส่งข้อสอบ กรุณารอสักครู่', 'info'); else askLeaveExam(viewId); return; } // ออกจากหน้าสอบต้องยืนยันก่อน
             if ((viewId === 'teacher' || viewId === 'adventure') && _teacherBackup) { currentUser = _teacherBackup; _teacherBackup = null; updateUserHeaderBadge(); }
             document.querySelectorAll('[data-view]').forEach(b => b.classList.toggle('adv-active', b.dataset.view === viewId));
             document.body.classList.toggle('in-exam', viewId === 'exam');
@@ -5655,10 +5801,12 @@
                         <textarea id="code-editor" rows="10" spellcheck="false" onkeydown="if(event.key==='Tab'){event.preventDefault();this.setRangeText('    ',this.selectionStart,this.selectionEnd,'end');saveCurrentStepAnswer(this.value)}" oninput="saveCurrentStepAnswer(this.value)" placeholder="${esc(q.starterCode || '# เขียนโค้ดไพทอนตรงนี้...')}" class="w-full p-3 font-mono text-xs bg-slate-900 text-amber-300 rounded-xl border border-slate-700 focus:ring-2 focus:ring-amber-400">${esc(savedAnswer || '')}</textarea>
                         ${q.testText && q.testText.trim() ? `<div class="mt-3 p-3 bg-slate-50 border border-slate-200 rounded-xl space-y-2">
                             <div class="text-[11px] font-semibold text-slate-600"><i class="fa-solid fa-flask mr-1"></i>ทดลองรันโค้ด (ระบบตรวจอัตโนมัติจะรันกับ Test Case ตอนส่งข้อสอบ ได้คะแนนตามสัดส่วนเคสที่ผ่าน)</div>
-                            <textarea id="run-stdin" rows="2" placeholder="Input สำหรับทดลองรัน (ถ้าโปรแกรมมี input() ให้พิมพ์ทีละบรรทัด)" class="w-full p-2 font-mono text-xs border border-slate-300 rounded-lg"></textarea>
+                            <div class="text-[11px] text-slate-500">กด "รันโค้ด" ถ้าโปรแกรมมี <code>input()</code> จะมีช่องให้พิมพ์ในกรอบผลลัพธ์ พิมพ์แล้วกด Enter</div>
                             <div class="flex flex-wrap gap-2"><button type="button" onclick="studentRun('run')" class="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-lg"><i class="fa-solid fa-play mr-1"></i>รันโค้ด</button>
-                            <button type="button" onclick="studentRun('check')" class="px-3 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold rounded-lg"><i class="fa-solid fa-vial-circle-check mr-1"></i>ตรวจกับตัวอย่าง</button></div>
-                            <pre id="run-output" class="p-2 bg-slate-900 text-emerald-300 text-xs rounded-lg whitespace-pre-wrap min-h-[2.5rem]"></pre>
+                            <button type="button" onclick="studentRun('check')" class="px-3 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold rounded-lg"><i class="fa-solid fa-vial-circle-check mr-1"></i>ตรวจกับตัวอย่าง</button>
+                            <button type="button" id="run-stop" onclick="cancelLive()" class="hidden px-3 py-1.5 bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold rounded-lg"><i class="fa-solid fa-stop mr-1"></i>หยุด</button>
+                            <span id="run-hint" class="hidden self-center text-xs font-semibold text-amber-700">⌨️ โปรแกรมกำลังรอรับค่า</span></div>
+                            <pre id="run-output" class="p-2.5 bg-slate-900 text-emerald-300 text-sm leading-7 rounded-lg whitespace-pre-wrap min-h-[2.5rem] max-h-72 overflow-y-auto"></pre>
                         </div>` : ''}
                     </div>
                 `;
@@ -5717,20 +5865,34 @@
         function startExamTimer() {
             if (!activeExamState) return;
             const timerEl = document.getElementById('exam-timer');
-            const endAt = activeExamState.endAt || (activeExamState.endAt = Date.now() + activeExamState.timeLeft * 1000);
+            const st = activeExamState;
+            clearInterval(st.timerInterval);
+            if (!st.endAt) st.endAt = Date.now() + st.timeLeft * 1000;
+            let checking = false;
 
-            const iv = activeExamState.timerInterval = setInterval(() => {
-                if (!activeExamState) { clearInterval(iv); return; }
-                activeExamState.timeLeft = Math.max(0, Math.ceil((endAt - Date.now()) / 1000));
+            const iv = st.timerInterval = setInterval(async () => {
+                if (activeExamState !== st || st.timerInterval !== iv) { clearInterval(iv); return; } // ตัวจับเวลาผูกกับข้อสอบชุดของตัวเองเท่านั้น
+                if (checking || st.grading) return;
+                st.timeLeft = Math.max(0, Math.ceil((st.endAt - Date.now()) / 1000));
                 const m = Math.floor(activeExamState.timeLeft / 60).toString().padStart(2, '0');
                 const s = (activeExamState.timeLeft % 60).toString().padStart(2, '0');
                 if (timerEl) timerEl.innerText = `${m}:${s}`;
                 const tb = document.getElementById('exam-timer-box'); if (tb) { tb.classList.toggle('low', activeExamState.timeLeft <= 300); tb.classList.toggle('crit', activeExamState.timeLeft <= 60); }
 
                 if (activeExamState.timeLeft <= 0) {
-                    clearInterval(activeExamState.timerInterval);
+                    // นาฬิกาเครื่องอาจกระโดด (ซิงก์เวลา) → ถามเวลาที่เหลือจริงจากเซิร์ฟเวอร์ก่อนส่งอัตโนมัติ
+                    checking = true;
+                    let left = 0;
+                    try {
+                        const r = await Promise.race([sb.rpc(st.kind === 'course' ? 'get_active_course_exam' : 'get_active_exam'), new Promise(res => setTimeout(() => res({}), 8000))]);
+                        if (r.data && r.data.session_id === st.sessionId) left = +r.data.seconds_left || 0;
+                    } catch (_) { }
+                    checking = false;
+                    if (activeExamState !== st || st.grading) return;
+                    if (left > 0) { st.endAt = Date.now() + left * 1000; st.timeLeft = left; return; }
+                    clearInterval(iv);
                     showToast('หมดเวลาทำข้อสอบ ระบบจะส่งคำตอบอัตโนมัติ', 'warning');
-                    document.getElementById('exam-form').dispatchEvent(new Event('submit'));
+                    submitExam(true);
                 }
             }, 1000);
         }
@@ -6999,7 +7161,7 @@
         // ===================== Python Helper: อธิบาย Error เป็นภาษาไทย =====================
         const PY_ERR = [
             { re: /IndentationError|unindent|expected an indented block|TabError/i, type: 'IndentationError', title: 'ย่อหน้าไม่ถูกต้อง', why: 'Python ใช้การย่อหน้า (เว้นวรรคหน้าบรรทัด) บอกว่าบรรทัดไหนอยู่ในบล็อกเดียวกัน', fix: ['หลังบรรทัดที่ลงท้ายด้วย : (if, elif, else, for, while, def) ต้องย่อหน้าบรรทัดถัดไป 4 ช่อง', 'บรรทัดในบล็อกเดียวกันต้องย่อหน้าเท่ากันทุกบรรทัด', 'บรรทัดที่ไม่ได้อยู่ในบล็อก ต้องชิดซ้ายสุด'] },
-            { re: /EOFError|EOF when reading/i, type: 'EOFError', title: 'รับ input เกินจำนวนที่มี', why: 'โปรแกรมเรียก input() มากกว่าจำนวนบรรทัดของ Input', fix: ['นับว่าโจทย์ให้ Input กี่บรรทัด แล้วใช้ input() ให้เท่ากัน', 'ถ้าหลายค่าอยู่ในบรรทัดเดียว ใช้ input().split()', 'ตอนกด ▶ Run อย่าลืมพิมพ์ Input ในช่องด้านล่างตัวแก้โค้ด'] },
+            { re: /EOFError|EOF when reading/i, type: 'EOFError', title: 'รับ input เกินจำนวนที่มี', why: 'โปรแกรมเรียก input() มากกว่าจำนวนบรรทัดของ Input', fix: ['นับว่าโจทย์ให้ Input กี่บรรทัด แล้วใช้ input() ให้เท่ากัน', 'ถ้าหลายค่าอยู่ในบรรทัดเดียว ใช้ input().split()', 'ดูตัวอย่าง Input ของโจทย์ แล้วเทียบกับจำนวน input() ในโค้ด'] },
             { re: /SyntaxError|ParseError|bad input|invalid syntax|bad token|EOF in multi-line/i, type: 'SyntaxError', title: 'เขียนผิดไวยากรณ์', why: 'Python อ่านโค้ดไม่เข้าใจ มักเกิดจากลืมเครื่องหมายบางตัว', fix: ['ลืม : ท้าย if / elif / else / for / while / def หรือไม่', 'วงเล็บ ( ) และเครื่องหมายคำพูด " " เปิดแล้วปิดครบไหม', 'เปรียบเทียบใช้ == ส่วนกำหนดค่าใช้ ='] },
             { re: /NameError/i, type: 'NameError', title: 'ไม่รู้จักชื่อนี้', why: 'มีการใช้ชื่อตัวแปรหรือคำสั่งที่ยังไม่ได้สร้าง หรือสะกดผิด', fix: ['ตรวจการสะกดและตัวพิมพ์เล็ก-ใหญ่ (Print ≠ print)', 'สร้างตัวแปรก่อนใช้งานหรือยัง', 'ข้อความต้องอยู่ในเครื่องหมายคำพูด เช่น print("สวัสดี")'] },
             { re: /TypeError/i, type: 'TypeError', title: 'ชนิดข้อมูลไม่เข้ากัน', why: 'นำข้อมูลต่างชนิดมาใช้ร่วมกัน เช่น บวกข้อความกับตัวเลข', fix: ['ค่าจาก input() เป็นข้อความเสมอ ถ้าจะคำนวณให้ใช้ int() หรือ float()', 'ถ้าจะต่อข้อความกับตัวเลข ใช้ str() หรือ print(a, b)', 'ตรวจจำนวนค่าที่ส่งให้ฟังก์ชัน'] },
@@ -7337,7 +7499,6 @@
             const s = ADV_STAGES.find(x => x.id === id); if (!s) return;
             if (!advStOpen(s.chapter, s.idx)) { if (!quiet) showToast('🔒 ด่านนี้ยังไม่เปิด', 'info'); return; }
             if (advCurDraftId() && advCurDraftId() !== id) advFlushDraft(true); // เก็บโค้ดด่านเดิมก่อนสลับ
-            if (advCurDraftId() !== id) advClearRunIO(); // เปลี่ยนข้อ → ล้าง Input/ผลรันของข้อเดิม
             ADV.stage = s; ADV.free = false; ADV.lastStageId = id; advCloseModal();
             advFillArena();
             advCodeEl.value = advPickCode(s); advGutter(); advCodeEl.scrollTop = 0; advSetSaved('');
@@ -7347,12 +7508,11 @@
         }
         function advOpenFree(quiet) {
             if (advCurDraftId() && advCurDraftId() !== ADV_FREE) advFlushDraft(true);
-            if (advCurDraftId() !== ADV_FREE) advClearRunIO();
             ADV.stage = null; ADV.free = true; advCloseModal();
             advFillArena();
             const d = advGetLocalDraft(ADV_FREE);
             advCodeEl.value = d ? d.code : 'print("Hello, Python!")\n'; advGutter(); advSetSaved('');
-            advResult('🧪', 'พิมพ์โค้ดอะไรก็ได้ ใส่ Input (ถ้ามี) แล้วกด ▶ Run');
+            advResult('🧪', 'พิมพ์โค้ดอะไรก็ได้ แล้วกด ▶ Run<br>ถ้ามี input() จะมีช่องให้พิมพ์ตรงนี้');
             advShowScreen('arena', quiet);
         }
         function advFillArena() { advFillArenaBase(); advRenderHelper(); advBossRender(); }
@@ -7365,7 +7525,7 @@
                 advEl('adv-arena-title').textContent = 'ทดลองเขียนโค้ดอะไรก็ได้';
                 advEl('adv-prob-title').textContent = '🧪 โหมดฝึกอิสระ';
                 advEl('adv-prob-badge').innerHTML = '';
-                advEl('adv-prob-desc').textContent = 'พิมพ์โค้ด ใส่ Input (ถ้ามี) แล้วกด ▶ Run\nโหมดนี้ไม่มีการตรวจคำตอบและไม่ได้รับรางวัล เหมาะสำหรับทดลองคำสั่งใหม่ ๆ';
+                advEl('adv-prob-desc').textContent = 'พิมพ์โค้ดแล้วกด ▶ Run ถ้ามี input() จะมีช่องให้พิมพ์ในผลลัพธ์\nโหมดนี้ไม่มีการตรวจคำตอบและไม่ได้รับรางวัล เหมาะสำหรับทดลองคำสั่งใหม่ ๆ';
                 advEl('adv-prob-sample').innerHTML = ''; advEl('adv-prob-tests').textContent = '';
                 advRenderScoreChip(); return;
             }
@@ -7390,29 +7550,31 @@
             else { chip.className = base + 'bg-slate-100 text-slate-600'; chip.textContent = 'ยังไม่ได้ตรวจ'; }
         }
         function advResult(icon, html) {
+            cancelLive(); // เปลี่ยนด่าน/เริ่มใหม่/ตรวจ → เลิกรอ input ของการรันเดิม
             advEl('adv-result').className = 'rounded-2xl border-2 border-slate-200 bg-slate-50 p-4 min-h-[10rem] overflow-auto';
             advEl('adv-result').innerHTML = `<div class="text-slate-400 text-center mt-6 font-game"><div class="text-4xl mb-2">${icon}</div>${html}</div>`;
         }
-        function advClearRunIO() { const i = advEl('adv-stdin'); if (i) i.value = ''; }
         function advBusy(b, label) {
             advEl('adv-run').disabled = b; advEl('adv-clear').disabled = b; advEl('adv-check').disabled = b || !ADV.stage;
             if (b) advResult('⏳', label || 'กำลังรัน...');
         }
         async function advRun() {
             if (advEl('adv-run').disabled) return;
-            const src = advCodeEl.value; advFlushDraft(false); advBusy(true);
-            try {
-                const r = await runPy(src, advEl('adv-stdin').value);
-                const box = advEl('adv-result');
-                box.className = 'rounded-2xl border-2 border-slate-200 bg-slate-50 p-4 min-h-[10rem] overflow-auto';
-                box.innerHTML = `<div class="font-game text-slate-700 mb-2">🖥️ Output ${ADV.stage ? '<span class="text-xs text-slate-400">(ทดลองรัน ยังไม่ใช่การตรวจคำตอบ)</span>' : ''}</div>
-                    <pre class="font-code text-sm bg-slate-900 text-green-300 p-3 rounded-xl whitespace-pre-wrap">${esc(r.out) || '(ไม่มีผลลัพธ์)'}</pre>
-                    ${r.err ? `<pre class="font-code text-xs text-red-600 mt-2 whitespace-pre-wrap">${esc(r.err)}</pre><div class="mt-2 rounded-xl bg-rose-50 border border-rose-200 p-3 text-sm text-rose-900">${pyExplainHTML(pyExplain(r.err), src)}</div>` : ''}`;
-                advLog('run', ADV.stage, null, null, r.err ? pyExplain(r.err).type : 'ok');
-                if (ADV.stage) { advHelpState(ADV.stage.id).runs++; advSaveHelp(); }
-                if (r.err) { const x = pyExplain(r.err); advBotSay(`<div class="mb-1">${coachChip(coachCat(x.type))}</div>` + pyExplainHTML(x, src), 'err'); }
-                advUpdateHelpBtns();
-            } finally { advBusy(false); }
+            const src = advCodeEl.value, stage = ADV.stage; advFlushDraft(false);
+            const box = advEl('adv-result');
+            box.className = 'rounded-2xl border-2 border-slate-200 bg-slate-50 p-4 min-h-[10rem] overflow-auto';
+            box.innerHTML = `<div class="font-game text-slate-700 mb-2 flex flex-wrap items-center gap-2"><span>🖥️ Output</span> ${stage ? '<span class="text-xs text-slate-400">(ทดลองรัน ยังไม่ใช่การตรวจคำตอบ)</span>' : ''}
+                    <span class="adv-wait hidden text-xs text-amber-700">⌨️ โปรแกรมกำลังรอรับค่า</span><button type="button" onclick="cancelLive()" class="adv-wait hidden px-3 py-1 bg-rose-600 hover:bg-rose-700 text-white text-xs rounded-lg">■ หยุด</button></div>
+                <pre class="font-code text-sm leading-7 bg-slate-900 text-green-300 p-3 rounded-xl whitespace-pre-wrap max-h-80 overflow-y-auto"></pre>`;
+            const pre = box.querySelector('pre');
+            // ถ้าถูกหยุดระหว่างรอ input คำสั่งหลังบรรทัดนี้จะไม่ทำงาน (จึงไม่ล็อกปุ่มด้วย advBusy)
+            const r = await runPyLive(src, pre, on => box.querySelectorAll('.adv-wait').forEach(e => e.classList.toggle('hidden', !on)));
+            if (!r.out && !r.err) pre.textContent = '(ไม่มีผลลัพธ์)';
+            if (r.err) box.insertAdjacentHTML('beforeend', `<pre class="font-code text-xs text-red-600 mt-2 whitespace-pre-wrap">${esc(r.err)}</pre><div class="mt-2 rounded-xl bg-rose-50 border border-rose-200 p-3 text-sm text-rose-900">${pyExplainHTML(pyExplain(r.err), src)}</div>`);
+            advLog('run', stage, null, null, r.err ? pyExplain(r.err).type : 'ok');
+            if (stage) { advHelpState(stage.id).runs++; advSaveHelp(); }
+            if (r.err) { const x = pyExplain(r.err); advBotSay(`<div class="mb-1">${coachChip(coachCat(x.type))}</div>` + pyExplainHTML(x, src), 'err'); }
+            advUpdateHelpBtns();
         }
         async function advCheck() {
             const s = ADV.stage; if (!s || advEl('adv-check').disabled) return;
@@ -8605,9 +8767,10 @@
                 <div class="rp-card mp-panel"><div class="font-game text-slate-800 mb-3">📝 ประวัติการสอบ</div>
                     ${m.mine.length ? `<div class="space-y-2">${m.mine.slice().sort((a, b) => String(b.timestamp).localeCompare(String(a.timestamp))).map(r => { const u = unitsData.find(x => x.id === r.unitId); const pct = r.total ? Math.round(r.score / r.total * 100) : 0;
                         return `<div class="flex items-center gap-3 p-2.5 rounded-xl border border-slate-200 bg-slate-50"><span class="px-2 py-0.5 rounded-lg text-[11px] font-bold ${r.examType === 'pre' ? 'bg-amber-100 text-amber-800' : 'bg-indigo-100 text-indigo-800'}">${r.examType === 'pre' ? 'ก่อนเรียน' : 'หลังเรียน'}</span>
-                        <div class="flex-1 min-w-0 text-xs"><div class="font-semibold text-slate-800 truncate">${u ? u.title : '(หน่วยถูกลบ)'}</div><div class="text-slate-500">${thDateTime(r.timestamp)} · ${r.timeTaken || 0} วินาที${r.tabSwitchCount ? ` · สลับหน้าจอ ${r.tabSwitchCount} ครั้ง` : ''}</div></div>
+                        <div class="flex-1 min-w-0 text-xs"><div class="font-semibold text-slate-800 truncate">${u ? u.title : '(หน่วยถูกลบ)'}</div><div class="text-slate-500">${thDateTime(r.timestamp)} · ใช้เวลา ${ceDur(r.timeTaken || 0)}${u && u.timeLimitMinutes ? ` จาก ${u.timeLimitMinutes} นาที` : ''}${r.tabSwitchCount ? ` · สลับหน้าจอ ${r.tabSwitchCount} ครั้ง` : ''}</div></div>
                         <div class="font-game ${pct >= 80 ? 'text-emerald-600' : pct >= 60 ? 'text-amber-600' : 'text-rose-600'}">${r.score}/${r.total}</div>
-                        ${r.examType === 'post' || teacherMode ? `<button onclick="openReview('${r.rid}')" class="no-print px-2.5 py-1 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg text-[11px] font-bold">ดูเฉลย</button>` : ''}</div>`; }).join('')}</div>`
+                        ${r.examType === 'post' || teacherMode ? `<button onclick="openReview('${r.rid}')" class="no-print px-2.5 py-1 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg text-[11px] font-bold">ดูเฉลย</button>` : ''}
+                        ${teacherMode && CAN_EDIT ? `<button type="button" onclick="askResetAttempt('${r.rid}')" class="no-print ce-mini del" title="ลบผลสอบครั้งนี้ เพื่อให้นักเรียนสอบใหม่" aria-label="ลบผลสอบครั้งนี้">↺</button>` : ''}</div>`; }).join('')}</div>`
                         : '<div class="text-sm text-slate-400 text-center py-6">ยังไม่มีประวัติการสอบ</div>'}
                 </div>
             </div>`;
@@ -9096,7 +9259,7 @@
             <div class="flex gap-2"><button onclick="advDoReset()" class="flex-1 py-2 bg-rose-600 hover:bg-rose-700 text-white rounded-lg text-sm font-bold">เริ่มใหม่</button>
             <button onclick="closeDlg()" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 rounded-lg text-sm">ยกเลิก</button></div>`);
         function advDoReset() {
-            closeDlg();
+            closeDlg(); cancelLive();
             advCodeEl.value = ADV.stage ? ADV.stage.starter : ''; advGutter(); advFlushDraft(true); advSetSaved('↺ เริ่มใหม่แล้ว');
         }
         window.addEventListener('pagehide', () => { try { advFlushDraft(false); } catch (e) {} });
