@@ -3441,7 +3441,7 @@
                         PY_CANCEL = () => { inp.replaceWith(document.createTextNode('\n[หยุดการทำงานแล้ว]')); onWait(false); };
                         box.appendChild(inp); inp.focus({ preventScroll: true }); inp.scrollIntoView({ block: 'nearest' });
                     }),
-                    __future__: Sk.python3, execLimit: GR_LIMIT,
+                    inputfunTakesPrompt: false, __future__: Sk.python3, execLimit: GR_LIMIT,
                     timeoutMsg: () => 'หมดเวลา (โปรแกรมทำงานนานเกิน ' + GR_LIMIT / 1000 + ' วินาที)'
                 });
                 Sk.misceval.asyncToPromise(() => Sk.importMainWithBody('<stdin>', false, String(code), true))
@@ -3457,22 +3457,29 @@
             cancelLive(); // ยกเลิกการรันแบบโต้ตอบที่ค้างรอ input อยู่ (ใช้ตัวรันร่วมกัน)
             return new Promise(res => {
                 if (typeof Sk === 'undefined') return res({ out: '', err: 'โหลดตัวรันไพทอน (Skulpt) ไม่สำเร็จ' });
-                let out = '', over = false, li = 0;
+                let out = '', full = '', first = '', over = false, li = 0; // out = ไม่รวมข้อความใน input() · full = รวม (เหมือนที่เห็นบนจอ)
                 const lines = String(stdin || '').replace(/\r/g, '').split('\n');
                 if (lines.length && lines[lines.length - 1] === '') lines.pop();
                 try {
                     Sk.configure({
-                        output: t => { if (out.length < 50000) out += t; else over = true; },
+                        output: t => { if (full.length < 50000) { out += t; full += t; } else over = true; },
                         read: builtinRead,
-                        inputfun: () => { if (li < lines.length) return lines[li++]; throw new Sk.builtin.Exception('EOFError: EOF when reading a line'); } /* Skulpt 1.2 ไม่มี EOFError */,
+                        inputfunTakesPrompt: true,
+                        inputfun: p => { p = p == null ? '' : typeof p === 'string' ? p : new Sk.builtin.str(p).v; if (full.length < 50000) full += p; else over = true; first = first || p.trim(); if (li < lines.length) return lines[li++]; throw new Sk.builtin.Exception('EOFError: EOF when reading a line'); } /* Skulpt 1.2 ไม่มี EOFError */,
                         __future__: Sk.python3, execLimit: GR_LIMIT,
                         timeoutMsg: () => 'หมดเวลา (โปรแกรมทำงานนานเกิน ' + GR_LIMIT / 1000 + ' วินาที)'
                     });
-                } catch (e) { return res({ out: '', err: String(e) }); }
+                } catch (e) { return res({ out: '', full: '', first: '', err: String(e) }); }
                 Sk.misceval.asyncToPromise(() => Sk.importMainWithBody('<stdin>', false, String(code), true))
-                    .then(() => res({ out, err: over ? 'ผลลัพธ์ยาวเกินกำหนด' : null }))
-                    .catch(e => res({ out, err: String(e && e.toString ? e.toString() : e).replace(/^Exception: (?=EOFError)/, '') }));
+                    .then(() => res({ out, full, first, err: over ? 'ผลลัพธ์ยาวเกินกำหนด' : null }))
+                    .catch(e => res({ out, full, first, err: String(e && e.toString ? e.toString() : e).replace(/^Exception: (?=EOFError)/, '') }));
             });
+        }
+        // รัน 1 เคสแล้วตัดสิน (ใช้ร่วมกันทุกที่ที่ตรวจ) · ไม่สนใจข้อความใน input("...") แต่เคสเดิมที่ใส่ข้อความนั้นไว้ในผลลัพธ์ก็ยังผ่าน
+        // needPrompt = ผ่านได้เฉพาะเมื่อพิมพ์ข้อความใน input() ตรงกับที่ตั้งไว้ (ใช้เตือนครู)
+        async function runCase(code, t) {
+            const r = await runPy(code, t.input), exp = normOut(t.expected), a = !r.err && normOut(r.out) === exp, b = !r.err && normOut(r.full) === exp;
+            return { ok: a || b, needPrompt: b && !a, answer: r.out, err: r.err, out: b && !a || r.first && exp.trimStart().startsWith(r.first) ? r.full : r.out };
         }
         async function gradeCode(q, code) {
             const tests = parseTests(q.testText);
@@ -3480,8 +3487,7 @@
             const results = [];
             for (const t of tests) {
                 const blank = String(code).trim() === '';
-                const r = blank ? { out: '', err: 'ยังไม่ได้เขียนโค้ด' } : await runPy(code, t.input);
-                const ok = !blank && !r.err && normOut(r.out) === normOut(t.expected);
+                const r = blank ? { ok: false, out: '', err: 'ยังไม่ได้เขียนโค้ด' } : await runCase(code, t), ok = r.ok;
                 results.push({ ok, hidden: t.hidden, err: r.err ? String(r.err).slice(0, 300) : '', got: t.hidden ? '' : String(r.out).slice(0, 300), expected: t.hidden ? '' : t.expected.slice(0, 300) });
             }
             const passed = results.filter(x => x.ok).length;
@@ -3591,12 +3597,13 @@
             if (!ts.length) { box.textContent = 'ข้อนี้ไม่มีตัวอย่างให้ทดสอบ'; return; }
             const out = [];
             for (const [i, t] of ts.entries()) {
-                const r = await runPy(code, t.input);
-                const ok = !r.err && normOut(r.out) === normOut(t.expected);
+                const r = await runCase(code, t), ok = r.ok;
                 out.push(`ตัวอย่าง ${i + 1}: ${ok ? '✅ ผ่าน' : '❌ ไม่ผ่าน'}` + (ok ? '' : `\n  ผลที่ได้: ${r.err || r.out}\n  ที่ควรได้: ${t.expected}`));
             }
             box.textContent = out.join('\n') + '\n(คะแนนจริงตรวจรวมกับเคสที่ซ่อนไว้ตอนส่งข้อสอบ)';
         }
+        // เตือนครู: เคสที่ตั้งผลลัพธ์โดยมีข้อความของ input() ติดอยู่ นักเรียนที่ใช้ข้อความอื่นจะไม่ผ่าน
+        const promptWarn = list => list.length ? `<div class="mt-2 p-2 rounded-lg border border-amber-300 bg-amber-50 text-amber-900 text-xs">⚠️ ผลลัพธ์ที่ตั้งไว้มีข้อความของ input() ติดอยู่ นักเรียนที่พิมพ์ข้อความไม่ตรงจะไม่ผ่าน ควรแก้ใต้ &gt;&gt;&gt; ให้เหลือแค่คำตอบ:${list.map(x => `<div class="mt-1"><b>เคส ${x.k + 1}</b><pre class="whitespace-pre-wrap m-0 font-mono text-[11px]">${esc(normOut(x.answer)) || '(ว่าง)'}</pre></div>`).join('')}</div>` : '';
         // แสดงผลใต้ปุ่มโดยตรง (เดิมใช้แค่ toast ซึ่งถูกหน้าต่างแก้ไขข้อสอบบังจนดูเหมือนกดแล้วไม่เกิดอะไร)
         async function teacherCheckTests(idx, btn) {
             const q = tempQuestions[idx];
@@ -3612,14 +3619,14 @@
             try {
                 // รันเองทีละเคส (เกณฑ์เดียวกับ gradeCode) เพื่อให้ครูเห็นผลของเคสที่ซ่อนด้วย
                 const res = [];
-                for (const t of tests) { const r = await runPy(code, t.input); res.push({ ok: !r.err && normOut(r.out) === normOut(t.expected), err: r.err ? String(r.err).slice(0, 300) : '', got: String(r.out || '').slice(0, 500) }); }
+                for (const t of tests) { const r = await runCase(code, t); res.push({ ok: r.ok, need: r.needPrompt, answer: r.answer, err: r.err ? String(r.err).slice(0, 300) : '', got: String(r.out || '').slice(0, 500) }); }
                 const g = { passed: res.filter(x => x.ok).length, total: res.length, results: res }, all = g.passed === g.total;
                 const rows = g.results.map((r, k) => {
                     const t = tests[k];
                     return `<div class="${r.ok ? 'text-emerald-700' : 'text-rose-700'}">${r.ok ? '✅' : '❌'} เคส ${k + 1}${t.hidden ? ' (ซ่อน)' : ''}${r.ok ? ' ผ่าน' : ' ไม่ผ่าน'}${!r.ok ? (r.err ? `<div class="ml-5 text-rose-600">ข้อผิดพลาด: ${esc(r.err)}</div>`
                         : `<div class="ml-5 grid grid-cols-[auto,1fr] gap-x-2 font-mono text-[11px] text-slate-700"><span class="text-slate-500">ผลที่ได้</span><pre class="whitespace-pre-wrap m-0">${esc(String(r.got || '(ไม่มีผลลัพธ์)'))}</pre><span class="text-slate-500">ที่ควรได้</span><pre class="whitespace-pre-wrap m-0">${esc(t.expected)}</pre></div>`) : ''}</div>`;
                 }).join('');
-                say(`<div class="font-bold mb-1">${all ? '🎉' : '⚠️'} โค้ดเฉลยผ่าน ${g.passed}/${g.total} เคส${all ? '' : ' — ตรวจ Test Case หรือโค้ดเฉลยอีกครั้ง'}</div>${rows}`,
+                say(`<div class="font-bold mb-1">${all ? '🎉' : '⚠️'} โค้ดเฉลยผ่าน ${g.passed}/${g.total} เคส${all ? '' : ' — ตรวจ Test Case หรือโค้ดเฉลยอีกครั้ง'}</div>${rows}${promptWarn(res.map((r, k) => ({ k, ...r })).filter(r => r.need))}`,
                     all ? 'bg-emerald-50 border-emerald-300 text-emerald-800' : 'bg-rose-50 border-rose-300 text-rose-800');
                 showToast(`โค้ดเฉลยผ่าน ${g.passed}/${g.total} เคส`, all ? 'success' : 'warning');
             } catch (e) {
@@ -3637,17 +3644,19 @@
             const out = [];
             try {
                 for (const [n, { q, i }] of list.entries()) {
-                    const code = String(q.correctAnswer || ''), tests = parseTests(q.testText), fails = [];
+                    const code = String(q.correctAnswer || ''), tests = parseTests(q.testText), fails = [], need = [];
                     if (code.trim() && tests.length) for (const [k, t] of tests.entries()) {
-                        const r = await runPy(code, t.input);
-                        if (r.err || normOut(r.out) !== normOut(t.expected)) fails.push({ k, t, err: r.err ? String(r.err).slice(0, 200) : '', got: String(r.out || '').slice(0, 300) });
+                        const r = await runCase(code, t);
+                        if (r.needPrompt) need.push({ k, answer: r.answer });
+                        if (!r.ok) fails.push({ k, t, err: r.err ? String(r.err).slice(0, 200) : '', got: String(r.out || '').slice(0, 300) });
                     }
-                    out.push({ i, code: !!code.trim(), total: tests.length, fails });
+                    out.push({ i, code: !!code.trim(), total: tests.length, fails, need });
                     const p = document.getElementById('qe-ca-prog'); if (p) p.textContent = `${n + 1}/${list.length} ข้อ`;
                 }
             } catch (e) { showDlg(`<div class="font-bold text-rose-700">❌ รันโค้ดไม่สำเร็จ</div><div class="text-sm">${esc(String(e && e.message || e))}</div><button class="ce-btn" onclick="closeDlg()">ปิด</button>`); if (btn) btn.disabled = false; return; }
             if (btn) btn.disabled = false;
             const bad = out.filter(o => !o.code || !o.total || o.fails.length), okN = out.length - bad.length;
+            const warn = out.filter(o => o.need.length).map(o => `<div class="text-xs"><div class="flex items-center justify-between gap-2"><b class="text-amber-900">ข้อที่ ${o.i + 1}</b><button class="ce-mini" onclick="closeDlg();qeGo(${o.i})">✏️ ไปแก้ข้อนี้</button></div>${promptWarn(o.need)}</div>`).join('');
             const pre = s => `<pre class="whitespace-pre-wrap m-0 font-mono text-[11px] bg-slate-50 rounded px-1.5 py-0.5">${esc(s)}</pre>`;
             const rows = bad.map(o => `<div class="border border-rose-200 bg-rose-50/60 rounded-xl p-2.5 text-xs space-y-1.5">
                 <div class="flex items-center justify-between gap-2"><b class="text-rose-800">ข้อที่ ${o.i + 1}</b><button class="ce-mini" onclick="closeDlg();qeGo(${o.i})">✏️ ไปแก้ข้อนี้</button></div>
@@ -3658,6 +3667,7 @@
             showDlg(`<div class="font-bold text-lg ${bad.length ? 'text-rose-700' : 'text-emerald-700'}">${bad.length ? '⚠️' : '🎉'} ทดสอบโค้ดเฉลย ${out.length} ข้อ</div>
                 <div class="text-sm text-slate-600">ผ่านทุกเคส <b class="text-emerald-700">${okN}</b> ข้อ${bad.length ? ` · ต้องตรวจ <b class="text-rose-700">${bad.length}</b> ข้อ` : ''}</div>
                 ${bad.length ? `<div class="space-y-2 max-h-[60vh] overflow-y-auto pr-1">${rows}</div><div class="text-[11px] text-slate-500">ถ้าเฉลยไม่ผ่านเคสใด แปลว่าผลลัพธ์ที่ตั้งไว้ในเคสนั้นไม่ตรงกับเฉลย (พิมพ์ผิด/สลับ input) หรือโค้ดเฉลยผิด — นักเรียนที่ตอบถูกจะไม่ผ่านเคสนั้นด้วย</div>` : '<div class="text-sm text-emerald-700">โค้ดเฉลยผ่าน Test Case ครบทุกเคส (รวมเคสที่ซ่อน)</div>'}
+                ${warn ? `<div class="space-y-2 max-h-[40vh] overflow-y-auto pr-1">${warn}</div>` : ''}
                 <div class="text-[11px] text-amber-700 bg-amber-50 rounded-lg p-2">💡 ระวังค่าที่อยู่ตรงขอบเงื่อนไขพอดีกับการคำนวณทศนิยม (เช่น BMI = 25.0) สูตรที่เขียนต่างกันอาจได้ 24.999999… กับ 25.0 — ควรเลือก Input ที่ห่างจากขอบ</div>
                 <div class="text-right"><button class="ce-btn" onclick="closeDlg()">ปิด</button></div>`); wide();
             showToast(bad.length ? `มี ${bad.length} ข้อที่เฉลยไม่ผ่าน Test Case` : `เฉลยผ่านครบทั้ง ${out.length} ข้อ`, bad.length ? 'warning' : 'success');
@@ -6335,7 +6345,7 @@
                     <textarea rows="6" class="qe-in qe-code" spellcheck="false" oninput="tempQuestions[${i}].correctAnswer = this.value; qeChanged()" placeholder="โค้ดเฉลยตัวอย่าง">${esc(q.correctAnswer || '')}</textarea>
                     <div class="qe-lbl"><i class="fa-solid fa-flask"></i> ชุดทดสอบ (Test Case) <small>สำหรับตรวจอัตโนมัติ</small></div>
                     <textarea rows="8" class="qe-in qe-code" spellcheck="false" oninput="tempQuestions[${i}].testText = this.value; qeChanged()" placeholder="5&#10;3&#10;&gt;&gt;&gt;&#10;8&#10;===&#10;@hidden&#10;10&#10;20&#10;&gt;&gt;&gt;&#10;30">${esc(q.testText || '')}</textarea>
-                    <div class="qe-help">แต่ละเคสคั่นด้วยบรรทัด <b>===</b> · บรรทัดบน = Input (ถ้ามี) · บรรทัด <b>&gt;&gt;&gt;</b> · บรรทัดล่าง = Output ที่ถูกต้อง · ขึ้นต้นเคสด้วย <b>@hidden</b> เพื่อซ่อนจากนักเรียน · เทียบ Output โดยไม่สนช่องว่างท้ายบรรทัด · ข้อความใน input("...") นับเป็น Output ด้วย · คะแนน = สัดส่วนเคสที่ผ่าน · ถ้าไม่ใส่ Test Case ระบบจะเทียบข้อความโค้ดกับเฉลยแทน</div>
+                    <div class="qe-help">แต่ละเคสคั่นด้วยบรรทัด <b>===</b> · บรรทัดบน = Input (ถ้ามี) · บรรทัด <b>&gt;&gt;&gt;</b> · บรรทัดล่าง = Output ที่ถูกต้อง · ขึ้นต้นเคสด้วย <b>@hidden</b> เพื่อซ่อนจากนักเรียน · เทียบ Output โดยไม่สนช่องว่างท้ายบรรทัด · ไม่ต้องใส่ข้อความของ input("...") ใน Output ระบบไม่นำมาตรวจ · คะแนน = สัดส่วนเคสที่ผ่าน · ถ้าไม่ใส่ Test Case ระบบจะเทียบข้อความโค้ดกับเฉลยแทน</div>
                     <button type="button" class="qe-btn primary sm mt-2" onclick="teacherCheckTests(${i}, this)"><i class="fa-solid fa-play"></i> ทดสอบโค้ดเฉลยกับ Test Case</button>
                     <div class="qe-test-out" aria-live="polite"></div>`;
             }
@@ -7258,7 +7268,7 @@
             { re: /หมดเวลา|TimeLimit|timed? ?out|time limit/i, type: 'Timeout', title: 'โปรแกรมทำงานนานเกินไป', why: 'มักเกิดจากลูปไม่รู้จบ', fix: ['ลูป while ต้องเปลี่ยนค่าจนเงื่อนไขเป็นเท็จได้', 'ตรวจว่า range() ไม่ใหญ่เกินไป'] },
         ];
         const ADV_OUT_LABEL = { NoOutput: 'ไม่แสดงผล', Spacing: 'ช่องว่าง/ขึ้นบรรทัดไม่ตรง', Case: 'ตัวพิมพ์เล็ก-ใหญ่ไม่ตรง', FloatInt: 'ได้ทศนิยมแทนจำนวนเต็ม', ExtraText: 'มีข้อความเกิน', MissingLines: 'แสดงผลไม่ครบ', ExtraLines: 'แสดงผลเกิน', WrongValue: 'คำนวณผิด', WrongOutput: 'ผลลัพธ์ไม่ตรง', HiddenCase: 'ไม่ผ่านกรณีพิเศษ (เคสซ่อน)', Incomplete: 'เขียนโค้ดไม่ครบ', OtherError: 'Error อื่น ๆ' };
-        const ADV_TEACH_TIP = { IndentationError: 'ทบทวนเรื่องบล็อกและการย่อหน้าหลังเครื่องหมาย : ด้วยตัวอย่าง if/for', SyntaxError: 'ทบทวน : วงเล็บ และเครื่องหมายคำพูด ให้นักเรียนอ่าน Error แล้วชี้บรรทัดที่ผิด', NameError: 'ฝึกสะกดชื่อตัวแปร/คำสั่ง และย้ำว่าข้อความต้องอยู่ในเครื่องหมายคำพูด', TypeError: 'ย้ำว่า input() ได้ข้อความเสมอ ต้องแปลงด้วย int()/float() ก่อนคำนวณ', ValueError: 'ฝึกการรับหลายค่าด้วย input().split() และการแปลงชนิดข้อมูล', EOFError: 'ฝึกอ่านรูปแบบ Input ในโจทย์ ว่ามีกี่บรรทัด/กี่ค่าต่อบรรทัด', Timeout: 'ทบทวนเงื่อนไขหยุดของ while loop', Spacing: 'สอนความต่างของ print(a, b) กับการต่อข้อความด้วย +', ExtraText: 'ย้ำว่าข้อความใน input("...") ถูกนับเป็น Output', MissingLines: 'ทบทวน range() และตำแหน่ง print ในลูป', ExtraLines: 'ทบทวน range() และตำแหน่ง print ในลูป', WrongValue: 'ให้นักเรียนฝึก trace โค้ดด้วยมือกับ Input ตัวอย่าง', HiddenCase: 'ฝึกคิดกรณีขอบ (0, ค่าติดลบ, ค่าเท่ากัน, ข้อมูลตัวเดียว)', FloatInt: 'ทบทวนความต่างของ / กับ //', NoOutput: 'ย้ำการใช้ print() และการเรียกใช้ฟังก์ชัน', Case: 'ย้ำว่า Python แยกตัวพิมพ์เล็ก-ใหญ่', Incomplete: 'ให้นักเรียนเขียนแผน (รับข้อมูล → ประมวลผล → แสดงผล) เป็นคอมเมนต์ก่อน แล้วเติมโค้ดทีละส่วน' };
+        const ADV_TEACH_TIP = { IndentationError: 'ทบทวนเรื่องบล็อกและการย่อหน้าหลังเครื่องหมาย : ด้วยตัวอย่าง if/for', SyntaxError: 'ทบทวน : วงเล็บ และเครื่องหมายคำพูด ให้นักเรียนอ่าน Error แล้วชี้บรรทัดที่ผิด', NameError: 'ฝึกสะกดชื่อตัวแปร/คำสั่ง และย้ำว่าข้อความต้องอยู่ในเครื่องหมายคำพูด', TypeError: 'ย้ำว่า input() ได้ข้อความเสมอ ต้องแปลงด้วย int()/float() ก่อนคำนวณ', ValueError: 'ฝึกการรับหลายค่าด้วย input().split() และการแปลงชนิดข้อมูล', EOFError: 'ฝึกอ่านรูปแบบ Input ในโจทย์ ว่ามีกี่บรรทัด/กี่ค่าต่อบรรทัด', Timeout: 'ทบทวนเงื่อนไขหยุดของ while loop', Spacing: 'สอนความต่างของ print(a, b) กับการต่อข้อความด้วย +', ExtraText: 'ย้ำให้ print เฉพาะสิ่งที่โจทย์ให้แสดง', MissingLines: 'ทบทวน range() และตำแหน่ง print ในลูป', ExtraLines: 'ทบทวน range() และตำแหน่ง print ในลูป', WrongValue: 'ให้นักเรียนฝึก trace โค้ดด้วยมือกับ Input ตัวอย่าง', HiddenCase: 'ฝึกคิดกรณีขอบ (0, ค่าติดลบ, ค่าเท่ากัน, ข้อมูลตัวเดียว)', FloatInt: 'ทบทวนความต่างของ / กับ //', NoOutput: 'ย้ำการใช้ print() และการเรียกใช้ฟังก์ชัน', Case: 'ย้ำว่า Python แยกตัวพิมพ์เล็ก-ใหญ่', Incomplete: 'ให้นักเรียนเขียนแผน (รับข้อมูล → ประมวลผล → แสดงผล) เป็นคอมเมนต์ก่อน แล้วเติมโค้ดทีละส่วน' };
         const advErrLabel = t => (PY_ERR.find(x => x.type === t) || {}).title || ADV_OUT_LABEL[t] || t;
         function pyExplain(err) {
             if (!err) return null;
@@ -7282,8 +7292,8 @@
             if (g.replace(/\s+/g, '') === e.replace(/\s+/g, '')) return T('Spacing', 'เกือบถูกแล้ว! แต่ช่องว่างหรือการขึ้นบรรทัดไม่ตรง', 'print(a, b) เว้นวรรคให้ 1 ช่องอัตโนมัติ', 'ถ้าต่อข้อความด้วย + จะไม่มีช่องว่าง ต้องใส่ " " เอง', 'ตรวจว่าโจทย์ต้องการบรรทัดเดียวหรือหลายบรรทัด');
             if (g.toLowerCase() === e.toLowerCase()) return T('Case', 'ตัวพิมพ์เล็ก/ใหญ่ไม่ตรงกัน', 'Python แยกตัวพิมพ์เล็ก-ใหญ่ เช่น "Fizz" ≠ "fizz"');
             if ((/^-?\d+\.0$/.test(g) && g.slice(0, -2) === e) || (gl.length === el.length && gl.some(l => /\.0\b/.test(l)) && gl.every((l, i) => l.replace(/(\d)\.0\b/g, '$1') === el[i]))) return T('FloatInt', 'ได้ผลเป็นทศนิยม (.0) แต่โจทย์ต้องการจำนวนเต็ม', 'เครื่องหมาย / ให้ผลเป็นทศนิยมเสมอ ลองใช้ // แทน', 'หรือแปลงด้วย int() ก่อนแสดงผล');
-            if (gl.length > el.length && el.every(l => gl.includes(l))) return T('ExtraText', 'มีข้อความเกินมา', 'ข้อความใน input("...") ถูกนับเป็น Output ให้ใช้ input() เปล่า ๆ', 'ลบ print ที่ใช้ทดสอบออก');
-            if (gl.length === 1 && el.length === 1 && g.includes(e)) return T('ExtraText', 'มีข้อความเกินมาในบรรทัดเดียวกัน', 'ข้อความใน input("...") ถูกนับเป็น Output ให้ใช้ input() เปล่า ๆ', 'ตรวจคำหรือหน่วยที่เติมเกินมา');
+            if (gl.length > el.length && el.every(l => gl.includes(l))) return T('ExtraText', 'มีข้อความเกินมา', 'ลบ print ที่ใช้ทดสอบออก', 'print เฉพาะสิ่งที่โจทย์ให้แสดง');
+            if (gl.length === 1 && el.length === 1 && g.includes(e)) return T('ExtraText', 'มีข้อความเกินมาในบรรทัดเดียวกัน', 'ดูใน print() ว่าใส่ข้อความเกินจากที่โจทย์ต้องการหรือไม่', 'ตรวจคำหรือหน่วยที่เติมเกินมา');
             if (gl.length < el.length) return T('MissingLines', `แสดงผล ${gl.length} บรรทัด แต่ควรได้ ${el.length} บรรทัด`, 'ถ้าใช้ลูป ตรวจขอบเขต range() เช่น range(1, n + 1)', 'ตรวจว่า print อยู่ในลูปหรือไม่');
             if (gl.length > el.length) return T('ExtraLines', `แสดงผล ${gl.length} บรรทัด แต่ควรได้ ${el.length} บรรทัด`, 'อาจมี print เกิน หรือ print อยู่ในลูปทั้งที่ควรอยู่นอกลูป', 'ตรวจขอบเขตของ range()');
             const num = v => /^-?\d+(\.\d+)?$/.test(v.trim());
@@ -7671,9 +7681,9 @@
             try {
                 const results = [];
                 for (const t of s.tests) {
-                    const rr = await runPy(src, t.input);
+                    const rr = await runCase(src, t);
                     const r = { ok: !rr.err, out: rr.out || '', err: rr.err || '' };
-                    results.push({ ...r, t, pass: r.ok && normOut(r.out) === normOut(t.expected) });
+                    results.push({ ...r, t, pass: rr.ok });
                 }
                 const passN = results.filter(r => r.pass).length, all = passN === results.length, pct = Math.round(passN / results.length * 100);
                 ADV.tries[s.id] = (ADV.tries[s.id] || 0) + 1;
@@ -7873,7 +7883,7 @@
             return COACH.feat[s.id] = f;
         }
         const CB_CONCEPT = {
-            input: { name: f => `รับข้อมูลด้วย input()${f.input > 1 ? ` ${f.input} ครั้ง` : ''}`, why: 'input() รอให้ผู้ใช้พิมพ์ข้อมูล 1 บรรทัด แล้วส่งกลับมาเป็นข้อความ (str) เสมอ ใช้ input() เปล่า ๆ ไม่ต้องใส่ข้อความในวงเล็บ', ex: 'name = input()\nprint("สวัสดี", name)' },
+            input: { name: f => `รับข้อมูลด้วย input()${f.input > 1 ? ` ${f.input} ครั้ง` : ''}`, why: 'input() รอให้ผู้ใช้พิมพ์ข้อมูล 1 บรรทัด แล้วส่งกลับมาเป็นข้อความ (str) เสมอ จะใส่ข้อความบอกผู้ใช้ในวงเล็บหรือไม่ก็ได้ ระบบไม่นำมาตรวจ', ex: 'name = input()\nprint("สวัสดี", name)' },
             convert: { name: f => f.float && !f.int ? 'แปลงเป็นทศนิยมด้วย float()' : 'แปลงข้อความเป็นตัวเลขด้วย int()' + (f.float ? ' / float()' : ''), why: 'ค่าจาก input() เป็นข้อความ ถ้าจะนำไปคำนวณต้องแปลงเป็นตัวเลขก่อน', ex: 'a = int(input())\nb = int(input())\nprint(a + b)' },
             split: { name: () => 'แยกหลายค่าในบรรทัดเดียวด้วย split()', why: 'ถ้า Input หลายค่าอยู่ในบรรทัดเดียวคั่นด้วยช่องว่าง ใช้ .split() แยกออกจากกัน', ex: 'a, b = input().split()\nprint(int(a) * int(b))' },
             if: { name: () => 'เงื่อนไข if', why: 'if ใช้ตัดสินใจ ทำคำสั่งในบล็อกเมื่อเงื่อนไขเป็นจริง อย่าลืม : ท้ายบรรทัด และย่อหน้าบรรทัดข้างใต้', ex: 'x = int(input())\nif x > 0:\n    print("บวก")' },
@@ -8032,7 +8042,7 @@
         function coachPraise(sf, f, r, t, passN, total) {
             const P = [];
             if (passN) P.push(`ผ่านแล้ว ${passN} จาก ${total} เคส`);
-            else if (r && !r.err && t && normOut(r.out) === normOut(t.expected)) P.push('ได้ผลลัพธ์ตรงกับตัวอย่างแล้ว');
+            else if (r && t && r.ok) P.push('ได้ผลลัพธ์ตรงกับตัวอย่างแล้ว');
             if (f && f.input && sf.input >= f.input) P.push(`รับข้อมูลครบ ${f.input} ค่าแล้ว`);
             else if (sf.input) P.push('เริ่มรับข้อมูลด้วย input() แล้ว');
             if (f && f.if && sf.if) P.push(sf.else || sf.elif || !(f.else || f.elif) ? 'เขียนเงื่อนไขครบแล้ว' : 'เขียนเงื่อนไข if ได้แล้ว');
@@ -8063,7 +8073,7 @@
             const f = await coachFeatures(s), sf = coachFeatOf(src) || {};
             const t = s.tests.find(x => !x.hidden) || s.tests[0];
             const inc = coachIncomplete(src, s, sf, f);
-            const r = inc && inc.strong ? null : await runPy(src, t ? t.input : '');
+            const r = inc && inc.strong ? null : await runCase(src, t || { input: '', expected: '' });
             h.l3++; advSaveHelp(); advLog('help', s, 3, null, 'L3');
             let cat = null, body = '', start = '', q = '';
             if (inc && inc.strong) { cat = 'Incomplete'; body = `<div>${inc.msg}</div>`; start = inc.start; q = inc.q; }
@@ -8073,7 +8083,7 @@
                 q = cat === 'Syntax' ? 'ลองดูบรรทัดนั้นว่าลืมเครื่องหมาย : วงเล็บ หรือเครื่องหมายคำพูดหรือเปล่า?'
                     : /ValueError|TypeError/.test(x.type) ? 'ค่าที่ได้จาก input() เป็นข้อมูลชนิดอะไร แล้วต้องแปลงก่อนไหม?'
                     : x.type === 'EOFError' ? 'โจทย์ให้ Input กี่บรรทัด แล้วโค้ดเราเรียก input() กี่ครั้ง?' : 'ลองใส่ print() ดูค่าตัวแปรก่อนบรรทัดที่ผิด ว่าเป็นอย่างที่คิดไหม?';
-            } else if (t && normOut(r.out) === normOut(t.expected)) {
+            } else if (t && r.ok) {
                 body = '<div>✅ ผลลัพธ์ตรงกับตัวอย่างแล้ว!</div>' + (s.tests.length > 1 ? '<div class="mt-1">กด <b>✅ ตรวจคำตอบ</b> เพื่อตรวจกับเคสอื่น ๆ และลองคิดกรณีพิเศษ เช่น 0 ค่าติดลบ ค่าเท่ากัน หรือข้อมูลตัวเดียว</div>' : '');
             } else if (inc) { cat = 'Incomplete'; body = `<div>${inc.msg}</div>`; start = inc.start; q = inc.q; }
             else {
