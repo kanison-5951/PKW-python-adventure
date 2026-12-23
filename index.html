@@ -712,6 +712,10 @@
         .ex-nav button:active{transform:translateY(2px)}
         .ex-nav button.ok{background:linear-gradient(180deg,#4ade80,#16a34a);border-color:#16a34a;color:#fff;box-shadow:0 3px 0 #15803d}
         .ex-nav button.cur{background:linear-gradient(180deg,#60a5fa,#2563eb);border-color:#1d4ed8;color:#fff;box-shadow:0 3px 0 #1e40af,0 0 0 3px rgba(59,130,246,.25)}
+        .ex-nav button:disabled{cursor:not-allowed;opacity:.5;transform:none}
+        .ex-nav-p{grid-column:1/-1;font:600 13px/1.3 'Mitr',sans-serif;color:#1e3a8a;margin-top:.25rem}
+        .ex-nav-p.off{color:#64748b}
+        .ex-part{margin-top:.8rem;padding:.6rem .8rem;background:#eff6ff;border:2px solid #bfdbfe;color:#1e3a8a;border-radius:14px;font-size:13px;line-height:1.5}
         .ex-nav button.mk::after{content:'';position:absolute;top:-5px;right:-4px;width:12px;height:12px;border-radius:50%;background:#f59e0b;border:2px solid #fff}
         .ex-legend{display:flex;flex-wrap:wrap;gap:.4rem .8rem;margin-top:.9rem;font:400 12px/1 'Mitr',sans-serif;color:#334155}
         .ex-legend span{display:inline-flex;align-items:center;gap:.3rem}
@@ -2014,6 +2018,7 @@
                         <span class="ex-tag" id="exam-q-tag"></span>
                         <div class="ex-bar"><div id="exam-progress-bar" style="width:0%"></div></div>
                     </div>
+                    <div id="exam-part-note" class="hidden ex-part"></div>
                     <div id="tab-warning-banner" class="hidden ex-warn">
                         <i class="fa-solid fa-triangle-exclamation"></i>
                         <span><strong>คำเตือนเรื่องความโปร่งใส:</strong> ตรวจพบการสลับหน้าจอออกนอกข้อสอบ <span id="tab-warning-count" class="font-bold">0</span> ครั้ง</span>
@@ -2026,6 +2031,7 @@
                             <button type="button" id="btn-prev-question" onclick="navigateQuestion(-1)" class="ex-btn ghost"><i class="fa-solid fa-chevron-left"></i> ข้อก่อนหน้า</button>
                             <button type="button" id="btn-mark-question" onclick="toggleMarkQuestion()" class="ex-btn ghost mark"><i class="fa-regular fa-bookmark"></i> <span>ทำเครื่องหมาย</span></button>
                             <button type="button" id="btn-next-question" onclick="navigateQuestion(1)" class="ex-btn primary">ข้อต่อไป <i class="fa-solid fa-chevron-right"></i></button>
+                            <button type="button" id="btn-part2" onclick="askPart2()" class="hidden ex-btn primary">ไปตอนที่ 2 <i class="fa-solid fa-lock-open"></i></button>
                             <button type="button" id="btn-submit-exam" onclick="askSubmitExam()" class="hidden ex-btn send"><i class="fa-solid fa-paper-plane"></i> ส่งคำตอบทั้งหมด</button>
                         </div>
                     </form>
@@ -3210,7 +3216,44 @@
         function answersById() {
             const a = activeExamState, o = {};
             a.questions.forEach((q, i) => { const v = a.userAnswers[i]; if (v === undefined || v === null || v === '') return; o[q.id] = q.type === 'choice' ? q.optOrder[v] : v; });
+            if (a.split && a.part === 2) o[PART2_KEY] = 1; // จำว่าปิดตอนที่ 1 แล้ว (รีเฟรชหรือเปลี่ยนเครื่องก็กลับไปแก้ไม่ได้) · ตัวตรวจคะแนนอ่านเฉพาะรหัสข้อสอบ จึงไม่กระทบคะแนน
             return o;
+        }
+        // ---------- แบ่งตอน: ตอนที่ 1 ปรนัย + เติมคำ → ตอนที่ 2 เขียนโค้ด (มีปุ่มรัน) กันนักเรียนเอาโค้ดในโจทย์ตอนที่ 1 ไปรัน ----------
+        const PART2_KEY = '__part2';
+        const isPart1 = q => q.type !== 'coding', isFill = q => q.type === 'subjective';
+        function partName(a, p) {
+            if (p === 2) return 'ตอนที่ 2 เขียนโค้ด';
+            const qs = a.questions.slice(0, a.n1), f = qs.filter(isFill).length;
+            return 'ตอนที่ 1 ' + (!f ? 'ปรนัย' : f === qs.length ? 'เติมคำ' : 'ปรนัย/เติมคำ');
+        }
+        // ช่วงข้อที่เปิดให้ทำตอนนี้ [ข้อแรก, ข้อสุดท้าย] · ชุดที่มีแบบเดียวไม่แบ่งตอน
+        function partRange(a) { return !a.split ? [0, a.questions.length - 1] : a.part === 2 ? [a.n1, a.questions.length - 1] : [0, a.n1 - 1]; }
+        function inPart(a, i) { const [lo, hi] = partRange(a); return i >= lo && i <= hi; }
+        function askPart2() {
+            const a = activeExamState; if (!a || a.grading || !a.split || a.part === 2) return;
+            if (a.timeLeft <= 0) { submitExam(true); return; }
+            const left = a.questions.slice(0, a.n1).map((_, i) => i).filter(i => !examAnswered(i));
+            showDlg(`<div class="font-bold text-lg text-slate-900">🔒 จบตอนที่ 1 แล้วไปตอนที่ 2?</div>
+                <p class="text-sm text-slate-600">ตอนที่ 1 ตอบแล้ว <b>${a.n1 - left.length}</b> / ${a.n1} ข้อ · ตอนที่ 2 มี ${a.questions.length - a.n1} ข้อ · เวลาเหลือ <b>${Math.floor(a.timeLeft / 60)}</b> นาที</p>
+                ${left.length ? `<div class="text-sm text-rose-700 bg-rose-50 border border-rose-200 rounded-lg p-2.5"><b>⚠️ ยังไม่ได้ทำ ${left.length} ข้อ</b> กดเลขข้อเพื่อกลับไปทำ
+                    <div class="flex flex-wrap gap-1.5 mt-2 max-h-40 overflow-y-auto">${left.map(i => `<button type="button" class="ex-miss min-w-[2.25rem] h-9 px-2 bg-white hover:bg-rose-100 border-2 border-rose-300 rounded-lg font-bold" onclick="closeDlg();jumpToQuestion(${i})" aria-label="ไปทำข้อที่ ${i + 1}">${i + 1}</button>`).join('')}</div></div>` : ''}
+                <p class="text-sm text-amber-800 bg-amber-50 border border-amber-200 rounded-lg p-2.5"><b>ไปตอนที่ 2 แล้วกลับมาดูหรือแก้ตอนที่ 1 ไม่ได้</b></p>
+                <div class="flex gap-2"><button type="button" id="ex-back" onclick="closeDlg()" class="flex-1 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-sm font-bold">ตรวจตอนที่ 1 ต่อ</button>
+                <button type="button" onkeydown="noEnter(event)" onclick="goPart2(this)" class="px-4 py-2.5 ${left.length ? 'bg-rose-600 hover:bg-rose-700' : 'bg-emerald-600 hover:bg-emerald-700'} text-white rounded-xl text-sm font-bold">${left.length ? 'ไปต่อทั้งที่ไม่ครบ' : 'ไปตอนที่ 2'}</button></div>`);
+            document.getElementById('ex-back')?.focus();
+        }
+        // ต้องบันทึกการปิดตอนที่ 1 ลงเซิร์ฟเวอร์ให้สำเร็จก่อน จึงเปิดตอนที่ 2
+        async function goPart2(btn) {
+            const a = activeExamState; if (!a || a.grading || a.part === 2 || a.moving) return;
+            if (btn) btn.disabled = true;
+            clearTimeout(_saveT); a.moving = true; // ระหว่างบันทึก ห้ามแก้คำตอบ
+            const old = a.currentIndex; a.part = 2; a.currentIndex = a.n1;
+            let bad = null; try { const r = await flushProgress(); bad = r && r.error; } catch (e) { bad = e; }
+            a.moving = false;
+            if (activeExamState !== a || a.grading) return;
+            if (bad) { a.part = 1; a.currentIndex = old; if (btn) btn.disabled = false; showToast('บันทึกคำตอบไม่สำเร็จ ยังไปตอนที่ 2 ไม่ได้ ตรวจอินเทอร์เน็ตแล้วลองใหม่', 'error'); return; }
+            closeDlg(); renderQuestionStep(); window.scrollTo({ top: 0, behavior: 'smooth' });
         }
         function saveDraft() { if (!activeExamState || !sb) return; clearTimeout(_saveT); _saveT = setTimeout(flushProgress, 1200); }
         async function flushProgress() { const a = activeExamState; if (!a || a.grading) return; return await sb.rpc(a.kind === 'course' ? 'save_course_exam_progress' : 'save_progress', { p_session: a.sessionId, p_answers: answersById(), p_index: a.currentIndex, p_tabs: a.tabSwitchCount || 0 }); }
@@ -3220,8 +3263,12 @@
             // มีข้อสอบอื่นค้างอยู่ในหน้าเดียวกัน: บันทึกแล้วหยุดตัวจับเวลาเดิม ไม่ให้เวลาของชุดเก่ามาส่งชุดใหม่
             if (activeExamState) { if (activeExamState.sessionId !== d.session_id) flushProgress(); clearInterval(activeExamState.timerInterval); clearTimeout(_saveT); }
             const ua = {};
+            // เรียงเป็น ปรนัย/เติมคำ → เขียนโค้ด (ลำดับภายในแต่ละตอนคงเดิม) · คำตอบเก็บตามรหัสข้อ จึงไม่สลับข้อ
+            const p1 = d.questions.filter(isPart1), n1 = p1.length, split = n1 > 0 && n1 < d.questions.length;
+            d = { ...d, questions: [...p1, ...d.questions.filter(q => !isPart1(q))] };
             d.questions.forEach((q, i) => { const v = d.answers && d.answers[q.id]; if (v === undefined || v === null) return; if (q.type === 'choice') { const k = (q.optOrder || []).indexOf(Number(v)); if (k >= 0) ua[i] = k; } else ua[i] = v; });
-            activeExamState = { kind: d.kind === 'course' ? 'course' : 'unit', sessionId: d.session_id, unitId: d.unit_id, unitTitle: d.unit_title, examType: d.exam_type, questions: d.questions, currentIndex: Math.min(d.current_index || 0, d.questions.length - 1), userAnswers: ua, startTime: Date.now(), endAt: Date.now() + d.seconds_left * 1000, timeLeft: d.seconds_left, tabSwitchCount: d.tab_switches || 0 };
+            activeExamState = { kind: d.kind === 'course' ? 'course' : 'unit', sessionId: d.session_id, unitId: d.unit_id, unitTitle: d.unit_title, examType: d.exam_type, questions: d.questions, currentIndex: Math.min(d.current_index || 0, d.questions.length - 1), userAnswers: ua, startTime: Date.now(), endAt: Date.now() + d.seconds_left * 1000, timeLeft: d.seconds_left, tabSwitchCount: d.tab_switches || 0, split, n1, part: split && d.answers && d.answers[PART2_KEY] ? 2 : 1 };
+            const [lo, hi] = partRange(activeExamState); activeExamState.currentIndex = Math.max(lo, Math.min(hi, activeExamState.currentIndex));
             launchExamUI();
         }
         async function startExam(unitId, examType) {
@@ -3233,7 +3280,7 @@
         // กด "เริ่ม" แล้วได้รอบเดิมที่หมดเวลาไปแล้ว → บอกก่อน ไม่ส่งข้อสอบเอง (นักเรียนอาจขอให้ครูเปิดรอบใหม่)
         function openStarted(d) {
             if (d.seconds_left > 0) { beginFromPayload(d); return; }
-            const n = Object.values(d.answers || {}).filter(v => v !== null && String(v).trim() !== '').length, code = d.questions.some(q => q.type === 'coding');
+            const n = Object.entries(d.answers || {}).filter(([k, v]) => k !== PART2_KEY && v !== null && String(v).trim() !== '').length, code = d.questions.some(q => q.type === 'coding');
             d._at = Date.now(); PENDING_EXAM = d;
             showDlg(`<div class="font-bold text-lg text-slate-900">⏰ รอบสอบเดิมหมดเวลาแล้ว</div>
                 <p class="text-sm text-slate-600">${esc(d.unit_title)} (${examTypeLabel(d.exam_type)})<br>คุณเคยเริ่มทำชุดนี้ไว้ก่อนหน้านี้แต่ยังไม่ได้ส่ง ตอบไว้ <b>${n}</b> / ${d.questions.length} ข้อ</p>
@@ -3303,11 +3350,12 @@
         function askSubmitExam() {
             const a = activeExamState; if (!a || a.grading) return;
             if (a.timeLeft <= 0) { submitExam(true); return; }
-            const left = a.questions.map((_, i) => i).filter(i => !examAnswered(i));
+            if (a.split && a.part !== 2) { askPart2(); return; }
+            const left = a.questions.map((_, i) => i).filter(i => !examAnswered(i)), can = left.filter(i => inPart(a, i)), shut = left.length - can.length;
             showDlg(`<div class="font-bold text-lg text-slate-900">📨 ยืนยันส่งข้อสอบ?</div>
                 <p class="text-sm text-slate-600">ตอบแล้ว <b>${a.questions.length - left.length}</b> / ${a.questions.length} ข้อ · เวลาเหลือ <b>${Math.floor(a.timeLeft / 60)}</b> นาที</p>
-                ${left.length ? `<div class="text-sm text-rose-700 bg-rose-50 border border-rose-200 rounded-lg p-2.5"><b>⚠️ ยังไม่ได้ทำ ${left.length} ข้อ</b> กดเลขข้อเพื่อกลับไปทำ
-                    <div class="flex flex-wrap gap-1.5 mt-2 max-h-40 overflow-y-auto">${left.map(i => `<button type="button" class="ex-miss min-w-[2.25rem] h-9 px-2 bg-white hover:bg-rose-100 border-2 border-rose-300 rounded-lg font-bold" onclick="closeDlg();jumpToQuestion(${i})" aria-label="ไปทำข้อที่ ${i + 1}">${i + 1}</button>`).join('')}</div></div>`
+                ${left.length ? `<div class="text-sm text-rose-700 bg-rose-50 border border-rose-200 rounded-lg p-2.5"><b>⚠️ ยังไม่ได้ทำ ${left.length} ข้อ</b>${shut ? ` (อยู่ในตอนที่ 1 ที่ปิดแล้ว ${shut} ข้อ)` : ''}${can.length ? ` กดเลขข้อเพื่อกลับไปทำ
+                    <div class="flex flex-wrap gap-1.5 mt-2 max-h-40 overflow-y-auto">${can.map(i => `<button type="button" class="ex-miss min-w-[2.25rem] h-9 px-2 bg-white hover:bg-rose-100 border-2 border-rose-300 rounded-lg font-bold" onclick="closeDlg();jumpToQuestion(${i})" aria-label="ไปทำข้อที่ ${i + 1}">${i + 1}</button>`).join('')}</div>` : ''}</div>`
                     : '<p class="text-sm text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-lg p-2.5">✅ ตอบครบทุกข้อแล้ว</p>'}
                 <p class="text-xs text-slate-500">ส่งแล้วจะกลับมาแก้คำตอบไม่ได้ · ต้องคลิกปุ่มยืนยันเท่านั้น (กด Enter ไม่ส่ง)</p>
                 <div class="flex gap-2"><button type="button" id="ex-back" onclick="closeDlg()" class="flex-1 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-sm font-bold">กลับไปทำต่อ</button>
@@ -3326,7 +3374,7 @@
             if (error) {
                 a.grading = false; showToast('ส่งข้อสอบไม่สำเร็จ: ' + friendly(error.message) + ' (กดส่งใหม่อีกครั้ง)', 'error');
                 if (/already_submitted|session_not_found/.test(error.message)) { activeExamState = null; await loadAll(); navigateTo('units'); return; }
-                setupAntiCheatingListeners(); if (a.timeLeft > 0) startExamTimer();
+                setupAntiCheatingListeners(); if (a.timeLeft > 0) startExamTimer(); else renderQuestionStep(); // หมดเวลาระหว่างตอนที่ 1: ต้องมีปุ่มให้กดส่งใหม่
                 return;
             }
             activeExamState = null;
@@ -5873,13 +5921,18 @@
             const total = activeExamState.questions.length;
             const idx = activeExamState.currentIndex;
 
-            document.getElementById('question-step-indicator').innerText = `ข้อที่ ${idx + 1} จาก ${total}`;
+            const st = activeExamState, [lo, hi] = partRange(st), over = st.timeLeft <= 0, toP2 = st.split && st.part !== 2 && !over;
+            document.getElementById('question-step-indicator').innerText = `${st.split ? partName(st, st.part) + ' · ' : ''}ข้อที่ ${idx + 1} จาก ${total}`;
+            const note = document.getElementById('exam-part-note'); note.classList.toggle('hidden', !st.split);
+            if (st.split) note.innerHTML = st.part === 2 ? `🔒 <b>ตอนที่ 1 ปิดแล้ว</b> กลับไปดูหรือแก้ไม่ได้ · กำลังทำ${partName(st, 2)} ${total - st.n1} ข้อ`
+                : `📌 ทำ <b>${partName(st, 1)} ${st.n1} ข้อ</b> ให้เสร็จก่อน แล้วกด "ไปตอนที่ 2" ที่ข้อสุดท้าย (${partName(st, 2)} ${total - st.n1} ข้อ) · ไปแล้วกลับมาแก้ไม่ได้ เผื่อเวลาไว้ทำตอนที่ 2 ด้วย`;
             document.getElementById('exam-progress-bar').style.width = `${((idx + 1) / total) * 100}%`;
             document.getElementById('exam-q-tag').textContent = [q.tag ? 'หมวด: ' + q.tag : '', +q.points > 0 ? `${+q.points} คะแนน` : ''].filter(Boolean).join(' · ');
 
-            document.getElementById('btn-prev-question').disabled = idx === 0;
-            document.getElementById('btn-next-question').classList.toggle('hidden', idx === total - 1);
-            document.getElementById('btn-submit-exam').classList.toggle('hidden', idx !== total - 1);
+            document.getElementById('btn-prev-question').disabled = idx === lo;
+            document.getElementById('btn-next-question').classList.toggle('hidden', idx === hi);
+            document.getElementById('btn-part2').classList.toggle('hidden', !(toP2 && idx === hi));
+            document.getElementById('btn-submit-exam').classList.toggle('hidden', !(over || !toP2 && idx === hi));
 
             const savedAnswer = activeExamState.userAnswers[idx];
 
@@ -5931,8 +5984,9 @@
             let done = 0;
             const btns = a.questions.map((_, i) => {
                 const ok = examAnswered(i); if (ok) done++;
-                const cls = [i === cur ? 'cur' : ok ? 'ok' : '', mk[i] ? 'mk' : ''].join(' ');
-                return `<button type="button" class="${cls}" onclick="jumpToQuestion(${i})" aria-label="ข้อที่ ${i + 1}${ok ? ' (ตอบแล้ว)' : ''}${mk[i] ? ' (ทำเครื่องหมาย)' : ''}">${i + 1}</button>`;
+                const cls = [i === cur ? 'cur' : ok ? 'ok' : '', mk[i] ? 'mk' : ''].join(' '), off = !inPart(a, i), p = i < a.n1 ? 1 : 2;
+                const head = a.split && (i === 0 || i === a.n1) ? `<div class="ex-nav-p ${off ? 'off' : ''}">${off ? '🔒 ' : ''}${partName(a, p)}</div>` : '';
+                return `${head}<button type="button" class="${cls}" ${off ? 'disabled' : ''} onclick="jumpToQuestion(${i})" aria-label="ข้อที่ ${i + 1}${ok ? ' (ตอบแล้ว)' : ''}${mk[i] ? ' (ทำเครื่องหมาย)' : ''}${off ? ' (ปิดอยู่)' : ''}">${i + 1}</button>`;
             }).join('');
             const nav = document.getElementById('exam-nav-grid'); if (nav) nav.innerHTML = btns;
             const pct = total ? Math.round(done / total * 100) : 0;
@@ -5942,7 +5996,7 @@
             const mb = document.getElementById('btn-mark-question');
             if (mb && mb.dataset.on !== String(!!mk[cur])) { mb.dataset.on = String(!!mk[cur]); mb.classList.toggle('on', !!mk[cur]); mb.innerHTML = mk[cur] ? '<i class="fa-solid fa-bookmark"></i> <span>ยกเลิกเครื่องหมาย</span>' : '<i class="fa-regular fa-bookmark"></i> <span>ทำเครื่องหมาย</span>'; }
         }
-        function jumpToQuestion(i) { if (!activeExamState || i === activeExamState.currentIndex) return; activeExamState.currentIndex = i; renderQuestionStep(); }
+        function jumpToQuestion(i) { if (!activeExamState || activeExamState.moving || i === activeExamState.currentIndex || !inPart(activeExamState, i)) return; activeExamState.currentIndex = i; renderQuestionStep(); }
         function toggleMarkQuestion() {
             const a = activeExamState; if (!a) return;
             a.marked = a.marked || {}; if (a.marked[a.currentIndex]) delete a.marked[a.currentIndex]; else a.marked[a.currentIndex] = true;
@@ -5950,7 +6004,7 @@
         }
 
         function saveCurrentStepAnswer(val) {
-            if (activeExamState) {
+            if (activeExamState && !activeExamState.moving) {
                 activeExamState.userAnswers[activeExamState.currentIndex] = val;
                 saveDraft();
                 renderExamProgress();
@@ -5958,9 +6012,9 @@
         }
 
         function navigateQuestion(direction) {
-            if (!activeExamState) return;
+            if (!activeExamState || activeExamState.moving) return;
             const newIndex = activeExamState.currentIndex + direction;
-            if (newIndex >= 0 && newIndex < activeExamState.questions.length) {
+            if (inPart(activeExamState, newIndex)) {
                 activeExamState.currentIndex = newIndex;
                 renderQuestionStep();
             }
