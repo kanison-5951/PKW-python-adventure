@@ -2256,13 +2256,18 @@
                 <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 space-y-4">
                     <div class="flex flex-wrap items-start gap-2">
                         <div class="min-w-0">
-                            <h3 class="text-lg font-bold text-slate-800">🔬 วิเคราะห์คุณภาพข้อสอบหลังเรียน (Item Analysis)</h3>
+                            <h3 class="text-lg font-bold text-slate-800">🔬 วิเคราะห์คุณภาพข้อสอบ<span id="ia-h">หลังเรียน</span> (Item Analysis)</h3>
                             <p class="text-xs text-slate-500 mt-0.5">วิเคราะห์คุณภาพ<b>ข้อสอบ</b> — แยกจากรายงาน N-Gain ซึ่งวิเคราะห์<b>พัฒนาการผู้เรียน</b></p>
                         </div>
-                        <span class="ml-auto text-xs font-bold px-3 py-1 rounded-full bg-emerald-100 text-emerald-700">Post-test Only</span>
+                        <span id="ia-badge" class="ml-auto text-xs font-bold px-3 py-1 rounded-full bg-emerald-100 text-emerald-700">Post-test Only</span>
+                    </div>
+                    <div id="ia-src" class="grid grid-cols-3 gap-2" role="group" aria-label="ประเภทข้อสอบที่วิเคราะห์">
+                        <button type="button" data-src="post" onclick="iaSetSrc('post')">📚 หลังเรียนรายหน่วย</button>
+                        <button type="button" data-src="midterm" onclick="iaSetSrc('midterm')">📘 กลางภาค</button>
+                        <button type="button" data-src="final" onclick="iaSetSrc('final')">📕 ปลายภาค</button>
                     </div>
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-slate-50 p-3 rounded-xl border border-slate-200">
-                        <div><label for="ia-unit" class="block text-xs font-semibold text-slate-700 mb-1">หน่วยการเรียนรู้</label>
+                        <div><label for="ia-unit" id="ia-unit-l" class="block text-xs font-semibold text-slate-700 mb-1">หน่วยการเรียนรู้</label>
                             <select id="ia-unit" onchange="iaRender()" class="w-full bg-white border border-slate-300 text-slate-800 text-xs rounded-lg p-2.5"></select></div>
                         <div><label for="ia-room" class="block text-xs font-semibold text-slate-700 mb-1">ห้องเรียน</label>
                             <select id="ia-room" onchange="iaRender()" class="w-full bg-white border border-slate-300 text-slate-800 text-xs rounded-lg p-2.5"></select></div>
@@ -3234,7 +3239,7 @@
                 <p class="text-sm text-slate-600">${esc(d.unit_title)} (${examTypeLabel(d.exam_type)})<br>คุณเคยเริ่มทำชุดนี้ไว้ก่อนหน้านี้แต่ยังไม่ได้ส่ง ตอบไว้ <b>${n}</b> / ${d.questions.length} ข้อ</p>
                 <p class="text-sm text-rose-700 bg-rose-50 rounded-lg p-2">ถ้าส่งตอนนี้ จะได้คะแนนจากคำตอบที่บันทึกไว้เท่านั้น${code ? ' และข้อเขียนโปรแกรมจะไม่ได้คะแนน' : ''}<br>ถ้าเข้าสอบไม่ได้เพราะระบบขัดข้อง <b>อย่าเพิ่งส่ง</b> ให้แจ้งครูก่อน</p>
                 <div class="flex gap-2"><button type="button" id="ex-back" onclick="closeDlg()" class="flex-1 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-sm font-bold">ยังไม่ส่ง</button>
-                <button type="button" onkeydown="noEnter(event)" onclick="resumePending()" class="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-sm">ส่งคำตอบที่บันทึกไว้</button></div>`);
+                <button type="button" onkeydown="noEnter(event)" onclick="sendExpired()" class="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-sm">ส่งคำตอบที่บันทึกไว้</button></div>`);
             document.getElementById('ex-back')?.focus();
         }
         async function checkActiveExam(sid) {
@@ -3247,16 +3252,18 @@
             if (activeExamState) return;
             data._at = Date.now(); PENDING_EXAM = data;
             const left = data.seconds_left;
+            if (!(left > 0)) { hideResumeBar(); openStarted(data); return; } // หมดเวลาแล้ว: ให้นักเรียนเลือกเอง ไม่ส่งแทน
             showDlg(`<div class="font-bold text-slate-900"><i class="fa-solid fa-clock-rotate-left text-amber-500 mr-1"></i>พบข้อสอบที่ทำค้างไว้</div>
-                <p class="text-sm text-slate-600 leading-relaxed">${esc(data.unit_title)} (${examTypeLabel(data.exam_type)})<br>${left > 0 ? 'เวลาที่เหลือ ' + Math.floor(left / 60) + ' นาที ' + (left % 60) + ' วินาที' : 'หมดเวลาแล้ว ระบบจะส่งคำตอบที่บันทึกไว้'}</p>
-                <div class="flex gap-2"><button type="button" ${left > 0 ? '' : 'onkeydown="noEnter(event)"'} onclick="resumePending()" class="flex-1 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg text-sm font-bold">${left > 0 ? 'ทำต่อ' : 'ส่งคำตอบ'}</button>
+                <p class="text-sm text-slate-600 leading-relaxed">${esc(data.unit_title)} (${examTypeLabel(data.exam_type)})<br>เวลาที่เหลือ ${Math.floor(left / 60)} นาที ${left % 60} วินาที</p><p class="text-xs font-semibold text-rose-700">⏳ เวลายังเดินต่อ แม้เลือก "ไว้ทีหลัง"</p>
+                <div class="flex gap-2"><button type="button" onclick="resumePending()" class="flex-1 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg text-sm font-bold">ทำต่อ</button>
                 <button onclick="examLater()" class="px-3 py-2 bg-slate-100 hover:bg-slate-200 rounded-lg text-sm">ไว้ทีหลัง</button></div>`);
         }
         function resumePending() {
             closeDlg(); const d = PENDING_EXAM; if (!d) return;
-            // หักเวลาที่ผ่านไประหว่างเปิดหน้าต่างค้างไว้
-            beginFromPayload({ ...d, seconds_left: Math.max(0, d.seconds_left - Math.floor((Date.now() - (d._at || Date.now())) / 1000)) });
+            // หักเวลาที่ผ่านไประหว่างเปิดหน้าต่างค้างไว้ · ถ้าหมดเวลาไปแล้วจะถามก่อน ไม่ส่งให้เอง
+            openStarted({ ...d, seconds_left: Math.max(0, d.seconds_left - Math.floor((Date.now() - (d._at || Date.now())) / 1000)) });
         }
+        function sendExpired() { closeDlg(); const d = PENDING_EXAM; if (d) beginFromPayload({ ...d, seconds_left: 0 }); }
         // ---------- ออกจากหน้าสอบกลางคัน: บันทึกคำตอบแล้วหยุดที่หน้านี้ ไม่ส่งข้อสอบแทนนักเรียน ----------
         function askLeaveExam(viewId) {
             const a = activeExamState; if (!a) return;
@@ -3950,6 +3957,7 @@
                             <label class="ce-sw" title="เปิด/ปิดให้นักเรียนสอบ"><input type="checkbox" ${x.isOpen ? 'checked' : ''} onchange="cePatch('${esc(x.id)}',{is_open:this.checked})"><i></i>${x.isOpen ? 'เปิดสอบ' : 'ปิดสอบ'}</label>
                             <label class="ce-sw" title="ให้นักเรียนดูเฉลยหลังสอบ"><input type="checkbox" ${x.showReview ? 'checked' : ''} onchange="cePatch('${esc(x.id)}',{show_review:this.checked})"><i></i>เฉลย</label>
                             <button class="ce-btn" onclick="ceShowResults('${esc(x.id)}')">📊 ผลสอบ</button>
+                            <button class="ce-btn" onclick="iaOpenExam('${esc(x.id)}')" title="ความยากง่าย อำนาจจำแนก และตัวลวงรายข้อ">🔬 วิเคราะห์ข้อสอบ</button>
                             ${rtx ? `<button class="ce-btn" onclick="ceRetakePick('${esc(x.id)}')" title="เลือกนักเรียนที่มีสิทธิ์สอบแก้">👥 ผู้มีสิทธิ์</button>`
                                 : `<button class="ce-btn rt" onclick="ceNewRetake('${esc(x.id)}')" title="เปิดสอบแก้ให้นักเรียนที่คะแนนไม่ถึงเกณฑ์ (จำกัดคะแนนสูงสุด เช่น 70%)">🔁 เปิดสอบแก้</button>`}
                             <button class="ce-btn" onclick="ceEdit('${esc(x.id)}')" title="ตั้งค่าเวลา การเปิด–ปิด และคะแนน">⚙️ ตั้งค่า</button>
@@ -4204,7 +4212,7 @@
             const tile = (ic, l, v, sub) => `<div class="ce-kpi"><span>${ic}</span><div><small>${l}</small><b>${v}</b>${sub ? `<em>${sub}</em>` : ''}</div></div>`;
             el.innerHTML = `<div class="tp-card ce-res" id="ce-res-card"><div class="tp-card-h"><div class="tp-tab-title"><span>📊</span><h3>ผลสอบ: ${esc(x.title)}</h3><b>${K[0]}</b></div>
                     <div class="tp-tools"><label class="tp-filter"><span>🏫</span><select onchange="CE.room=this.value;ceShowResults('${esc(id)}',true)"><option value="ALL">ทุกห้อง</option>${rooms.map(r => `<option value="${esc(r)}" ${CE.room === r ? 'selected' : ''}>${esc(r)}</option>`).join('')}</select></label>
-                    <button class="ce-btn" onclick="ceExport('${esc(id)}')">📗 ส่งออก Excel</button><button class="ce-btn" onclick="CE.sel=null;document.getElementById('ce-result').innerHTML='';ceTeacherRender()">✕ ปิด</button></div></div>
+                    <button class="ce-btn" onclick="iaOpenExam('${esc(id)}')">🔬 วิเคราะห์ข้อสอบ</button><button class="ce-btn" onclick="ceExport('${esc(id)}')">📗 ส่งออก Excel</button><button class="ce-btn" onclick="CE.sel=null;document.getElementById('ce-result').innerHTML='';ceTeacherRender()">✕ ปิด</button></div></div>
                 <div class="ce-kpis">${tile('👥', 'ส่งแล้ว', `${done.length}<small>/${done.length + missing.length}</small>`, missing.length ? `ยังไม่ส่ง ${missing.length} คน` : 'ครบทุกคน')}
                     ${tile('📊', 'เฉลี่ย', mean == null ? '-' : Math.round(mean) + '%', sd == null ? '' : 'SD ' + sd.toFixed(1))}
                     ${tile('🏆', 'สูงสุด', ps.length ? Math.round(Math.max(...ps)) + '%' : '-')}${tile('📉', 'ต่ำสุด', ps.length ? Math.round(Math.min(...ps)) + '%' : '-')}
@@ -6073,7 +6081,7 @@
                 adventure: ['ด่านฝึกเขียนโค้ด','สร้างและแก้ไขโจทย์บนแผนที่ผจญภัย กำหนดดาว เหรียญ และบอส', '🗺️'],
                 students: ['รายชื่อนักเรียน', 'ข้อมูลนักเรียน ผู้เรียนในรายวิชา ประวัติการสอบ และรีเซ็ตรหัสผ่าน', '👥'],
                 analytics: ['รายงานผลการเรียนรู้', 'เปรียบเทียบก่อน–หลังเรียน ทักษะ จุดที่ควรพัฒนา และนักเรียนที่ควรติดตาม', '📊'],
-                items: ['วิเคราะห์คุณภาพข้อสอบ', 'Item Analysis ข้อสอบหลังเรียน: ความยาก อำนาจจำแนก ตัวลวง และความเชื่อมั่น', '🔬'],
+                items: ['วิเคราะห์คุณภาพข้อสอบ', 'Item Analysis ข้อสอบหลังเรียน กลางภาค และปลายภาค: ความยาก อำนาจจำแนก ตัวลวง และความเชื่อมั่น', '🔬'],
                 export: ['ส่งออกรายงาน Excel', 'ดาวน์โหลดคะแนนและผลการเรียนเป็นไฟล์ Excel', '📗'] }[tab];
             if (SIGN) { const t = document.getElementById('tp-sign-title'), sb2 = document.getElementById('tp-sign-sub'), ic = document.getElementById('tp-sign-ic'); if (t) t.textContent = SIGN[0]; if (sb2) sb2.innerHTML = SIGN[1]; if (ic) ic.textContent = SIGN[2]; }
             tpSyncCourse();
@@ -6849,10 +6857,28 @@
             }
         }
 
-        // ===================== Item Analysis: วิเคราะห์คุณภาพข้อสอบหลังเรียน (Post-test only) =====================
-        // กติกา: ใช้เฉพาะ Post-test ที่ส่งแล้ว · 1 คน = 1 ผลสอบ · ปรนัย/อัตนัย = คะแนน 0/1 (p, r, r_pb, KR-20, ตัวลวงเฉพาะปรนัย)
+        // ===================== Item Analysis: วิเคราะห์คุณภาพข้อสอบ (หลังเรียนรายหน่วย / กลางภาค / ปลายภาค) =====================
+        // กติกา: ใช้เฉพาะ Post-test หรือชุดกลางภาค/ปลายภาคที่เลือก ที่ส่งแล้ว · 1 คน = 1 ผลสอบ · ปรนัย/อัตนัย = คะแนน 0/1 (p, r, r_pb, KR-20, ตัวลวงเฉพาะปรนัย)
         //        เขียนโปรแกรม = คะแนนหลายระดับ 0–1 (ค่าเฉลี่ย, ผลต่างกลุ่มสูง-ต่ำ, item-total r, Cronbach α) ไม่รวมใน KR-20/ตัวลวง
-        const IA = { ctx: null };
+        const IA = { ctx: null, src: 'post', det: {}, want: null };
+        function iaSetSrc(src) { if (IA.src === src) return; IA.src = src; IA.ctx = null; iaRender(); }
+        function iaOpenExam(id) { const x = COURSE_EXAMS.find(e => e.id === id); if (!x) return; IA.src = x.kind; IA.want = id; switchTeacherTab('items'); document.getElementById('teacher-tab-items')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+        // คำตอบรายข้อ + ผล Test Case ของกลางภาค/ปลายภาค: โหลดเฉพาะชุดที่เปิดดู (ไม่โหลดพร้อมข้อมูลหลัก เพราะโค้ดนักเรียนมีขนาดใหญ่)
+        const iaExamKey = id => CE_RESULTS.filter(r => r.examId === id).map(r => r.rid).sort().join();
+        async function iaLoadExam(id) {
+            const key = iaExamKey(id), cur = IA.det[id]; if (cur && cur.key === key && !cur.err) return;
+            const d = IA.det[id] = { key, map: null, err: null };
+            try {
+                const ids = key ? key.split(',') : [], map = {};
+                for (let i = 0; i < ids.length; i += 50) {
+                    const part = ids.slice(i, i + 50);
+                    (await fetchAll((a, b) => sb.from('course_exam_answers').select('attempt_id,position,question_id,user_answer,grade').in('attempt_id', part).order('attempt_id').order('position').range(a, b)))
+                        .forEach(x => { (map[x.attempt_id] = map[x.attempt_id] || {})[x.question_id] = { userChoice: esc(x.user_answer), grade: x.grade }; });
+                }
+                d.map = map;
+            } catch (e) { d.err = friendly(e && e.message); }
+            if (IA.det[id] === d && !document.getElementById('teacher-tab-items').classList.contains('hidden')) iaRender();
+        }
         const IA_TYPE = { choice: 'ปรนัย', subjective: 'อัตนัย (เติมคำ)', coding: 'เขียนโปรแกรม' };
         const IA_LET = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'];
         const IA_CLS = { emerald: 'bg-emerald-100 text-emerald-700', amber: 'bg-amber-100 text-amber-700', orange: 'bg-orange-100 text-orange-700', rose: 'bg-rose-100 text-rose-700', slate: 'bg-slate-100 text-slate-500' };
@@ -6902,7 +6928,10 @@
         function iaCompute(unit, room, pick) {
             const stu = new Map(studentsData.map(s => [s.uid, s])), roomOf = s => `${s.class}/${s.room}`;
             const resRoom = r => { const s = stu.get(r.uid); return s ? roomOf(s) : r.studentClass; };
-            const all = examResultsData.filter(r => r.unitId === unit.id && r.examType === 'post' && (room === 'ALL' || resRoom(r) === room)).sort(exTs);
+            const det = unit.exam && (IA.det[unit.id] || {}).map || {};
+            const src = unit.exam ? CE_RESULTS.filter(r => r.examId === unit.id).map(r => ({ ...r, answers: (r.answers || []).map(a => ({ ...a, ...((det[r.rid] || {})[a.questionId] || {}) })) }))
+                : examResultsData.filter(r => r.unitId === unit.id && r.examType === 'post');
+            const all = src.filter(r => (room === 'ALL' || resRoom(r) === room)).sort(exTs);
             const submitted = all.filter(r => (r.answers || []).length); // ต้องมีคำตอบรายข้อ (ส่งข้อสอบสมบูรณ์)
             const by = {}; submitted.forEach(r => (by[r.uid] = by[r.uid] || []).push(r));
             const chosen = Object.values(by).map(l => pick === 'last' ? l[l.length - 1] : l[0]);
@@ -6915,7 +6944,8 @@
                 (r.answers || []).forEach(a => { const k = String(a.questionId); if (known.has(k)) m[k] = a; else orphan++; });
                 return { r, uid: r.uid, id: exUn(s ? s.studentId : r.studentId), name: exUn(s ? `${s.firstname || ''} ${s.lastname || ''}`.trim() : r.studentName), room: exUn(s ? roomOf(s) : r.studentClass), no: exUn(s ? s.number : r.studentNumber), ans: m };
             });
-            const scoreOf = (it, a) => { if (!a) return null; if (it.poly) { const v = a.points != null && isFinite(a.points) ? a.points : (a.isCorrect ? 1 : 0); return Math.max(0, Math.min(1, v)); } return a.isCorrect ? 1 : 0; };
+            const scoreOf = (it, a) => { if (!a) return null; if (it.poly) { const gr = a.grade, v = a.maxPoints > 0 ? a.points / a.maxPoints : gr && gr.total > 0 && a.points > 0 ? gr.passed / gr.total : a.points != null && isFinite(a.points) ? a.points : (a.isCorrect ? 1 : 0); // เป็นสัดส่วน 0–1 เสมอ แม้ข้อนั้นมีหลายคะแนน
+                return Math.max(0, Math.min(1, v)); } return a.isCorrect ? 1 : 0; };
             takers.forEach(t => { t.sc = items.map(it => scoreOf(it, t.ans[it.id])); t.total = t.sc.reduce((a, v) => a + (v || 0), 0); t.complete = t.sc.every(v => v != null); });
             const N = takers.length, g = N >= 4 ? Math.max(1, Math.round(N * .27)) : N >= 2 ? Math.floor(N / 2) : 0;
             const sorted = takers.slice().sort((a, b) => b.total - a.total || String(a.id).localeCompare(String(b.id)));
@@ -6972,18 +7002,27 @@
             const sum = list => ({ k: list.length, p: iaMean(list.filter(i => i.p != null).map(i => i.p)), r: iaMean(list.filter(i => i.r != null).map(i => i.r)),
                 good: list.filter(i => ['ดีมาก', 'ดี'].includes(i.j.q)).length, ok: list.filter(i => i.j.q === 'พอใช้').length, fix: list.filter(i => ['ปรับปรุง', 'ตรวจสอบ'].includes(i.j.q)).length });
             const totals = takers.map(t => t.total);
-            return { unit, room, pick, N, g, takers, items, dich, cod, noKey, orphan, retakes: submitted.length - chosen.length, unsubmitted: all.length - submitted.length,
+            const pcts = unit.exam ? chosen.map(cePct).filter(v => v != null) : [];
+            return { unit, exam: unit.exam || null, rawPct: iaMean(pcts), rawSd: pcts.length ? Math.sqrt(iaVar(pcts)) : null, late: chosen.filter(r => r.late).length, room, pick, N, g, takers, items, dich, cod, noKey, orphan, retakes: submitted.length - chosen.length, unsubmitted: all.length - submitted.length,
                 incomplete: takers.filter(t => !t.complete).length, kr20: rel(dich, true), alpha: rel(items, false), alphaCod: rel(cod, false),
                 sDich: sum(dich), sCod: sum(cod), sAll: sum(items), mean: iaMean(totals), sd: totals.length ? Math.sqrt(iaVar(totals)) : null };
         }
 
         // ---------- หน้าจอ ----------
+        const iaExams = cid => CE_OK ? ceSorted(COURSE_EXAMS.filter(x => x.courseId === cid && x.kind === IA.src)) : [];
         function iaFill() {
             const cid = document.getElementById('teacher-course-select')?.value, us = document.getElementById('ia-unit'), rs = document.getElementById('ia-room'); if (!us) return;
             const units = unitsData.filter(u => u.courseId === cid), uv = us.value, rv = rs.value;
             const postN = u => new Set(examResultsData.filter(r => r.unitId === u.id && r.examType === 'post').map(r => r.uid)).size;
+            if (IA.src !== 'post') {
+                const list = iaExams(cid), nOf = x => new Set(CE_RESULTS.filter(r => r.examId === x.id).map(r => r.uid)).size;
+                us.innerHTML = list.length ? list.map(x => `<option value="${esc(x.id)}">${ceIsRetake(x) ? '🔁 สอบแก้: ' : ''}${esc(x.title)} (สอบ ${nOf(x)} คน)</option>`).join('') : `<option value="">— ยังไม่มีข้อสอบ${IA.src === 'final' ? 'ปลายภาค' : 'กลางภาค'} —</option>`;
+                const w = IA.want || uv; IA.want = null;
+                if (list.some(x => x.id === w)) us.value = w; else { const f = list.find(nOf); if (f) us.value = f.id; }
+            } else {
             us.innerHTML = units.length ? units.map((u, i) => `<option value="${esc(u.id)}">หน่วยที่ ${i + 1}: ${esc(exUnitName(u))} (สอบหลังเรียน ${postN(u)} คน)</option>`).join('') : '<option value="">— ยังไม่มีหน่วยการเรียนรู้ —</option>';
             if ([...us.options].some(o => o.value === uv)) us.value = uv; else { const f = units.find(u => postN(u)); if (f) us.value = f.id; }
+            }
             const pool = cid && courseConfigured(cid) ? courseStudents(cid) : studentsData;
             const rooms = [...new Set(pool.map(s => `${s.class}/${s.room}`))].sort((a, b) => a.localeCompare(b, 'th', { numeric: true }));
             rs.innerHTML = '<option value="ALL">ทุกห้องเรียน</option>' + rooms.map(r => `<option value="${esc(r)}">${esc(r)}</option>`).join('');
@@ -6992,15 +7031,29 @@
         function iaRender() {
             if (!document.getElementById('ia-unit')) return;
             iaFill();
-            const unit = unitsData.find(u => u.id === document.getElementById('ia-unit').value);
-            const el = id => document.getElementById(id);
+            const el = id => document.getElementById(id), sel = el('ia-unit').value, course = IA.src !== 'post', kn = IA.src === 'final' ? 'ปลายภาค' : 'กลางภาค';
+            const x = course ? iaExams(el('teacher-course-select')?.value).find(e => e.id === sel) : null;
+            const unit = course ? (x ? { id: x.id, courseId: x.courseId, title: x.title, questions: x.questions || [], exam: x } : null) : unitsData.find(u => u.id === sel);
+            el('ia-h').textContent = course ? kn : 'หลังเรียน'; el('ia-unit-l').textContent = course ? 'ชุดข้อสอบ' + kn : 'หน่วยการเรียนรู้';
+            el('ia-badge').textContent = course ? (IA.src === 'final' ? 'Final' : 'Midterm') : 'Post-test Only';
+            document.querySelectorAll('#ia-src button').forEach(b => { const on = b.dataset.src === IA.src; b.setAttribute('aria-pressed', on); b.className = 'py-2.5 px-2 rounded-xl text-xs sm:text-sm font-bold border-2 ' + (on ? 'bg-cyan-600 border-cyan-600 text-white' : 'bg-white border-slate-200 text-slate-600 hover:border-cyan-400'); });
+            const blank = html => { IA.ctx = null; ['ia-kpis', 'ia-types', 'ia-table', 'ia-criteria'].forEach(k => el(k).innerHTML = ''); el('ia-warn').innerHTML = `<div class="text-center text-xs text-slate-500 py-6">${html}</div>`; el('ia-btn').disabled = true; };
+            if (course && !unit) { blank(CE_OK ? `รายวิชานี้ยังไม่มีข้อสอบ${kn} <button onclick="switchTeacherTab('cexam')" class="font-bold text-rose-600 hover:underline">ไปสร้างข้อสอบ →</button>` : 'ยังไม่ได้ติดตั้งระบบสอบกลางภาค / ปลายภาค (sql/course-exams.sql) หรือโหลดข้อมูลไม่สำเร็จ'); return; }
+            if (course) {
+                const d = IA.det[x.id];
+                if (!d || d.key !== iaExamKey(x.id)) { blank('<i class="fa-solid fa-spinner fa-spin mr-1"></i> กำลังโหลดคำตอบรายข้อ...'); iaLoadExam(x.id); return; }
+                if (d.err) { blank(`<span class="text-rose-600">โหลดคำตอบรายข้อไม่สำเร็จ: ${esc(d.err)}</span> <button onclick="delete IA.det['${esc(x.id)}'];iaRender()" class="font-bold text-indigo-600 hover:underline">ลองใหม่</button>`); return; }
+                if (!d.map) { blank('<i class="fa-solid fa-spinner fa-spin mr-1"></i> กำลังโหลดคำตอบรายข้อ...'); return; }
+            }
             if (!unit) { IA.ctx = null; ['ia-warn', 'ia-kpis', 'ia-types', 'ia-table'].forEach(k => el(k).innerHTML = ''); el('ia-warn').innerHTML = '<div class="text-center text-xs text-slate-400 py-6">รายวิชานี้ยังไม่มีหน่วยการเรียนรู้</div>'; el('ia-btn').disabled = true; return; }
             const c = IA.ctx = iaCompute(unit, el('ia-room').value, el('ia-pick').value);
             const W = (cls, t) => `<div class="p-3 rounded-xl border text-xs ${cls}">${t}</div>`, warn = [];
-            if (!c.N) warn.push(W('bg-slate-50 border-slate-200 text-slate-600', 'ℹ️ ยังไม่มีผลสอบหลังเรียน (Post-test) ของหน่วยนี้ตามเงื่อนไขที่เลือก'));
+            if (!c.N) warn.push(W('bg-slate-50 border-slate-200 text-slate-600', course ? 'ℹ️ ยังไม่มีผลสอบของชุดนี้ตามเงื่อนไขที่เลือก' : 'ℹ️ ยังไม่มีผลสอบหลังเรียน (Post-test) ของหน่วยนี้ตามเงื่อนไขที่เลือก'));
             else if (c.N < 10) warn.push(W('bg-rose-50 border-rose-200 text-rose-700', `⚠️ ผู้เข้าสอบเพียง ${c.N} คน — ผลวิเคราะห์ยังไม่น่าเชื่อถือ ใช้ดูแนวโน้มเท่านั้น (ควรมีอย่างน้อย 30 คน)`));
             else if (c.N < 30) warn.push(W('bg-amber-50 border-amber-200 text-amber-800', `⚠️ ผู้เข้าสอบ ${c.N} คน (น้อยกว่า 30 คน) — ค่า p, r และ KR-20 อาจคลาดเคลื่อน ควรแปลผลอย่างระมัดระวัง`));
             const info = [];
+            if (x && ceIsRetake(x)) info.push('ชุดนี้เป็นรอบสอบแก้ ผู้สอบเป็นกลุ่มที่คะแนนไม่ถึงเกณฑ์ ค่า p และ r จึงเทียบกับชุดเดิมโดยตรงไม่ได้');
+            if (c.late && c.cod.length) info.push(`มีผู้ส่งช้า ${c.late} คน ข้อเขียนโปรแกรมของคนกลุ่มนี้ได้ 0 อัตโนมัติ ค่า p ของข้อเขียนโปรแกรมอาจต่ำกว่าจริง`);
             if (c.retakes) info.push(`ไม่นับการสอบซ้ำ ${c.retakes} ครั้ง (ใช้ผลสอบ${c.pick === 'last' ? 'ครั้งล่าสุด' : 'ครั้งแรก'}ของแต่ละคน)`);
             if (c.unsubmitted) info.push(`ตัดผลสอบที่ไม่มีคำตอบรายข้อ ${c.unsubmitted} รายการ`);
             if (c.noKey.length) info.push(`ไม่วิเคราะห์ ${c.noKey.length} ข้อที่เฉลยไม่ครบ: ${c.noKey.map(x => `ข้อ ${x.no} (${x.why})`).join(', ')}`);
@@ -7011,7 +7064,7 @@
             const kpi = (l, v, s, cls) => `<div class="bg-slate-50 rounded-xl border border-slate-200 p-3"><div class="text-[11px] text-slate-500">${l}</div><div class="text-2xl font-bold ${cls || 'text-slate-800'}">${v}</div><div class="text-[10px] text-slate-400">${s}</div></div>`;
             el('ia-kpis').innerHTML = kpi('จำนวนข้อสอบ', c.items.length, `วิเคราะห์ได้ · ทั้งหมด ${(unit.questions || []).length} ข้อ`)
                 + kpi('ผู้เข้าสอบ', c.N, `กลุ่มสูง/ต่ำ กลุ่มละ ${c.g} คน (27%)`)
-                + kpi('คะแนนเฉลี่ย', c.mean == null ? '–' : iaN(c.mean, 1), c.items.length ? `จาก ${c.items.length} · SD ${iaN(c.sd)}` : '', 'text-sky-700')
+                + (c.exam ? kpi('คะแนนเฉลี่ย', c.rawPct == null ? '–' : iaN(c.rawPct, 1) + '%', `จากคะแนนจริงของชุดสอบ · SD ${iaN(c.rawSd, 1)}`, 'text-sky-700') : kpi('คะแนนเฉลี่ย', c.mean == null ? '–' : iaN(c.mean, 1), c.items.length ? `จาก ${c.items.length} · SD ${iaN(c.sd)}` : '', 'text-sky-700'))
                 + kpi('KR-20 (ปรนัย/อัตนัย)', iaN(c.kr20.v), c.kr20.v == null ? 'ต้องมี ≥ 2 ข้อ และผู้สอบ ≥ 2 คน' : `${iaRelTxt(c.kr20.v)} · ${c.kr20.k} ข้อ ${c.kr20.n} คน`, 'text-indigo-700')
                 + kpi('Cronbach α (ทั้งชุด)', iaN(c.alpha.v), c.alpha.v == null ? 'ข้อมูลไม่พอ' : `${iaRelTxt(c.alpha.v)} · รวมข้อเขียนโปรแกรม`, 'text-violet-700')
                 + kpi('ควรปรับปรุง/ตรวจสอบ', c.sAll.fix, `ดี–ดีมาก ${c.sAll.good} · พอใช้ ${c.sAll.ok}`, c.sAll.fix ? 'text-rose-600' : 'text-emerald-600');
@@ -7022,7 +7075,7 @@
                 + card('💻 เขียนโปรแกรม (คะแนนบางส่วน)', c.sCod, `α = ${iaN(c.alphaCod.v)}${c.sCod.k < 2 ? ' (ต้องมี ≥ 2 ข้อ)' : ''}`);
             el('ia-criteria').innerHTML = `<b>เกณฑ์การแปลผล</b> · <b>p</b> (ความยากง่าย) = สัดส่วนผู้ตอบถูก (ข้อเขียนโปรแกรมใช้คะแนนเฉลี่ย 0–1) เหมาะสม 0.20–0.80 · <b>r</b> (อำนาจจำแนก) = สัดส่วนถูกกลุ่มสูง − กลุ่มต่ำ (กลุ่มละ 27%) ≥ 0.40 ดีมาก, 0.30–0.39 ดี, 0.20–0.29 พอใช้, &lt; 0.20 ปรับปรุง, ติดลบ = ตรวจเฉลย ·
                 <b>r<sub>pb</sub></b> = Point-Biserial ระหว่างคะแนนข้อกับคะแนนรวมที่ไม่รวมข้อนั้น (≥ 0.20 ใช้ได้) · <b>KR-20</b> คิดเฉพาะข้อแบบถูก/ผิด (ไม่รวมข้อเขียนโปรแกรม) ≥ 0.70 ยอมรับได้ · <b>Cronbach α</b> ใช้กับทั้งชุดที่มีคะแนนหลายระดับ ·
-                <b>ตัวลวงที่ดี</b> มีผู้เลือก ≥ 5% และกลุ่มต่ำเลือกมากกว่ากลุ่มสูง`;
+                <b>ตัวลวงที่ดี</b> มีผู้เลือก ≥ 5% และกลุ่มต่ำเลือกมากกว่ากลุ่มสูง · การแบ่งกลุ่มสูง–ต่ำให้น้ำหนักทุกข้อเท่ากัน (ข้อละ 1)`;
             el('ia-btn').disabled = !c.N || !c.items.length;
             iaRenderTable();
         }
@@ -7034,7 +7087,7 @@
             box.innerHTML = list.length ? `<table class="w-full text-xs"><thead class="bg-slate-50 text-slate-600"><tr><th class="p-2">ข้อ</th><th class="p-2 text-left">ประเภท / โจทย์</th><th class="p-2">ผู้ตอบ</th><th class="p-2 text-right">p</th><th class="p-2 text-right">r</th><th class="p-2 text-right" title="Point-Biserial (corrected)">r<sub>pb</sub></th><th class="p-2 text-left">ผลประเมิน</th><th class="p-2 text-left">ข้อเสนอแนะ</th></tr></thead><tbody>`
                 + list.map(it => `<tr class="border-t border-slate-100 hover:bg-cyan-50 cursor-pointer" onclick="iaDetail(${c.items.indexOf(it)})">
                     <td class="p-2 text-center font-bold">${it.no}</td>
-                    <td class="p-2 max-w-[320px]"><div class="text-[10px] text-slate-400">${IA_TYPE[it.type] || esc(it.type)}${it.q.tag && it.q.tag !== 'ทั่วไป' ? ' · ' + esc(it.q.tag) : ''}</div><div class="truncate text-slate-700">${esc(exPlain(it.q.text).slice(0, 120)) || '—'}</div></td>
+                    <td class="p-2 max-w-[320px]"><div class="text-[10px] text-slate-400">${IA_TYPE[it.type] || esc(it.type)}${it.q.tag && it.q.tag !== 'ทั่วไป' ? ' · ' + esc(it.q.tag) : ''}${c.exam ? ' · ' + ceFmt(qePtsOf(it.q)) + ' คะแนน' : ''}</div><div class="truncate text-slate-700">${esc(exPlain(it.q.text).slice(0, 120)) || '—'}</div></td>
                     <td class="p-2 text-center">${it.n}</td><td class="p-2 text-right">${iaN(it.p)}</td><td class="p-2 text-right ${neg(it.r)}">${iaN(it.r)}</td><td class="p-2 text-right ${neg(it.rpb)}">${iaN(it.rpb)}</td>
                     <td class="p-2"><span class="px-2 py-0.5 rounded-full font-semibold whitespace-nowrap ${IA_CLS[it.j.c]}">${it.j.q}</span></td><td class="p-2 text-slate-600 whitespace-nowrap">${it.j.act}${it.keyWarn ? ' ⚠️' : ''}</td></tr>`).join('') + '</tbody></table>'
                 : `<div class="text-center text-xs text-slate-400 py-6">${c.items.length ? 'ไม่มีข้อที่ตรงกับตัวกรอง' : 'ไม่มีข้อสอบที่วิเคราะห์ได้'}</div>`;
@@ -7088,28 +7141,29 @@
             try {
                 const ExcelJS = await exLoadLib(), wb = new ExcelJS.Workbook(); wb.creator = 'PKW Python Adventure'; wb.created = new Date();
                 const course = coursesData.find(x => x.id === c.unit.courseId), uNo = unitsData.filter(u => u.courseId === c.unit.courseId).indexOf(c.unit) + 1;
-                const info = `${course ? exUn(courseLabel(course)) : ''} · หน่วยที่ ${uNo}: ${exUnitName(c.unit)} · ${c.room === 'ALL' ? 'ทุกห้องเรียน' : 'ห้อง ' + c.room} · Post-test (ใช้ผลสอบ${c.pick === 'last' ? 'ครั้งล่าสุด' : 'ครั้งแรก'}) · ส่งออกเมื่อ ${new Date().toLocaleString('th-TH')}`;
+                const X = c.exam, kn = X ? (X.kind === 'final' ? 'ปลายภาค' : 'กลางภาค') : 'หลังเรียน';
+                const info = `${course ? exUn(courseLabel(course)) : ''} · ${X ? `สอบ${kn}: ${X.title}` : `หน่วยที่ ${uNo}: ${exUnitName(c.unit)}`} · ${c.room === 'ALL' ? 'ทุกห้องเรียน' : 'ห้อง ' + c.room} · ${X ? (X.kind === 'final' ? 'Final' : 'Midterm') : 'Post-test'} (ใช้ผลสอบ${c.pick === 'last' ? 'ครั้งล่าสุด' : 'ครั้งแรก'}) · ส่งออกเมื่อ ${new Date().toLocaleString('th-TH')}`;
                 const D = v => v == null || !isFinite(v) ? '–' : v, F = '0.00', P = '0.0%';
                 // 1) สรุป
                 let ws = wb.addWorksheet('สรุป Item Analysis', { views: [{ showGridLines: false }], properties: { tabColor: { argb: 'FF0891B2' } } });
-                exTitle(ws, 'รายงานวิเคราะห์คุณภาพข้อสอบหลังเรียน (Item Analysis)', info, 6);
+                exTitle(ws, `รายงานวิเคราะห์คุณภาพข้อสอบ${kn} (Item Analysis)`, info, 6);
                 let r = exTable(ws, 4, [{ h: 'รายการ', w: 38, al: 'left' }, { h: 'ค่า', w: 12, fmt: F }, { h: 'แปลผล / หมายเหตุ', w: 58, al: 'left', wrap: true }], [
                     ['จำนวนผู้เข้าสอบ (คน)', c.N, c.N < 10 ? 'น้อยมาก — ผลยังไม่น่าเชื่อถือ ใช้ดูแนวโน้มเท่านั้น' : c.N < 30 ? 'น้อยกว่า 30 คน — ควรแปลผลอย่างระมัดระวัง' : 'เพียงพอสำหรับการวิเคราะห์เบื้องต้น'],
                     ['จำนวนข้อสอบที่วิเคราะห์', c.items.length, `ปรนัย/อัตนัย ${c.dich.length} ข้อ · เขียนโปรแกรม ${c.cod.length} ข้อ${c.noKey.length ? ` · ไม่วิเคราะห์ ${c.noKey.length} ข้อ (เฉลยไม่ครบ)` : ''}`],
                     ['ขนาดกลุ่มสูง / กลุ่มต่ำ (คน)', c.g, 'ใช้ 27% บนและล่างของคะแนนรวม'],
-                    ['คะแนนเฉลี่ย', D(c.mean), `จากคะแนนเต็ม ${c.items.length} · SD = ${iaN(c.sd)}`],
+                    ['คะแนนเฉลี่ย' + (X ? ' (นับทุกข้อข้อละ 1)' : ''), D(c.mean), `จากคะแนนเต็ม ${c.items.length} · SD = ${iaN(c.sd)}`],
                     ['ค่าความยากง่ายเฉลี่ย (p)', D(c.sAll.p), iaPTxt(c.sAll.p)],
                     ['ค่าอำนาจจำแนกเฉลี่ย (r)', D(c.sAll.r), iaRTxt(c.sAll.r)],
                     ['KR-20 (เฉพาะข้อถูก/ผิด)', D(c.kr20.v), c.kr20.v == null ? 'ข้อมูลไม่พอ' : `${iaRelTxt(c.kr20.v)} · ${c.kr20.k} ข้อ ผู้สอบ ${c.kr20.n} คน`],
                     ['Cronbach α (ทั้งชุด รวมข้อเขียนโปรแกรม)', D(c.alpha.v), c.alpha.v == null ? 'ข้อมูลไม่พอ' : `${iaRelTxt(c.alpha.v)} · ${c.alpha.k} ข้อ ผู้สอบ ${c.alpha.n} คน`],
                     ['Cronbach α (เฉพาะข้อเขียนโปรแกรม)', D(c.alphaCod.v), c.cod.length < 2 ? 'ต้องมีอย่างน้อย 2 ข้อ' : iaRelTxt(c.alphaCod.v)],
-                    ['ไม่นับการสอบซ้ำ (ครั้ง)', c.retakes, '1 คนนับ 1 ผลสอบ']]);
+                    ['ไม่นับการสอบซ้ำ (ครั้ง)', c.retakes, '1 คนนับ 1 ผลสอบ'], ...(X ? [['คะแนนเฉลี่ยจริงของชุดสอบ (ร้อยละ)', D(c.rawPct), `คิดตามคะแนนของแต่ละข้อ · SD = ${iaN(c.rawSd, 1)}`]] : [])]);
                 [5, 6, 7, 14].forEach(k => ws.getCell(k, 2).numFmt = '#,##0');
                 const Q = ['ดีมาก', 'ดี', 'พอใช้', 'ปรับปรุง', 'ตรวจสอบ', 'ข้อมูลไม่พอ'], cnt = (l, q) => l.filter(i => i.j.q === q).length;
                 r = exTable(ws, r + 2, [{ h: 'ผลประเมิน' }, { h: 'ปรนัย/อัตนัย' }, { h: 'เขียนโปรแกรม' }, { h: 'รวม', w: 10 }],
                     [...Q.map(q => [q, cnt(c.dich, q), cnt(c.cod, q), cnt(c.items, q)]), ['รวม', c.dich.length, c.cod.length, c.items.length]], { sumRows: 1 });
                 exNote(ws, r + 2, ['เกณฑ์และวิธีคำนวณ',
-                    '• ใช้เฉพาะผลสอบหลังเรียน (Post-test) ที่ส่งแล้วและมีคำตอบรายข้อ · นักเรียน 1 คนนับ 1 ผลสอบ',
+                    '• ใช้เฉพาะผลสอบ' + (X ? kn : 'หลังเรียน (Post-test)') + ' ที่ส่งแล้วและมีคำตอบรายข้อ · นักเรียน 1 คนนับ 1 ผลสอบ',
                     '• p = สัดส่วนผู้ตอบถูก (ข้อเขียนโปรแกรม = คะแนนเฉลี่ย 0–1) · เหมาะสม 0.20–0.80',
                     '• r = (ถูกในกลุ่มสูง ÷ n) − (ถูกในกลุ่มต่ำ ÷ n) โดยกลุ่มสูง/ต่ำ = 27% · ≥0.40 ดีมาก · 0.30–0.39 ดี · 0.20–0.29 พอใช้ · <0.20 ปรับปรุง · ติดลบ = ตรวจเฉลย',
                     '• r_pb = Point-Biserial ระหว่างคะแนนข้อกับคะแนนรวมที่ไม่รวมข้อนั้น (corrected item-total) · ≥0.20 ใช้ได้',
@@ -7152,7 +7206,7 @@
                 exTable(ws, 1, cols, mx, { filter: true, sumRows: 2, hh: 30 });
                 const buf = await wb.xlsx.writeBuffer(), a = document.createElement('a');
                 a.href = URL.createObjectURL(new Blob([buf], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }));
-                a.download = `ItemAnalysis_${String(course ? course.code : '').replace(/[\\\/:*?"<>|\s]/g, '-')}_หน่วย${uNo}_${c.room === 'ALL' ? 'ทุกห้อง' : c.room.replace(/[\\\/]/g, '-')}_${new Date().toISOString().slice(0, 10)}.xlsx`;
+                a.download = `ItemAnalysis_${String(course ? course.code : '').replace(/[\\\/:*?"<>|\s]/g, '-')}_${X ? `${X.kind === 'final' ? 'Final' : 'Midterm'}_${String(X.title).replace(/[\\\/:*?"<>|\s]+/g, '_').slice(0, 40)}` : `หน่วย${uNo}`}_${c.room === 'ALL' ? 'ทุกห้อง' : c.room.replace(/[\\\/]/g, '-')}_${new Date().toISOString().slice(0, 10)}.xlsx`;
                 document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
                 showToast(`ส่งออกรายงาน Item Analysis เรียบร้อย (${wb.worksheets.length} ชีต)`, 'success');
             } catch (e) { console.error(e); showToast('สร้างไฟล์ไม่สำเร็จ: ' + (e && e.message || e), 'error'); }
