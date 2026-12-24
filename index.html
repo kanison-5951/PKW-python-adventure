@@ -1479,6 +1479,9 @@
         .ce-fail{background:#ffe4e6;color:#be123c}.ce-fail b{color:#be123c}
         .ce-legend{display:inline-flex;gap:6px;align-items:center;margin-left:10px;font-size:11px;font-weight:400;vertical-align:middle}
         .ce-legend em{font-style:normal;color:#64748b}
+        .ce-sort{display:inline-flex;flex-wrap:wrap;gap:6px;align-items:center;margin-left:10px;font-size:12px;font-weight:400;color:#64748b;vertical-align:middle}
+        .ce-sort button{padding:4px 10px;border-radius:8px;border:1px solid #c7d2fe;background:#fff;color:#3730a3;font-weight:600}
+        .ce-sort button:hover{background:#eef2ff}.ce-sort button.on{background:#4338ca;border-color:#4338ca;color:#fff}
         /* สอบแก้ (Retake) */
         .ce-card.retake{border-left-color:#d97706;background:linear-gradient(180deg,#fffbeb,#fff 60%)}
         .ce-card.retake .ce-kind{background:#fef3c7;color:#92400e}
@@ -3786,7 +3789,7 @@
         // คะแนนสอบใช้วัดผลสัมฤทธิ์ทางการเรียนเท่านั้น — แยกจาก XP / เหรียญในเกมโดยสมบูรณ์
         let COURSE_EXAMS = [], CE_RESULTS = [], CE_OK = false, CE_RETAKE = [], CE_RETAKE_OK = false;
         const CE_PASS = 70; // เกณฑ์ผ่าน (%) สำหรับไฮไลท์เขียว/แดงในตารางคะแนนรายบุคคล
-        const CE = { sel: null, room: 'ALL', chart: null };
+        const CE = { sel: null, room: 'ALL', chart: null, sort: 'score' };   // sort: ตารางคะแนนรายบุคคล 'score' | 'number'
         const CE_KIND = { midterm: ['สอบกลางภาค', 'Midterm', '📘'], final: ['สอบปลายภาค', 'Final', '📕'] };
         const CE_TYPES = [['choice', 'ปรนัย'], ['subjective', 'อัตนัย'], ['coding', 'เขียนโปรแกรม']];
         const examTypeLabel = t => t === 'pre' ? 'ก่อนเรียน' : t === 'post' ? 'หลังเรียน' : CE_KIND[t] ? CE_KIND[t][0] : String(t || '');
@@ -4244,6 +4247,11 @@
             const missing = pool.filter(s => inRoom(s) && !done.some(o => o.uid === s.uid)).sort((a, b) => String(a.class + a.room).localeCompare(String(b.class + b.room), 'th', { numeric: true }) || (+a.number || 0) - (+b.number || 0));
             return { pool, done, missing };
         }
+        // เรียงตามเลขที่ น้อย → มาก (หลายห้อง: แยกทีละห้องก่อน) · ไม่มีเลขที่อยู่ท้ายห้อง
+        function ceByNumber(list) {
+            const k = o => { const r = o.best || (o.fin && o.fin.rt) || {}; return [String(r.studentClass || ''), parseInt(r.studentNumber, 10) || Infinity]; };
+            return list.map(o => [k(o), o]).sort(([a], [b]) => a[0].localeCompare(b[0], 'th', { numeric: true }) || (a[1] === b[1] ? 0 : a[1] - b[1])).map(v => v[1]);
+        }
         function ceShowResults(id, keep) {
             const x = COURSE_EXAMS.find(e => e.id === id), el = document.getElementById('ce-result'); if (!x || !el) return;
             if (CE.sel !== id) { CE.sel = id; CE.room = 'ALL'; document.querySelectorAll('#ce-teacher .ce-card').forEach(c => c.classList.toggle('sel', c.dataset.id === id)); }
@@ -4272,9 +4280,10 @@
                     <div><h5 class="ce-h5">🎯 คะแนนเฉลี่ยรายหัวข้อ (ชี้จุดที่ควรสอนซ่อมเสริม)</h5><div class="space-y-2 max-h-56 overflow-y-auto custom-scrollbar pr-1">${tags.map(([tag, p, n]) => {
                         return `<div><div class="flex justify-between text-xs"><span class="truncate pr-2">${tag} <small class="text-slate-400">(${n} ข้อ)</small></span><b class="${p < 50 ? 'text-rose-600' : p < 70 ? 'text-amber-600' : 'text-emerald-600'}">${Math.round(p)}%</b></div><div class="ce-ubar"><i class="${p < 50 ? 'low' : p < 70 ? 'mid' : ''}" style="width:${Math.round(p)}%"></i></div></div>`; }).join('') || '<div class="text-xs text-slate-400">-</div>'}</div></div></div>` : ''}
                 <h5 class="ce-h5 mt-4">🧑‍🎓 คะแนนรายบุคคล <small>${x.maxAttempts > 1 ? 'ใช้ครั้งที่ได้คะแนนสูงสุด' : ''}${hasRt ? ` · คะแนนที่ใช้ = max(คะแนนเดิม, สอบแก้ไม่เกินเพดาน)` : ''}</small>
-                    <span class="ce-legend"><span class="ce-pass">ผ่าน ≥ ${CE_PASS}%</span><span class="ce-fail">ไม่ผ่าน &lt; ${CE_PASS}%</span>${took.length ? `<em>ผ่าน ${done.filter(o => { const v = o.fin ? o.fin.used : o.best ? (rtx ? Math.min(cePct(o.best), cap) : cePct(o.best)) : null; return v != null && v >= CE_PASS; }).length}/${done.length} คน</em>` : ''}</span></h5>
+                    <span class="ce-legend"><span class="ce-pass">ผ่าน ≥ ${CE_PASS}%</span><span class="ce-fail">ไม่ผ่าน &lt; ${CE_PASS}%</span>${took.length ? `<em>ผ่าน ${done.filter(o => { const v = o.fin ? o.fin.used : o.best ? (rtx ? Math.min(cePct(o.best), cap) : cePct(o.best)) : null; return v != null && v >= CE_PASS; }).length}/${done.length} คน</em>` : ''}</span>
+                    ${done.length ? `<span class="ce-sort">เรียงตาม ${[['score', 'คะแนน มาก→น้อย'], ['number', 'เลขที่ น้อย→มาก']].map(([k, l]) => `<button type="button" class="${CE.sort === k ? 'on' : ''}" aria-pressed="${CE.sort === k}" onclick="CE.sort='${k}';ceShowResults('${esc(id)}',true)">${l}</button>`).join('')}</span>` : ''}</h5>
                 ${done.length ? `<div class="overflow-x-auto"><table class="ce-tbl"><thead><tr><th>#</th><th>รหัส</th><th>ชื่อ-นามสกุล</th><th>ห้อง</th><th>เลขที่</th><th>คะแนน</th><th>%</th>${hasRt ? '<th>สอบแก้ (%)</th><th>ใช้ (%)</th>' : ''}${rtx ? '<th>ใช้ (%)</th>' : ''}${x.fullScore ? `<th>คิดเป็น /${ceFmt(x.fullScore)}</th>` : ''}<th>เวลา</th><th>สลับจอ</th><th>ครั้ง</th><th></th></tr></thead><tbody>
-                    ${done.map((o, i) => { const r = o.best, f = o.fin, id0 = r || (f && f.rt), p = r ? cePct(r) : null;
+                    ${(CE.sort === 'number' ? ceByNumber(done) : done).map((o, i) => { const r = o.best, f = o.fin, id0 = r || (f && f.rt), p = r ? cePct(r) : null;
                         // ผ่าน/ไม่ผ่าน เกณฑ์ CE_PASS% → เขียว/แดง (คะแนน, %, ใช้ (%), คิดเป็น)
                         const usedP = f ? f.used : rtx && p != null ? Math.min(p, cap) : p, pc = v => v == null ? '' : v >= CE_PASS ? 'ce-pass' : 'ce-fail';
                         const rtCell = hasRt ? `<td>${f && f.rt ? `${Math.round(f.rtPct)}%${f.rtPct > (f.rtExam.retakeCap ?? 70) ? ` <small class="text-slate-400">→${ceFmt(f.rtExam.retakeCap ?? 70)}</small>` : ''}` : '-'}</td><td>${f ? `<span class="${pc(f.used)}">${Math.round(f.used * 10) / 10}%${f.fromRetake ? ' 🔁' : ''}</span>` : '-'}</td>` : '';
@@ -4335,8 +4344,10 @@
             const { done, missing } = ceRows(x, CE.room);
             const tagStats = ceTagStats(done.filter(o => o.best).map(o => o.best)), tags = tagStats.map(t => t[0]);
             const hasRt = !ceIsRetake(x) && ceRetakesOf(x.id).length > 0, rtx = ceIsRetake(x), cap = x.retakeCap ?? 70, r1 = v => Math.round(v * 10) / 10;
-            const rows = done.map((o, i) => { const r = o.best, f = o.fin, id0 = r || (f && f.rt);
-                const row = { 'อันดับ': i + 1, 'รหัสนักเรียน': un(id0.studentId), 'ชื่อ-นามสกุล': un(id0.studentName), 'ชั้น/ห้อง': un(id0.studentClass), 'เลขที่': un(id0.studentNumber),
+            // เรียงตามเลขที่เสมอ (คัดลอกลงสมุดคะแนน) · คอลัมน์อันดับยังเป็นอันดับตามคะแนน
+            const rank = new Map(done.map((o, i) => [o.uid, i + 1]));
+            const rows = ceByNumber(done).map(o => { const r = o.best, f = o.fin, id0 = r || (f && f.rt);
+                const row = { 'อันดับ': rank.get(o.uid), 'รหัสนักเรียน': un(id0.studentId), 'ชื่อ-นามสกุล': un(id0.studentName), 'ชั้น/ห้อง': un(id0.studentClass), 'เลขที่': un(id0.studentNumber),
                     'คะแนนดิบ': r ? +ceFmt(r.score) : 'ขาดสอบ', 'คะแนนเต็ม (ดิบ)': r ? +ceFmt(r.total) : '', [hasRt ? 'ร้อยละ (สอบครั้งแรก)' : 'ร้อยละ']: r ? r1(cePct(r)) : '' };
                 if (hasRt) Object.assign(row, { 'ร้อยละสอบแก้ (ดิบ)': f && f.rt ? r1(f.rtPct) : '', 'เพดานสอบแก้ (%)': f && f.rtExam ? (f.rtExam.retakeCap ?? 70) : '', 'ร้อยละที่ใช้': f ? r1(f.used) : '', 'ใช้คะแนนจาก': f && f.fromRetake ? 'สอบแก้' : 'สอบครั้งแรก' });
                 if (rtx) row[`ร้อยละที่ใช้ (ไม่เกิน ${ceFmt(cap)}%)`] = r1(Math.min(cePct(r), cap));
